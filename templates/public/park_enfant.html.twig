@@ -83,6 +83,11 @@
                 <div class="kp-attraction-grid">
                     {% for item in world.items %}
                     <article class="kid-card kp-attraction" id="attraction-{{ item.id }}">
+                        {% if item.id in attraction_artworks %}
+                            <div class="kp-attraction-export">
+                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}" alt="" loading="lazy" decoding="async">
+                            </div>
+                        {% else %}
                         <div class="kp-attraction-art" aria-hidden="true">
                             <svg class="kp-track" viewBox="0 0 600 150" preserveAspectRatio="none">
                                 <path class="kp-track-fill" d="M0 94Q110 4 220 65T440 68T600 25V150H0Z"/>
@@ -96,6 +101,7 @@
                             </svg>
                             <span class="kp-art-symbol">{{ art.symbol(item.icon) }}</span>
                         </div>
+                        {% endif %}
                         <span class="kid-tag">{{ types[item.type] }}</span>
                         <h3>{{ item.title }}</h3>
                         <p>{{ item.text }}</p>

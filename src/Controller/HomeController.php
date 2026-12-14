@@ -67,7 +67,17 @@ final class HomeController extends AbstractController
         $page = $this->page($request, 'park', 'Le parc');
 
         if ($page['mode'] === 'explorateur') {
-            return $this->render('public/park_enfant.html.twig', $page);
+            $artworkDirectory = $this->getParameter('kernel.project_dir').'/public/images/enfant/attractions';
+            $artworks = [];
+            foreach (glob($artworkDirectory.'/*.webp') ?: [] as $file) {
+                if (is_file($file)) {
+                    $artworks[] = pathinfo($file, PATHINFO_FILENAME);
+                }
+            }
+
+            return $this->render('public/park_enfant.html.twig', $page + [
+                'attraction_artworks' => $artworks,
+            ]);
         }
 
         return $this->render('public/park.html.twig', $page + [

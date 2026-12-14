@@ -73,3 +73,16 @@
     .kp-hero .kp-world-picture { aspect-ratio: 1.8 / 1; }
     .kp-world-head { gap: 16px; }
 }
+
+.kp-attraction-export {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--kp-soft);
+    margin-bottom: .8rem;
+}
+.kp-attraction-export img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
