@@ -64,7 +64,13 @@ final class HomeController extends AbstractController
     #[Route('/le-parc', name: 'app_park', methods: ['GET'])]
     public function park(Request $request, ZoneRepository $zoneRepository, AttractionRepository $attractionRepository): Response
     {
-        return $this->render('public/park.html.twig', $this->page($request, 'park', 'Le parc') + [
+        $page = $this->page($request, 'park', 'Le parc');
+
+        if ($page['mode'] === 'explorateur') {
+            return $this->render('public/park_enfant.html.twig', $page);
+        }
+
+        return $this->render('public/park.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
             'attractions' => $attractionRepository->findAll(),
             'moments' => self::MOMENTS,

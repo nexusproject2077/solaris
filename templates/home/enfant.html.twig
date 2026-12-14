@@ -37,7 +37,7 @@
                         <h1>Là où les dieux prennent vie</h1>
                         <p>Enfile tes sandales ! Zeus, Poséidon, Hadès et Apollon t’attendent pour une aventure pleine de défis.</p>
                         <div class="kid-actions">
-                            <a class="kid-button" href="#mondes-enfant">Explorer les mondes <span aria-hidden="true">→</span></a>
+                            <a class="kid-button" href="{{ path('app_park') }}#mondes-enfant">Explorer les mondes <span aria-hidden="true">→</span></a>
                             <a class="kid-button kid-button-white" href="{{ tickets }}">Réserver mes billets</a>
                         </div>
                     </div>
@@ -67,6 +67,7 @@
                                 <ul class="kid-attraction-list">
                                     {% for attraction in world.attractions %}<li>{{ attraction }}</li>{% endfor %}
                                 </ul>
+                                <a class="kid-go" href="{{ path('app_park') }}#{{ world.id }}">Explorer ce monde →</a>
                             </details>
                         </article>
                     {% endfor %}

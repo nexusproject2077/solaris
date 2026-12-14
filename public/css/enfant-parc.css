@@ -1,0 +1,75 @@
+.kid-park .kid-wrap { width: auto; max-width: 1560px; margin-inline: auto; padding-inline: var(--marge); }
+.kid-park .kid-band { padding-block: clamp(32px, 4vw, 72px); }
+.kid-park .kid-band, .kid-park [id] { scroll-margin-top: 20px; }
+.kid-park .kp-hero { background: var(--kid-purple); }
+.kp-intro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(20px, 3vw, 50px); }
+.kp-world-picture { aspect-ratio: 2.45 / 1; }
+.kp-hero .kp-world-picture { aspect-ratio: 1.8 / 1; }
+.kp-quick-nav { background: var(--kid-cream); padding-block: 1.1rem; border-bottom: 1px solid var(--kid-ink); }
+.kp-quick-nav .kid-wrap, .kp-filter-controls, .kp-size-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.kp-chip { display: inline-flex; align-items: center; justify-content: center; padding: .55em .9em; border: 1.5px solid var(--kid-ink); border-radius: 6px; background: #fff; color: var(--kid-ink); font: 600 .85em Poppins, sans-serif; cursor: pointer; min-height: 36px; box-shadow: 0 2px 0 var(--kid-ink); }
+.kp-chip:hover, .kp-chip[aria-pressed="true"] { background: var(--kid-yellow); }
+.kp-world--olympe { --kp-soft: #ffecab; --kp-art: #f9d96c; background: var(--kid-cream); }
+.kp-world--poseidon { --kp-soft: #b6e9e2; --kp-art: #7dd0ca; background: #d7f4ed; }
+.kp-world--hades { --kp-soft: #ffd3c3; --kp-art: #f6a28d; background: #ffded0; }
+.kp-world--apollon { --kp-soft: #e3efbc; --kp-art: #b9da91; background: #e7f2ce; }
+.kp-world { border-top: 1px solid var(--kid-ink); }
+.kp-world-head { margin-bottom: clamp(20px, 2.5vw, 40px); }
+.kp-world-head h2 { margin: .6rem 0 .45rem; }
+.kp-world-head > div:first-child { padding-bottom: 1rem; border-bottom: 1px solid var(--kid-ink); }
+.kp-world .kid-tag { background: var(--kp-soft); }
+.kp-attraction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 30px); }
+.kp-attraction:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.kp-attraction-art { position: relative; display: grid; place-items: center; overflow: hidden; min-height: clamp(90px, 11vw, 180px); background: var(--kp-art); border: 2px solid var(--kid-ink); border-radius: 8px; margin-bottom: .8rem; }
+.kp-track { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kp-track-fill { fill: var(--kp-soft); }
+.kp-track-line { stroke: var(--kid-ink); stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+.kp-track-dash { stroke-dasharray: 6 8; opacity: .6; }
+.kp-art-symbol { display: grid; place-items: center; width: clamp(48px, 5vw, 84px); aspect-ratio: 1; border: 2px solid var(--kid-ink); border-radius: 12px; background: var(--kp-art); z-index: 1; }
+.kp-art-symbol svg { width: 55%; height: 55%; }
+.kp-attraction h3 { margin-top: .5rem; }
+.kp-attraction p { font-size: clamp(13px, 1vw, 17px); }
+.kp-attraction .kp-restriction { font-size: .79em; font-weight: 600; }
+.kp-show { background: var(--kid-purple); }
+.kp-games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 30px); margin-top: 1.25rem; }
+.kp-game-card { display: flex; flex-direction: column; align-items: flex-start; }
+.kp-game-card h3 { margin-top: .6rem; }
+.kp-game-card button { margin-top: auto; cursor: pointer; }
+.kp-size-controls { margin: 1.25rem 0; }
+.kp-size-controls label { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
+.kp-size-controls input { width: 76px; font: 600 1em Poppins, sans-serif; padding: .45rem; border: 1px solid var(--kid-ink); border-radius: 6px; color: var(--kid-ink); background: #fff; text-align: center; }
+.kp-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.kp-result { padding: .8rem 1rem; font-size: .9em; }
+.kp-result span { display: block; font-size: .85em; margin-top: .25rem; }
+.kp-result[data-state="ok"] span { color: #17603d; }
+.kp-result[data-state="low"] span { color: #982c29; }
+.kp-result[hidden] { display: none; }
+.kp-world-picker > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .9rem; }
+.kp-world-picker a { padding: .7rem; border-radius: 8px; font-size: .85em; background: var(--kp-soft); }
+.kp-world-picker a:hover { outline: 1px solid var(--kid-ink); }
+.kp-world-picker a span { display: block; font-size: .85em; }
+.kp-world-picker p { font-size: .8em; }
+.kp-faq { display: grid; gap: .75rem; }
+.kp-faq details { background: white; border-radius: 10px; padding: .85rem 1rem; border: 1px solid rgba(37,24,63,.12); }
+.kp-faq summary { cursor: pointer; font-weight: 600; }
+.kp-faq p { font-size: .93em; }
+.kp-dialog { width: min(94vw, 600px); max-height: 90vh; overflow: auto; border: 2px solid var(--kid-ink); border-radius: 14px; padding: clamp(16px, 3vw, 30px); color: var(--kid-ink); background: var(--kid-cream); box-shadow: 4px 5px 0 var(--kid-ink); }
+.kp-dialog::backdrop { background: rgba(37,24,63,.65); }
+.kp-dialog-head { display: flex; gap: 1rem; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+.kp-dialog .kp-dialog-head h2 { font-size: clamp(24px, 3vw, 34px); }
+.kp-answer-list { display: grid; gap: .65rem; }
+.kp-answer-list button { width: 100%; text-align: left; }
+.kp-maze { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; width: min(100%, 340px); margin: 1rem auto; }
+.kp-maze-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 4px; background: #fff; font-weight: 700; font-size: clamp(12px, 2.8vw, 22px); }
+.kp-maze-cell.wall { background: var(--kid-ink); }
+.kp-maze-cell.goal { background: var(--kid-green); }
+.kp-maze-cell.player { background: var(--kid-yellow); outline: 2px solid var(--kid-ink); }
+.kp-maze-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.kp-maze-controls button { min-width: 44px; }
+@media (max-width: 768px) {
+    .kp-intro-grid, .kp-attraction-grid, .kp-results, .kp-games-grid { grid-template-columns: 1fr; }
+    .kp-attraction:last-child:nth-child(odd) { grid-column: auto; }
+    .kp-world-picture { aspect-ratio: 2.3 / 1; }
+    .kp-hero .kp-world-picture { aspect-ratio: 1.8 / 1; }
+    .kp-world-head { gap: 16px; }
+}

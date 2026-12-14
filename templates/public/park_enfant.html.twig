@@ -1,0 +1,226 @@
+{% extends 'public/layout.html.twig' %}
+{% import _self as art %}
+{% set worlds = [
+    {id: 'olympe', numero: '01', label: 'Royaume des dieux', title: 'L’Olympe', text: 'Défie les nuages et découvre les temples des dieux !', image: 'olympe.webp', items: [
+        {id: 'foudre', title: 'La Foudre de Zeus', type: 'fort', icon: 'bolt', height: 140, text: 'Un grand coaster lancé à travers les temples, entre virages serrés et descentes vertigineuses.'},
+        {id: 'hermes', title: 'Les Ailes d’Hermès', type: 'famille', icon: 'wing', text: 'Envole-toi sur des chaises volantes autour du pilier du dieu messager.'},
+        {id: 'legendes', title: 'Les Légendes de l’Olympe', type: 'spectacle', icon: 'sun', text: 'Retrouve les dieux grecs dans un spectacle vivant de costumes, de lumières et d’effets scéniques.'}
+    ]},
+    {id: 'poseidon', numero: '02', label: 'Océans et monde marin', title: 'Le Royaume de Poséidon', text: 'Plonge dans un monde de vagues, de cascades et d’aventures aquatiques.', image: 'poseidon.webp', items: [
+        {id: 'colere', title: 'La Colère de Poséidon', type: 'eau', icon: 'trident', height: 120, text: 'Dévale de grands toboggans aquatiques et découvre leurs virages et bassins.'},
+        {id: 'cascades', title: 'Les Cascades de l’Olympe', type: 'eau', icon: 'waves', text: 'Suis une rivière sauvage à travers les rapides et les cascades.'},
+        {id: 'amphitrite', title: 'Le Bassin d’Amphitrite', type: 'eau', icon: 'pool', text: 'Rafraîchis-toi en famille dans un bassin inspiré de la déesse de la mer.'},
+        {id: 'nymphes', title: 'Le Voyage des Nymphes', type: 'eau', icon: 'ring', text: 'Traverse les grottes et les cascades à bord d’une bouée.'}
+    ]},
+    {id: 'hades', numero: '03', label: 'Monde souterrain', title: 'Les Enfers d’Hadès', text: 'Oseras-tu explorer les grottes du royaume souterrain ?', image: 'hades.webp', items: [
+        {id: 'jugement', title: 'Le Jugement d’Hadès', type: 'fort', icon: 'tower', height: 130, text: 'Monte très haut avant de redescendre dans les profondeurs des Enfers.'},
+        {id: 'minotaure', title: 'Le Labyrinthe du Minotaure', type: 'famille', icon: 'maze', text: 'Trouve ton chemin dans un labyrinthe rempli de pièges et de surprises.'},
+        {id: 'odyssee', title: 'L’Odyssée des Dieux', type: 'famille', icon: 'star', text: 'Vis une aventure mythologique en 4D, entre projections, mouvements et effets de vent.'}
+    ]},
+    {id: 'apollon', numero: '04', label: 'Beauté et harmonie', title: 'Les Jardins d’Apollon', text: 'Suis le soleil et partage des aventures en famille.', image: 'apollon.webp', items: [
+        {id: 'express', title: 'L’Express de l’Olympe', type: 'famille', icon: 'train', text: 'Embarque dans un petit train qui traverse les paysages du parc.'},
+        {id: 'helios', title: 'Le Char d’Hélios', type: 'famille', icon: 'sun', text: 'Admire les quatre mondes depuis la grande roue solaire.'},
+        {id: 'centaures', title: 'Les Apprentis Centaures', type: 'famille', icon: 'wing', text: 'Découvre de petites montagnes russes à travers une forêt mythologique.'},
+        {id: 'carrousel', title: 'Le Carrousel de Pégase', type: 'famille', icon: 'pegasus', text: 'Choisis ton cheval ailé et envole-toi dans les légendes grecques.'}
+    ]}
+] %}
+{% set types = {'fort': 'Sensations fortes', 'famille': 'Familial', 'eau': 'Aquatique', 'spectacle': 'Spectacle'} %}
+
+{% set tickets = path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) %}
+{% block title %}Le parc | Solaris – Petits héros{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/enfant-parc.css') }}">
+{% endblock %}
+{% macro symbol(icon) %}
+<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if icon == 'bolt' %}<path d="M18 3 7 18h8l-1 11 11-16h-9z"/>
+{% elseif icon == 'wing' %}<path d="M5 25C8 8 20 4 28 5c-1 12-9 20-23 20Zm2-1L22 11m-10 8 1-7m4 3 6 1"/>
+{% elseif icon == 'trident' %}<path d="M16 28V4m-5 5 5-5 5 5M5 6v8c0 3 4 5 11 5s11-2 11-5V6M2 9l3-3 3 3m16 0 3-3 3 3"/>
+{% elseif icon in ['waves','pool'] %}<path d="M3 9q4-5 9 0t9 0t8 0M3 16q4-5 9 0t9 0t8 0M3 23q4-5 9 0t9 0t8 0"/>
+{% elseif icon == 'ring' %}<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="m8 7 5 5m7 7 5 6M7 25l5-5m8-8 5-5"/>
+{% elseif icon == 'tower' %}<path d="M8 28h16M12 28V4h8v24M10 12h12m-12 9h12M16 7v13m-4-4 4 4 4-4"/>
+{% elseif icon == 'maze' %}<rect x="4" y="4" width="24" height="24" rx="3"/><path d="M10 4v17h12V10H16v6m6 12v-7"/>
+{% elseif icon == 'train' %}<rect x="5" y="7" width="22" height="15" rx="4"/><path d="M10 7V3h9v4M5 15h22M9 22v5m14-5v5M6 28h20"/><circle cx="11" cy="18" r="1"/><circle cx="21" cy="18" r="1"/>
+{% elseif icon == 'pegasus' %}<path d="M7 24V11l5-6 7 2 4 7-5 3-4-4-1 7 12 4M7 17l-5-7m12 10 8-7"/>
+{% else %}<circle cx="16" cy="16" r="7"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4M6 26l4-4M22 10l4-4"/>
+{% endif %}
+</svg>
+{% endmacro %}
+
+{% block page_content %}
+<div class="kid-site kid-park" id="mondes-enfant">
+    <section class="kid-band kp-hero">
+        <div class="kid-wrap kp-intro-grid">
+            <div>
+                <p class="kid-eyebrow">Le carnet des petits héros</p>
+                <h1>Bienvenue, jeune héros !</h1>
+                <p>Enfile tes sandales et pars explorer les quatre mondes de Solaris. Des dieux, des créatures et des aventures t’attendent !</p>
+            </div>
+            <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/pegase.webp') }}" alt="Un jeune héros sur Pégase" fetchpriority="high"></div>
+        </div>
+    </section>
+    <nav class="kp-quick-nav" aria-label="Explorer le parc">
+        <div class="kid-wrap">
+            {% for world in worlds %}<a class="kp-chip" href="#{{ world.id }}">{{ {'olympe':'Olympe','poseidon':'Poséidon','hades':'Hadès','apollon':'Apollon'}[world.id] }}</a>{% endfor %}
+            <a class="kp-chip" href="#jeux-enfant">Jeux</a>
+            <a class="kp-chip" href="#taille-enfant">Ma taille</a>
+            <a class="kp-chip" href="#faq-enfant">FAQ</a>
+        </div>
+    </nav>
+    <div id="attractions-enfant">
+        {% for world in worlds %}
+        <section class="kid-band kp-world kp-world--{{ world.id }}" id="{{ world.id }}">
+            <div class="kid-wrap">
+                <p class="kid-kicker">✦ Monde {{ world.numero }}</p>
+                <div class="kp-intro-grid kp-world-head">
+                    <div>
+                        <span class="kid-tag">{{ world.numero }} / {{ world.label }}</span>
+                        <h2>{{ world.title }}</h2>
+                        <p>{{ world.text }}</p>
+                    </div>
+                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ world.image) }}" alt="" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="kp-attraction-grid">
+                    {% for item in world.items %}
+                    <article class="kid-card kp-attraction" id="attraction-{{ item.id }}">
+                        <div class="kp-attraction-art" aria-hidden="true">
+                            <svg class="kp-track" viewBox="0 0 600 150" preserveAspectRatio="none">
+                                <path class="kp-track-fill" d="M0 94Q110 4 220 65T440 68T600 25V150H0Z"/>
+                                {% if loop.index is odd %}
+                                <path class="kp-track-line" d="M-10 123Q110 -10 240 65T470 83T610 38"/>
+                                {% else %}
+                                <path class="kp-track-line" d="M-10 130Q180 -40 310 36T610 118"/>
+                                {% endif %}
+                                <path class="kp-track-line kp-track-dash" d="M-10 137Q150 -10 310 64T610 132"/>
+                                <path class="kp-track-line" d="M54 23l4 11 12 4-12 4-4 11-4-11-12-4 12-4zM535 17l3 9 10 3-10 3-3 9-3-9-10-3 10-3z"/>
+                            </svg>
+                            <span class="kp-art-symbol">{{ art.symbol(item.icon) }}</span>
+                        </div>
+                        <span class="kid-tag">{{ types[item.type] }}</span>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                        <p class="kp-restriction">{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}Conditions d’accès à confirmer{% endif %}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+
+    <section class="kid-band kp-show" id="spectacle-enfant">
+        <div class="kid-wrap kp-intro-grid">
+            <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/olympe.webp') }}" alt="" loading="lazy"></div>
+            <div>
+                <p class="kid-eyebrow">Le spectacle</p>
+                <h2>Les Légendes de l’Olympe</h2>
+                <p>Les dieux grecs prennent vie ! Découvre leurs pouvoirs et leurs aventures dans un spectacle de costumes et de lumières.</p>
+                <p>Retrouve les créneaux proposés avec un adulte.</p>
+                <a class="kid-button" href="{{ path('app_switch_mode', {mode: 'monument', retour: 'app_park'}) }}#attractions">Préparer la visite →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="kid-band kid-categories" id="jeux-enfant">
+        <div class="kid-wrap">
+            <p class="kid-kicker">✦ Mini-jeux</p>
+            <p class="kid-eyebrow">À toi de jouer</p>
+            <h2>À toi de jouer !</h2>
+            <p>Teste ton courage et tes connaissances avant ton aventure.</p>
+            <div class="kp-games-grid">
+                {% for game in [
+                    {id:'maze', label:'Défi', title:'Le Labyrinthe du Minotaure', text:'Trouve la sortie du labyrinthe.'},
+                    {id:'gods', label:'Quiz', title:'Les Dieux de l’Olympe', text:'Retrouve les pouvoirs des dieux.'},
+                    {id:'animals', label:'Quiz', title:'Les Animaux mythologiques', text:'Reconnais les créatures des légendes.'}
+                ] %}
+                <article class="kid-card kp-game-card">
+                    <span class="kid-tag">{{ game.label }}</span>
+                    <h3>{{ game.title }}</h3><p>{{ game.text }}</p>
+                    <button class="kid-button" type="button" data-kp-game="{{ game.id }}">Jouer →</button>
+                </article>
+                {% endfor %}
+            </div>
+            <noscript><p>Active JavaScript pour jouer aux mini-jeux.</p></noscript>
+            <dialog class="kp-dialog" id="kp-game-dialog" aria-labelledby="kp-game-title">
+                <div class="kp-dialog-head"><h2 id="kp-game-title"></h2><form method="dialog"><button class="kp-chip" aria-label="Fermer le jeu">Fermer ×</button></form></div>
+                <div id="kp-game-body"></div>
+                <p id="kp-game-status" role="status" aria-live="polite"></p>
+            </dialog>
+        </div>
+    </section>
+
+    <section class="kid-band kid-worlds" id="taille-enfant">
+        <div class="kid-wrap">
+            <p class="kid-kicker">✦ Prépare ton aventure</p>
+            <p class="kid-eyebrow">Tes attractions</p>
+            <h2>Que peux-tu faire ?</h2>
+            <p>Indique ta taille pour comparer les attractions dont le seuil est renseigné.</p>
+            <div class="kp-size-controls">
+                <button class="kp-chip" type="button" data-kp-step="-5">− 5 cm</button>
+                <label for="kp-height">Ma taille <input id="kp-height" type="number" min="50" max="220" step="1" value="120" inputmode="numeric"> cm</label>
+                <button class="kid-button" type="button" data-kp-step="5">+ 5 cm</button>
+            </div>
+            <div class="kp-filter-controls" aria-label="Filtrer les résultats">
+                <button class="kp-chip" type="button" data-kp-filter="all" aria-pressed="true">Toutes</button>
+                <button class="kp-chip" type="button" data-kp-filter="ok" aria-pressed="false">Taille atteinte</button>
+                <button class="kp-chip" type="button" data-kp-filter="check" aria-pressed="false">À vérifier</button>
+            </div>
+            <p id="kp-size-status" role="status" aria-live="polite"></p>
+            <div class="kp-results">
+                {% for world in worlds %}{% for item in world.items %}
+                <a class="kid-card kp-result" href="#attraction-{{ item.id }}" data-kp-min="{{ item.height|default('') }}">
+                    <strong>{{ item.title }}</strong>
+                    <span data-kp-result-text>{% if item.height is defined %}Seuil indicatif : {{ item.height }} cm{% else %}Conditions à confirmer{% endif %}</span>
+                </a>
+                {% endfor %}{% endfor %}
+            </div>
+            <p class="kid-note">* Seuils indicatifs issus de la maquette. Les autres tailles ne sont pas encore renseignées. Vérifie toujours les restrictions définitives avec un adulte.</p>
+        </div>
+    </section>
+
+    <section class="kid-band kid-location" id="acces-enfant">
+        <div class="kid-wrap kid-location-grid">
+            <div>
+                <p class="kid-eyebrow">Armissan / Occitanie</p>
+                <h2>On se retrouve où ?</h2>
+                <p>Près de Narbonne et de la mer Méditerranée.</p>
+                <p class="kid-practical"><strong>Saison envisagée :</strong> printemps et été<br><strong>Horaires indicatifs :</strong> 10 h – 18 h au printemps ; 10 h – 20 h en été.<br><strong>Accès :</strong> Armissan (11110) · 43.192368, 3.094156</p>
+                <a class="kid-button" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">Voir sur Google Maps ↗</a>
+            </div>
+            <div class="kid-card kp-world-picker">
+                <h3>Choisis ton monde !</h3>
+                <div>
+                    {% for world in worlds %}
+                    <a class="kp-world--{{ world.id }}" href="#{{ world.id }}"><strong>{{ world.title }} →</strong><span>{{ world.label }}</span></a>
+                    {% endfor %}
+                </div>
+                <p>Choisis une zone pour retrouver ses attractions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="kid-band kid-featured" id="faq-enfant">
+        <div class="kid-wrap">
+            <p class="kid-eyebrow">Les questions des petits héros</p>
+            <h2>Tu te poses une question ?</h2>
+            <div class="kp-faq">
+                {% for question in [
+                    {q:'Quels sont les mondes du parc ?', a:'L’Olympe, le Royaume de Poséidon, les Enfers d’Hadès et les Jardins d’Apollon.'},
+                    {q:'Qui peut faire les attractions ?', a:'Chaque attraction a ses propres conditions. Consulte le filtre de taille et vérifie avec un adulte.'},
+                    {q:'Est-ce que je peux venir avec ma famille ?', a:'Solaris imagine des attractions et des spectacles à partager en famille.'},
+                    {q:'Y a-t-il des attractions aquatiques ?', a:'Oui, découvre les expériences du Royaume de Poséidon.'},
+                    {q:'Puis-je jouer avant de venir ?', a:'Essaie les trois mini-jeux disponibles sur cette page.'},
+                    {q:'Où est le parc ?', a:'Le parc est imaginé à Armissan, près de Narbonne, en Occitanie.'},
+                    {q:'Puis-je réserver mes billets ?', a:'Demande à un adulte de consulter la billetterie. Les commandes de ce site sont simulées.'}
+                ] %}
+                <details><summary>{{ question.q }}</summary><p>{{ question.a }}</p></details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block javascripts %}
+<script src="{{ asset('js/enfant-parc.js') }}" defer></script>
+{% endblock %}
