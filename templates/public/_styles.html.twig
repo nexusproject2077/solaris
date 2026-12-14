@@ -1049,4 +1049,55 @@
             .park-location { grid-template-columns: minmax(0, 1fr); gap: 20px; }
             .park-location-map { aspect-ratio: 4 / 3; }
         }
+
+        .public-page-heading.park-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+            align-items: center;
+            gap: clamp(24px, 4vw, 72px);
+            padding-block: clamp(28px, 3.2vw, 56px);
+        }
+        .park-heading-copy, .park-heading-location { min-width: 0; }
+        .park-heading-location {
+            margin: 0;
+            background: var(--card);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+        .park-heading-location .park-location-map {
+            aspect-ratio: 16 / 9;
+            min-height: 220px;
+            border: 0;
+            border-radius: 0;
+        }
+        .park-heading-caption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            color: var(--text);
+        }
+        .park-heading-caption strong, .park-heading-caption span, .park-heading-caption small { display: block; }
+        .park-heading-caption span, .park-heading-caption small { font-size: .82rem; }
+        .park-heading-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: .55rem .8rem;
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-pill);
+            color: var(--text);
+            font-size: .82rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .park-heading-map-link:hover { background: var(--or-vif); color: var(--nuit); }
+        @media (max-width: 900px) {
+            .public-page-heading.park-heading { grid-template-columns: minmax(0, 1fr); }
+            .park-heading-location { width: 100%; }
+        }
     </style>
