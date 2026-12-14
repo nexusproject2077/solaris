@@ -209,7 +209,7 @@ final class CartController extends AbstractController
 
         $kind = $request->attributes->get('_route') === 'app_payment_success' ? 'payment' : 'reservation';
 
-        return $this->render('public/confirmation.html.twig', $this->page($request, 'Confirmation') + [
+        return $this->render('public/confirmation.html.twig', array_replace($this->page($request, 'Confirmation'), ['page_section' => 'confirmation']) + [
             'kind' => $kind,
             'reference' => $order->getReference(),
             'visit_date' => $order->getDateVisite(),
@@ -233,7 +233,7 @@ final class CartController extends AbstractController
         }
         $kind = $request->attributes->get('_route') === 'app_visit_payment_success' ? 'payment' : 'reservation';
 
-        return $this->render('public/confirmation.html.twig', $this->page($request, 'Confirmation de visite') + [
+        return $this->render('public/confirmation.html.twig', array_replace($this->page($request, 'Confirmation de visite'), ['page_section' => 'confirmation']) + [
             'kind' => $kind,
             'reference' => $visit['reference'],
             'visit_date' => $visit['date'],

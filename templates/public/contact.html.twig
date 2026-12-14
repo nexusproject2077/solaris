@@ -1,4 +1,5 @@
 {% extends 'security/layout.html.twig' %}
+{% block auth_eyebrow %}Une question ?{% endblock %}
 {% block auth_heading %}{{ mode == 'explorateur' ? 'Écris à Solaris !' : 'Contactez Solaris' }}{% endblock %}
 {% block auth_intro %}Une question sur le parc, votre visite ou votre réservation ?{% endblock %}
 {% block auth_form %}
@@ -15,11 +16,16 @@
         <div class="solaris-auth-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" maxlength="3000" rows="4" placeholder="Écrivez votre message…" required>{{ values.message }}</textarea></div>
         <button class="solaris-auth-button" type="submit">{{ contact_enabled ? 'Envoyer mon message' : 'Simuler l’envoi' }} →</button>
     </form>
-    <div class="solaris-contact-faq" id="faq">
+{% endblock %}
+{% block auth_after %}
+    <div class="solaris-auth-card solaris-contact-faq" id="faq">
         <h2>Questions fréquentes</h2>
         <details><summary>Comment réserver un billet ?</summary><p>Choisissez vos billets et pass dans la <a href="{{ path('app_tickets') }}">billetterie</a>.</p></details>
         <details><summary>Les attractions sont-elles adaptées aux enfants ?</summary><p>Consultez les tailles et conditions sur la page <a href="{{ path('app_park') }}">Le parc</a>.</p></details>
         <details><summary>Comment réserver un spectacle ?</summary><p><a href="{{ mode == 'explorateur' ? path('app_park') ~ '#spectacle-enfant' : path('app_creneaux_list') }}">Voir les spectacles et créneaux.</a></p></details>
         <details><summary>Les paiements sont-ils réels ?</summary><p>Non, les paiements sont simulés.</p></details>
     </div>
+    {% if mode == 'monument' %}
+        {% include 'public/_location.html.twig' %}
+    {% endif %}
 {% endblock %}
