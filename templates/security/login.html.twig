@@ -1,38 +1,33 @@
-{% extends 'base.html.twig' %}
+{% extends 'security/layout.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block auth_heading %}{{ mode == 'explorateur' ? 'Retrouve tes soleils' : 'Connectez-vous à votre espace' }}{% endblock %}
+{% block auth_intro %}{{ mode == 'explorateur' ? 'Retrouve tes aventures et tes réservations avec un adulte.' : 'Retrouvez vos réservations et vos commandes Solaris.' }}{% endblock %}
 
-{% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
-
-        {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+{% block auth_form %}
+    {% if app.user %}
+        <p>Vous êtes connecté avec {{ app.user.userIdentifier }}.</p>
+        <div class="solaris-auth-actions">
+            <a class="solaris-auth-button" href="{{ path('app_my_orders') }}">Mes commandes <span aria-hidden="true">→</span></a>
+            <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a>
+        </div>
+    {% else %}
+        <form method="post" action="{{ path('app_login') }}">
+            {% if error %}
+                <p class="solaris-auth-error" role="alert">La connexion a échoué. Vérifiez votre adresse e-mail et votre mot de passe, puis réessayez.</p>
+            {% endif %}
+            <div class="solaris-auth-field">
+                <label for="username">Adresse e-mail</label>
+                <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" placeholder="exemple@domaine.fr" required>
             </div>
-        {% endif %}
-
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Email</label>
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
-
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
+            <div class="solaris-auth-field">
+                <label for="password">Mot de passe</label>
+                <input type="password" name="_password" id="password" autocomplete="current-password" required>
             </div>
-        #}
-
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+            <div class="solaris-auth-actions">
+                <button class="solaris-auth-button" type="submit">Me connecter <span aria-hidden="true">→</span></button>
+                <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_register') }}">Créer un compte</a>
+            </div>
+        </form>
+    {% endif %}
 {% endblock %}

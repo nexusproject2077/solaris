@@ -1,19 +1,33 @@
-{% extends 'base.html.twig' %}
+{% extends 'security/layout.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block auth_heading %}{{ mode == 'explorateur' ? 'Rejoins les petits héros !' : 'Créez votre compte Solaris' }}{% endblock %}
+{% block auth_intro %}{{ mode == 'explorateur' ? 'Demande à un adulte de créer ton espace Solaris pour préparer tes aventures.' : 'Créez votre espace personnel pour préparer votre visite et retrouver vos commandes.' }}{% endblock %}
 
-{% block body %}
-    <h1>Register</h1>
-
-    {{ form_errors(registrationForm) }}
-
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
-
-        <button type="submit" class="btn">Register</button>
+{% block auth_form %}
+    {{ form_start(registrationForm, {attr: {class: 'solaris-auth-form'}}) }}
+        {{ form_errors(registrationForm) }}
+        <div class="solaris-auth-field">
+            {{ form_label(registrationForm.email, 'Adresse e-mail') }}
+            {{ form_widget(registrationForm.email, {attr: {autocomplete: 'email', placeholder: 'exemple@domaine.fr'}}) }}
+            {{ form_errors(registrationForm.email) }}
+        </div>
+        <div class="solaris-auth-field">
+            {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
+            {{ form_widget(registrationForm.plainPassword, {attr: {autocomplete: 'new-password', minlength: 6, 'aria-describedby': 'auth-password-help'}}) }}
+            <small id="auth-password-help">Au moins 6 caractères. Choisissez un mot de passe unique.</small>
+            {{ form_errors(registrationForm.plainPassword) }}
+        </div>
+        <div class="solaris-auth-consent">
+            <div>
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms, 'J’accepte les conditions d’utilisation du site.') }}
+            </div>
+            {{ form_errors(registrationForm.agreeTerms) }}
+            <a href="{{ path('app_about') }}#confidentialite">À propos du site et des données personnelles</a>
+        </div>
+        <div class="solaris-auth-actions">
+            <button type="submit" class="solaris-auth-button">Créer mon compte <span aria-hidden="true">→</span></button>
+            <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_login') }}">J’ai déjà un compte</a>
+        </div>
     {{ form_end(registrationForm) }}
 {% endblock %}

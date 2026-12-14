@@ -284,7 +284,7 @@ final class HomeController extends AbstractController
             }
         }
 
-        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about'], true)) {
+        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register'], true)) {
             $route = 'app_home';
         }
 

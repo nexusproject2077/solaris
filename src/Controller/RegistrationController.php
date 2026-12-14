@@ -38,6 +38,9 @@ class RegistrationController extends AbstractController
         }
 
         return $this->render('registration/register.html.twig', [
+            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
+            'page_section' => 'account',
+            'page_title' => 'Créer un compte',
             'registrationForm' => $form,
         ]);
     }

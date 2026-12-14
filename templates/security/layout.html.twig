@@ -1,0 +1,16 @@
+{% extends 'public/layout.html.twig' %}
+
+{% block page_content %}
+    <section class="solaris-auth {{ mode == 'explorateur' ? 'solaris-auth--child' : 'solaris-auth--adult' }}" aria-labelledby="solaris-auth-title">
+        <div class="solaris-auth-inner">
+            <header class="solaris-auth-heading">
+                <p class="solaris-auth-eyebrow">Espace Solaris</p>
+                <h1 id="solaris-auth-title">{% block auth_heading %}{% endblock %}</h1>
+                <p>{% block auth_intro %}{% endblock %}</p>
+            </header>
+            <div class="solaris-auth-card">
+                {% block auth_form %}{% endblock %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
