@@ -165,38 +165,51 @@
 
             window.addEventListener('pageshow', resetTransition);
 
-            const sectionMondes = document.querySelector('.section-mondes');
-            const worldsGrid = sectionMondes?.querySelector('.arches-grid');
-
-            if (worldsGrid) {
-                const arches = Array.from(worldsGrid.querySelectorAll('.arche-card'));
-                const clamp = (value) => Math.min(1, Math.max(0, value));
-                const ease = (value) => value * value * (3 - 2 * value);
+            const bindWorldScroll = (section, grid, cardSelector, byRow = false) => {
+                if (!section || !grid) return;
+                const cards = Array.from(grid.querySelectorAll(cardSelector));
+                if (!cards.length) return;
+                const clamp = value => Math.min(1, Math.max(0, value));
+                const ease = value => value * value * (3 - 2 * value);
                 const overlap = 1.55;
                 let worldsFrame = null;
 
                 const renderWorlds = () => {
                     worldsFrame = null;
-
-                    if (!arches.length) return;
-
-                    const rect = worldsGrid.getBoundingClientRect();
+                    const rect = grid.getBoundingClientRect();
                     const viewport = document.documentElement.clientHeight;
                     const fullyVisibleTop = viewport * 0.20;
                     const fullyHiddenTop = viewport * 0.45;
-                    const progress = clamp(
-                        (fullyHiddenTop - rect.top) / (fullyHiddenTop - fullyVisibleTop)
-                    );
-                    const timeline = progress * (arches.length - 1 + overlap);
+                    const groups = [];
 
-                    arches.forEach((card, index) => {
-                        const phase = ease(clamp((timeline - index) / overlap));
-                        card.style.setProperty('--world-opacity', phase.toFixed(4));
-                        card.style.setProperty('--world-offset', `${((1 - phase) * 42).toFixed(2)}px`);
-                        card.classList.toggle('is-scroll-visible', phase >= 0.99);
+                    if (byRow) {
+                        cards.forEach(card => {
+                            const top = card.offsetTop;
+                            let row = groups.find(group => Math.abs(group.top - top) < 2);
+                            if (!row) {
+                                row = { top, cards: [] };
+                                groups.push(row);
+                            }
+                            row.cards.push(card);
+                        });
+                    } else {
+                        groups.push({ top: 0, cards });
+                    }
+
+                    groups.forEach(group => {
+                        const progress = clamp(
+                            (fullyHiddenTop - rect.top - group.top) / (fullyHiddenTop - fullyVisibleTop)
+                        );
+                        const timeline = progress * (group.cards.length - 1 + overlap);
+                        group.cards.forEach((card, index) => {
+                            const phase = ease(clamp((timeline - index) / overlap));
+                            card.style.setProperty('--world-opacity', phase.toFixed(4));
+                            card.style.setProperty('--world-offset', `${((1 - phase) * 42).toFixed(2)}px`);
+                            card.classList.toggle('is-scroll-visible', phase >= 0.99);
+                        });
                     });
 
-                    sectionMondes.classList.add('mondes-scroll-ready');
+                    section.classList.add('mondes-scroll-ready');
                 };
 
                 const requestWorldsRender = () => {
@@ -208,8 +221,18 @@
                 window.addEventListener('scroll', requestWorldsRender, { passive: true });
                 window.addEventListener('resize', requestWorldsRender, { passive: true });
                 window.addEventListener('pageshow', requestWorldsRender);
+                if (byRow && 'ResizeObserver' in window) {
+                    const observer = new ResizeObserver(requestWorldsRender);
+                    observer.observe(grid);
+                }
                 renderWorlds();
-            }
+            };
+
+            const sectionMondes = document.querySelector('.section-mondes');
+            bindWorldScroll(sectionMondes, sectionMondes?.querySelector('.arches-grid'), '.arche-card');
+
+            const childWorlds = document.querySelector('#mondes-enfant.kid-worlds');
+            bindWorldScroll(childWorlds, childWorlds?.querySelector('.kid-world-grid'), '.kid-world', true);
 
         })();
     </script>
