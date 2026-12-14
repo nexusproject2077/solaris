@@ -140,14 +140,7 @@
                     veil.setAttribute('aria-hidden', 'true');
 
                     if (toChild) {
-                        veil.innerHTML = '<div class="solaris-mode-adventure">' +
-                            '<svg class="solaris-mode-sun" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-                            '<g stroke="#25183F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
-                            '<path d="M80 5l9 23 19-17 1 27 25-8-8 25 27 1-17 19 23 9-23 9 17 19-27 1 8 25-25-8-1 27-19-17-9 23-9-23-19 17-1-27-25 8 8-25-27-1 17-19-23-9 23-9-17-19 27-1-8-25 25 8 1-27 19 17z" fill="#FFB511" transform="translate(0 -3) scale(.98)"/>' +
-                            '<circle cx="80" cy="80" r="48" fill="#FFDA50"/>' +
-                            '<path d="M54 72q8-11 16 0M90 72q8-11 16 0M66 91q14 22 28 0z" fill="#FFF3DC"/>' +
-                            '</g><ellipse cx="49" cy="85" rx="8" ry="5" fill="#F6A28D"/><ellipse cx="111" cy="85" rx="8" ry="5" fill="#F6A28D"/>' +
-                            '</svg><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span></div>';
+                        veil.innerHTML = "<div class=\"solaris-mode-adventure\">\n<div class=\"solaris-mode-halo\"></div>\n<span class=\"solaris-mode-confetti is-star\" style=\"--x:11%;--y:22%;--confetti-color:#FFF3DC;--spin:-35deg;--delay:0.48s\"></span><span class=\"solaris-mode-confetti is-dot\" style=\"--x:28%;--y:8%;--confetti-color:#A7E5DF;--spin:80deg;--delay:0.52s\"></span><span class=\"solaris-mode-confetti is-star\" style=\"--x:70%;--y:8%;--confetti-color:#FFDA50;--spin:35deg;--delay:0.5s\"></span><span class=\"solaris-mode-confetti\" style=\"--x:90%;--y:24%;--confetti-color:#FFC0AE;--spin:110deg;--delay:0.57s\"></span><span class=\"solaris-mode-confetti is-dot\" style=\"--x:94%;--y:48%;--confetti-color:#FFF3DC;--spin:80deg;--delay:0.48s\"></span><span class=\"solaris-mode-confetti is-star\" style=\"--x:85%;--y:70%;--confetti-color:#C4E3A8;--spin:50deg;--delay:0.55s\"></span><span class=\"solaris-mode-confetti\" style=\"--x:71%;--y:90%;--confetti-color:#FFDA50;--spin:135deg;--delay:0.52s\"></span><span class=\"solaris-mode-confetti is-dot\" style=\"--x:29%;--y:93%;--confetti-color:#FFC0AE;--spin:90deg;--delay:0.56s\"></span><span class=\"solaris-mode-confetti is-star\" style=\"--x:12%;--y:72%;--confetti-color:#A7E5DF;--spin:-40deg;--delay:0.51s\"></span><span class=\"solaris-mode-confetti\" style=\"--x:6%;--y:48%;--confetti-color:#FFDA50;--spin:95deg;--delay:0.58s\"></span><span class=\"solaris-mode-confetti is-dot\" style=\"--x:19%;--y:37%;--confetti-color:#B6A0F4;--spin:80deg;--delay:0.6s\"></span><span class=\"solaris-mode-confetti is-star\" style=\"--x:81%;--y:37%;--confetti-color:#FFF3DC;--spin:-30deg;--delay:0.6s\"></span><span class=\"solaris-mode-confetti\" style=\"--x:40%;--y:10%;--confetti-color:#FFC0AE;--spin:45deg;--delay:0.62s\"></span><span class=\"solaris-mode-confetti is-dot\" style=\"--x:59%;--y:13%;--confetti-color:#C9E6FA;--spin:90deg;--delay:0.62s\"></span>\n<svg class=\"solaris-mode-sun\" viewBox=\"0 0 160 160\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g stroke=\"#25183F\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<polygon class=\"solaris-mode-rays\" points=\"80.0,2.0 91.7,21.2 109.8,7.9 113.3,30.1 135.2,24.8 129.9,46.7 152.1,50.2 138.8,68.3 158.0,80.0 138.8,91.7 152.1,109.8 129.9,113.3 135.2,135.2 113.3,129.9 109.8,152.1 91.7,138.8 80.0,158.0 68.3,138.8 50.2,152.1 46.7,129.9 24.8,135.2 30.1,113.3 7.9,109.8 21.2,91.7 2.0,80.0 21.2,68.3 7.9,50.2 30.1,46.7 24.8,24.8 46.7,30.1 50.2,7.9 68.3,21.2\" fill=\"#FFB511\"/>\n<circle cx=\"80\" cy=\"80\" r=\"48\" fill=\"#FFDA50\"/>\n<path d=\"M53 72q8-11 16 0\" />\n<path class=\"solaris-mode-wink\" d=\"M91 72q8-11 16 0\" />\n<path d=\"M65 91h30q-15 24-30 0z\" fill=\"#FFF3DC\"/>\n</g>\n<g class=\"solaris-mode-cheeks\" fill=\"#F6A28D\"><ellipse cx=\"49\" cy=\"85\" rx=\"8\" ry=\"5\"/><ellipse cx=\"111\" cy=\"85\" rx=\"8\" ry=\"5\"/></g>\n</svg>\n<p class=\"solaris-mode-caption\">C’est parti, jeune héros !</p>\n</div>";
                     }
 
                     let navigationStarted = false;
@@ -161,12 +154,12 @@
                     };
 
                     veil.addEventListener('animationend', (animationEvent) => {
-                        if (animationEvent.target === veil && animationEvent.animationName === 'solaris-mode-sweep') {
+                        if (animationEvent.target === veil && animationEvent.animationName === (toChild ? 'solaris-child-sweep' : 'solaris-mode-sweep')) {
                             navigate();
                         }
                     });
                     document.body.appendChild(veil);
-                    navigationTimer = setTimeout(navigate, toChild ? 1050 : 750);
+                    navigationTimer = setTimeout(navigate, toChild ? 1550 : 750);
                 });
             });
 

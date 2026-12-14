@@ -415,7 +415,7 @@
             place-items: center;
             overflow: hidden;
             background: linear-gradient(115deg, #FFDA50 0%, #FFE69D 24%, #B6A0F4 58%, #A7E5DF 86%, #C9E6FA 100%);
-            animation-duration: .95s;
+            animation: solaris-child-sweep 1.45s cubic-bezier(.22,.75,.22,1) forwards;
         }
 
         .solaris-mode-veil.to-adult {
@@ -426,45 +426,135 @@
             position: relative;
             display: grid;
             place-items: center;
-            width: min(80vw, 390px);
+            width: min(91vw, 76vh, 550px);
             aspect-ratio: 1;
             color: #25183F;
+            isolation: isolate;
+        }
+
+        .solaris-mode-halo {
+            position: absolute;
+            width: 65%;
+            aspect-ratio: 1;
+            border: 2px solid rgba(255,255,255,.8);
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFF3DC99, #FFF3DC00 70%);
+            animation: solaris-halo .8s .35s ease-out both;
+            z-index: -1;
         }
 
         .solaris-mode-sun {
-            width: 57%;
+            width: 53%;
             height: auto;
             overflow: visible;
             filter: drop-shadow(4px 5px 0 #25183F);
-            animation: solaris-sun-bounce .8s cubic-bezier(.2,.8,.25,1.3) both;
+            animation: solaris-sun-party 1s .30s cubic-bezier(.25,.8,.25,1) both;
+            z-index: 2;
         }
 
-        .solaris-mode-spark {
+        .solaris-mode-rays {
+            transform-box: view-box;
+            transform-origin: 50% 50%;
+            animation: solaris-rays-dance .9s .38s ease-in-out both;
+        }
+
+        .solaris-mode-wink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: solaris-sun-wink .38s .90s ease-in-out both;
+        }
+
+        .solaris-mode-cheeks {
+            animation: solaris-cheeks .55s .52s ease-in-out both;
+        }
+
+        .solaris-mode-confetti {
             position: absolute;
-            width: clamp(20px, 4vw, 44px);
+            left: 50%;
+            top: 50%;
+            width: clamp(9px, 2.8vw, 24px);
             aspect-ratio: 1;
-            background: var(--spark-color, #FFF3DC);
-            clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-            filter: drop-shadow(2px 2px 0 #25183F);
-            animation: solaris-spark-pop .65s cubic-bezier(.2,.8,.25,1.2) both;
+            border-radius: 4px;
+            background: var(--confetti-color);
+            box-shadow: 1px 2px 0 #25183F55;
+            animation: solaris-confetti-burst .82s var(--delay, .55s) cubic-bezier(.15,.7,.25,1) both;
+            z-index: 1;
         }
 
-        .solaris-mode-spark:nth-of-type(1) { top: 16%; left: 10%; --spark-color: #FFF3DC; animation-delay: .08s; }
-        .solaris-mode-spark:nth-of-type(2) { top: 8%; right: 17%; --spark-color: #FFDA50; animation-delay: .16s; }
-        .solaris-mode-spark:nth-of-type(3) { bottom: 17%; left: 9%; --spark-color: #A7E5DF; animation-delay: .21s; }
-        .solaris-mode-spark:nth-of-type(4) { bottom: 10%; right: 11%; --spark-color: #FFF3DC; animation-delay: .12s; }
+        .solaris-mode-confetti.is-star {
+            width: clamp(20px, 4vw, 43px);
+            border-radius: 0;
+            clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+        }
 
-        @keyframes solaris-sun-bounce {
-            0% { opacity: 0; transform: translateY(36px) scale(.5) rotate(-18deg); }
-            42% { opacity: 1; transform: translateY(-13px) scale(1.09) rotate(9deg); }
-            72% { opacity: 1; transform: translateY(4px) scale(.96) rotate(-4deg); }
+        .solaris-mode-confetti.is-dot { border-radius: 50%; width: clamp(9px, 2vw, 18px); }
+
+        .solaris-mode-caption {
+            position: absolute;
+            top: 80%;
+            left: 50%;
+            width: max-content;
+            max-width: 90vw;
+            margin: 0;
+            padding: .38em .75em .46em;
+            border: 2px solid #25183F;
+            border-radius: 12px;
+            background: #FFF3DC;
+            box-shadow: 3px 4px 0 #25183F;
+            font: 400 clamp(18px, 3.2vw, 32px)/1.15 var(--titre);
+            text-align: center;
+            transform: translateX(-50%);
+            animation: solaris-caption-pop .55s .77s cubic-bezier(.2,.8,.25,1.3) both;
+            z-index: 3;
+        }
+
+        @keyframes solaris-child-sweep {
+            0% { transform: translateX(-101%); }
+            38%, 100% { transform: translateX(0); }
+        }
+
+        @keyframes solaris-sun-party {
+            0% { opacity: 0; transform: translateY(90px) scale(.25) rotate(-30deg); }
+            25% { opacity: 1; transform: translateY(-45px) scale(1.13,.91) rotate(15deg); }
+            42% { transform: translateY(14px) scale(1.12,.84) rotate(-12deg); }
+            65% { transform: translateY(-20px) scale(.96,1.09) rotate(8deg); }
+            85% { transform: translateY(5px) scale(1.04,.96) rotate(-4deg); }
             100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
         }
 
-        @keyframes solaris-spark-pop {
-            0% { opacity: 0; transform: scale(0) rotate(-30deg); }
-            55% { opacity: 1; transform: scale(1.25) rotate(12deg); }
-            100% { opacity: 1; transform: scale(1) rotate(0); }
+        @keyframes solaris-rays-dance {
+            0% { transform: rotate(-15deg); }
+            55% { transform: rotate(65deg); }
+            100% { transform: rotate(90deg); }
+        }
+
+        @keyframes solaris-sun-wink {
+            0%, 100% { transform: scaleY(1); }
+            40%, 70% { transform: scaleY(.18); }
+        }
+
+        @keyframes solaris-cheeks {
+            0%, 100% { opacity: .8; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes solaris-halo {
+            0% { opacity: 0; transform: scale(.2); }
+            35% { opacity: .9; }
+            100% { opacity: .25; transform: scale(1.25); }
+        }
+
+        @keyframes solaris-confetti-burst {
+            0% { opacity: 0; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0) rotate(0deg); }
+            22% { opacity: 1; }
+            65% { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(var(--spin)); }
+            100% { opacity: 1; left: var(--x); top: var(--y); transform: translate(-50%,-50%) scale(.9) rotate(var(--spin)); }
+        }
+
+        @keyframes solaris-caption-pop {
+            0% { opacity: 0; transform: translate(-50%, 22px) scale(.65) rotate(-5deg); }
+            60% { opacity: 1; transform: translate(-50%, -4px) scale(1.06) rotate(2deg); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(0); }
         }
 
         @keyframes solaris-mode-sweep {
