@@ -1,0 +1,20 @@
+<div class="grid">
+    {% for item in products %}
+        <article class="card">
+            {% if item.image %}
+                <div class="card-media"><img class="card-img" src="{{ asset(item.image) }}" alt="" loading="lazy" decoding="async"></div>
+            {% endif %}
+            <span class="badge">{{ item.categorie|upper }}</span>
+            <h3>{{ item.nom }}</h3>
+            <p>{{ item.description }}</p>
+            <p class="price">{{ item.prix|number_format(2, ',', ' ') }} €</p>
+            {% if item.stock is not null and item.stock <= 0 %}
+                <span>Indisponible</span>
+            {% else %}
+                <a class="btn-cart" href="{{ path('app_cart_add', {id: item.id}) }}">Ajouter au panier</a>
+            {% endif %}
+        </article>
+    {% else %}
+        <p class="empty-state">Aucun article disponible pour le moment.</p>
+    {% endfor %}
+</div>

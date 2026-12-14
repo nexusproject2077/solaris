@@ -1,0 +1,18 @@
+{% import 'public/_logo.html.twig' as solaris %}
+<div class="frise-grecque" aria-hidden="true"></div>
+<footer class="public-footer">
+    <div class="public-footer-inner">
+        <div>
+            <a href="{{ path('app_home') }}" aria-label="Solaris : accueil">{{ solaris.logo() }}</a>
+            <p>Les Légendes au Soleil</p>
+            <p>Parc fictif · Projet universitaire SAE 301</p>
+        </div>
+        <nav aria-label="Navigation de pied de page">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <a href="{{ path('app_park') }}">Le parc</a>
+            <a href="{{ path('app_tickets') }}">Billets</a>
+            <a href="{{ path('app_creneaux_list') }}">Spectacles</a>
+            <a href="{{ path('app_contact') }}">Contact</a>
+        </nav>
+    </div>
+</footer>

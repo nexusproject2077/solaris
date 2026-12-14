@@ -1,0 +1,19 @@
+{% import '_icons.html.twig' as icons %}
+{% set returnRoute = app.request.attributes.get('_route') %}
+{% set returnParams = returnRoute == 'app_park_experience' ? {experience: app.request.attributes.get('slug')} : {} %}
+<div class="container public-tools">
+    <div class="solaris-mode-tools">
+        {% if mode == 'explorateur' %}
+            <a href="{{ path('app_switch_mode', {mode: 'monument', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="monument">{{ icons.lune(15) }} Passer en Mode Adulte</a>
+        {% else %}
+            <a href="{{ path('app_switch_mode', {mode: 'explorateur', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="explorateur">{{ icons.soleil(15) }} Passer en Mode Enfant</a>
+        {% endif %}
+        <a href="{{ path('app_creneaux_list') }}">Spectacles</a>
+        {% if app.user %}
+            <a href="{{ path('app_my_orders') }}">Mes commandes</a>
+        {% endif %}
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_admin_dashboard') }}">Administration</a>
+        {% endif %}
+    </div>
+</div>

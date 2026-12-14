@@ -1,0 +1,333 @@
+    <div class="solaris-scrollbar" role="scrollbar" aria-label="Défilement de la page" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+        <div class="solaris-scroll-rail" aria-hidden="true"><div class="solaris-scroll-fill"></div></div>
+        <div class="solaris-scroll-thumb" aria-hidden="true"></div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const messagesDieux = {
+                apollon: "Ton protecteur est Apollon ! Commence ton aventure par Le Char d'Hélios au Sanctuaire d'Apollon.",
+                poseidon: "Ton protecteur est Poséidon ! Direction Les Côtes de Poséidon pour affronter les vagues géantes.",
+                ares: "Ton protecteur est Arès ! Prouve ton courage dans L'Arène des Titans."
+            };
+
+            const resultatDieu = document.getElementById('resultat-dieu');
+            const boutonsDieux = document.querySelectorAll('[data-dieu]');
+
+            boutonsDieux.forEach((bouton) => {
+                bouton.addEventListener('click', () => {
+                    const dieu = bouton.dataset.dieu;
+
+                    if (resultatDieu && messagesDieux[dieu]) {
+                        resultatDieu.textContent = messagesDieux[dieu];
+                    }
+                });
+            });
+
+            const boutonsFiltres = document.querySelectorAll('[data-filtre]');
+            const attractions = document.querySelectorAll('.attraction-item');
+
+            boutonsFiltres.forEach((bouton) => {
+                bouton.addEventListener('click', () => {
+                    const niveau = bouton.dataset.filtre;
+
+                    boutonsFiltres.forEach((element) => {
+                        const actif = element === bouton;
+
+                        element.classList.toggle('active', actif);
+                        element.setAttribute('aria-pressed', String(actif));
+                    });
+
+                    attractions.forEach((attraction) => {
+                        const correspond =
+                            niveau === 'tous' ||
+                            attraction.dataset.sensations === niveau;
+
+                        attraction.hidden = !correspond;
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+            const hero = document.querySelector('.hero-banner');
+
+            if (hero) {
+                let frame = null;
+                let sunX = 0;
+                let sunY = 0;
+
+                const updateSun = () => {
+                    hero.style.setProperty('--sun-x', `${sunX}px`);
+                    hero.style.setProperty('--sun-y', `${sunY}px`);
+                    frame = null;
+                };
+
+                const requestSunUpdate = () => {
+                    if (frame === null) {
+                        frame = requestAnimationFrame(updateSun);
+                    }
+                };
+
+                const resetSun = () => {
+                    sunX = 0;
+                    sunY = 0;
+                    requestSunUpdate();
+                };
+
+                hero.addEventListener('pointermove', (event) => {
+                    if (!precisePointer.matches || event.pointerType !== 'mouse') {
+                        return;
+                    }
+
+                    const rect = hero.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+
+                    sunX = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+                    sunY = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+                    requestSunUpdate();
+                }, { passive: true });
+
+                hero.addEventListener('pointerleave', resetSun);
+                hero.addEventListener('pointercancel', resetSun);
+                precisePointer.addEventListener('change', resetSun);
+            }
+
+            const modeLinks = document.querySelectorAll('a[data-solaris-mode]');
+            let transitionInProgress = false;
+            let activeVeil = null;
+            let navigationTimer = null;
+            let recoveryTimer = null;
+
+
+            const resetTransition = () => {
+                clearTimeout(navigationTimer);
+                clearTimeout(recoveryTimer);
+                activeVeil?.remove();
+                activeVeil = null;
+
+                transitionInProgress = false;
+            };
+
+            modeLinks.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
+                        event.shiftKey || event.altKey || event.button !== 0 ||
+                        link.hasAttribute('download') || (link.target && link.target !== '_self')) {
+                        return;
+                    }
+
+                    if (transitionInProgress) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    event.preventDefault();
+                    transitionInProgress = true;
+                    const destination = link.href;
+                    const veil = document.createElement('div');
+                    activeVeil = veil;
+                    veil.className = 'solaris-mode-veil ' +
+                        (link.dataset.solarisMode === 'monument' ? 'to-night' : 'to-day');
+                    veil.setAttribute('aria-hidden', 'true');
+
+                    let navigationStarted = false;
+                    const navigate = () => {
+                        if (navigationStarted || activeVeil !== veil) return;
+                        navigationStarted = true;
+                        clearTimeout(navigationTimer);
+
+                        recoveryTimer = setTimeout(resetTransition, 8000);
+                        window.location.assign(destination);
+                    };
+
+                    veil.addEventListener('animationend', navigate, { once: true });
+                    document.body.appendChild(veil);
+                    navigationTimer = setTimeout(navigate, 750);
+                });
+            });
+
+            window.addEventListener('pageshow', resetTransition);
+
+            const sectionMondes = document.querySelector('.section-mondes');
+            const worldsGrid = sectionMondes?.querySelector('.arches-grid');
+
+            if (worldsGrid) {
+                const arches = Array.from(worldsGrid.querySelectorAll('.arche-card'));
+                const clamp = (value) => Math.min(1, Math.max(0, value));
+                const ease = (value) => value * value * (3 - 2 * value);
+                const overlap = 1.55;
+                let worldsFrame = null;
+
+                const renderWorlds = () => {
+                    worldsFrame = null;
+
+                    if (!arches.length) return;
+
+                    const rect = worldsGrid.getBoundingClientRect();
+                    const viewport = document.documentElement.clientHeight;
+                    const fullyVisibleTop = viewport * 0.20;
+                    const fullyHiddenTop = viewport * 0.45;
+                    const progress = clamp(
+                        (fullyHiddenTop - rect.top) / (fullyHiddenTop - fullyVisibleTop)
+                    );
+                    const timeline = progress * (arches.length - 1 + overlap);
+
+                    arches.forEach((card, index) => {
+                        const phase = ease(clamp((timeline - index) / overlap));
+                        card.style.setProperty('--world-opacity', phase.toFixed(4));
+                        card.style.setProperty('--world-offset', `${((1 - phase) * 42).toFixed(2)}px`);
+                        card.classList.toggle('is-scroll-visible', phase >= 0.99);
+                    });
+
+                    sectionMondes.classList.add('mondes-scroll-ready');
+                };
+
+                const requestWorldsRender = () => {
+                    if (worldsFrame === null) {
+                        worldsFrame = requestAnimationFrame(renderWorlds);
+                    }
+                };
+
+                window.addEventListener('scroll', requestWorldsRender, { passive: true });
+                window.addEventListener('resize', requestWorldsRender, { passive: true });
+                window.addEventListener('pageshow', requestWorldsRender);
+                renderWorlds();
+            }
+
+        })();
+    </script>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const bar = document.querySelector('.solaris-scrollbar');
+            const root = document.documentElement;
+            const page = document.scrollingElement;
+            if (!bar || !page) return;
+
+            const thumb = bar.querySelector('.solaris-scroll-thumb');
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+            const forcedColors = window.matchMedia('(forced-colors: active)');
+            const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+            let frame = null;
+            let drag = null;
+            let metrics = { max: 0, travel: 0, thumbHeight: 0, offset: 0 };
+
+            if (!root.id) root.id = 'solaris-page';
+            bar.setAttribute('aria-controls', root.id);
+
+            const render = () => {
+                frame = null;
+                const max = Math.max(0, page.scrollHeight - page.clientHeight);
+                const enabled = max > 1 && !forcedColors.matches;
+                root.classList.toggle('solaris-scrollbar-ready', enabled);
+                bar.hidden = !enabled;
+                if (!enabled) return;
+
+                const height = bar.clientHeight;
+                const thumbHeight = clamp(height * page.clientHeight / page.scrollHeight, Math.min(42, height), height);
+                const progress = clamp(page.scrollTop / max, 0, 1);
+                const travel = Math.max(0, height - thumbHeight);
+                const offset = travel * progress;
+                metrics = { max, travel, thumbHeight, offset };
+
+                bar.style.setProperty('--scroll-progress', progress.toFixed(5));
+                bar.style.setProperty('--scroll-thumb-height', `${thumbHeight}px`);
+                bar.style.setProperty('--scroll-thumb-offset', `${offset}px`);
+                const percent = String(Math.round(progress * 100));
+                if (bar.getAttribute('aria-valuenow') !== percent) {
+                    bar.setAttribute('aria-valuenow', percent);
+                    bar.setAttribute('aria-valuetext', `${percent} %`);
+                }
+                bar.tabIndex = finePointer.matches ? 0 : -1;
+                if (finePointer.matches) bar.removeAttribute('aria-hidden');
+                else bar.setAttribute('aria-hidden', 'true');
+            };
+
+            const requestRender = () => {
+                if (frame === null) frame = requestAnimationFrame(render);
+            };
+
+            const scrollTo = (top) => {
+                window.scrollTo({ top: clamp(top, 0, metrics.max), behavior: 'instant' });
+                requestRender();
+            };
+
+            const moveThumb = (event) => {
+                if (!drag || !metrics.travel) return;
+                const localY = event.clientY - bar.getBoundingClientRect().top;
+                const progress = clamp((localY - drag.grabOffset) / metrics.travel, 0, 1);
+                scrollTo(progress * metrics.max);
+            };
+
+            bar.addEventListener('pointerdown', (event) => {
+                if (!finePointer.matches || event.button !== 0 || !metrics.travel || drag) return;
+                event.preventDefault();
+                bar.focus({ preventScroll: true });
+                const rect = thumb.getBoundingClientRect();
+                const onThumb = event.clientY >= rect.top && event.clientY <= rect.bottom;
+                drag = {
+                    id: event.pointerId,
+                    grabOffset: onThumb ? event.clientY - rect.top : metrics.thumbHeight / 2
+                };
+                bar.setPointerCapture(event.pointerId);
+                bar.classList.add('is-dragging');
+                if (!onThumb) moveThumb(event);
+            });
+
+            bar.addEventListener('pointermove', (event) => {
+                if (drag?.id === event.pointerId) moveThumb(event);
+            });
+
+            const endDrag = (event) => {
+                if (drag?.id !== event.pointerId) return;
+                drag = null;
+                bar.classList.remove('is-dragging');
+                if (bar.hasPointerCapture(event.pointerId)) bar.releasePointerCapture(event.pointerId);
+            };
+
+            bar.addEventListener('pointerup', endDrag);
+            bar.addEventListener('pointercancel', endDrag);
+            bar.addEventListener('lostpointercapture', endDrag);
+
+            bar.addEventListener('keydown', (event) => {
+                const top = page.scrollTop;
+                const step = 48;
+                const pageStep = page.clientHeight * .9;
+                const targets = {
+                    ArrowDown: top + step, ArrowUp: top - step,
+                    PageDown: top + pageStep, PageUp: top - pageStep,
+                    Home: 0, End: metrics.max,
+                    ' ': top + (event.shiftKey ? -pageStep : pageStep)
+                };
+                if (!Object.hasOwn(targets, event.key)) return;
+                event.preventDefault();
+                scrollTo(targets[event.key]);
+            });
+
+            window.addEventListener('scroll', requestRender, { passive: true });
+            window.addEventListener('resize', requestRender, { passive: true });
+            window.addEventListener('pageshow', requestRender);
+            finePointer.addEventListener('change', requestRender);
+            forcedColors.addEventListener('change', requestRender);
+
+            if ('ResizeObserver' in window) {
+                const observer = new ResizeObserver(requestRender);
+                observer.observe(document.body);
+                observer.observe(root);
+            }
+
+            if (document.fonts) document.fonts.ready.then(requestRender);
+            render();
+        })();
+    </script>

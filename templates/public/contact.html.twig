@@ -1,0 +1,59 @@
+{% extends 'public/layout.html.twig' %}
+
+{% block page_content %}
+    <section class="public-page-heading">
+        <p class="eyebrow">Nous sommes là pour vous</p>
+        <h1>Contact</h1>
+        <p>Une question sur les attractions, la billetterie ou les spectacles ? Retrouvez les informations utiles pour préparer votre visite.</p>
+    </section>
+    <div class="container public-content">
+        <div class="contact-grid">
+            <section class="contact-card">
+                <h2>Nous contacter</h2>
+                {% for message in app.flashes('contact_success') %}
+                    <p class="contact-message" role="status">{{ message }}</p>
+                {% endfor %}
+                {% if error %}<p class="contact-message" role="alert">{{ error }}</p>{% endif %}
+                {% if contact_enabled %}
+                    <form method="post" action="{{ path('app_contact') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('solaris_contact') }}">
+                        <label for="contact-name">Nom</label>
+                        <input id="contact-name" name="nom" maxlength="120" autocomplete="name" value="{{ values.nom }}" required>
+                        <label for="contact-email">Adresse e-mail</label>
+                        <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" value="{{ values.email }}" required>
+                        <label for="contact-subject">Sujet</label>
+                        <input id="contact-subject" name="sujet" maxlength="150" value="{{ values.sujet }}" required>
+                        <label for="contact-message">Votre message</label>
+                        <textarea id="contact-message" name="message" maxlength="3000" rows="6" required>{{ values.message }}</textarea>
+                        <button class="btn-cart" type="submit">Envoyer le message</button>
+                    </form>
+                {% else %}
+                    <p>Le service de messagerie de Solaris n’est pas encore configuré. En attendant, vous pouvez consulter les informations du parc et les questions fréquentes.</p>
+                    <div class="experience-links">
+                        <a class="btn-cart" href="{{ path('app_park') }}">Découvrir le parc</a>
+                        <a class="btn-cart" href="{{ path('app_tickets') }}">Billetterie</a>
+                    </div>
+                {% endif %}
+            </section>
+            <section class="contact-card">
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Comment réserver un billet ?</summary>
+                    <p>Choisissez vos billets et pass dans la <a href="{{ path('app_tickets') }}">billetterie</a>, puis consultez votre panier.</p>
+                </details>
+                <details>
+                    <summary>Les attractions sont-elles adaptées aux enfants ?</summary>
+                    <p>Consultez les tailles minimales et niveaux de sensations dans la page <a href="{{ path('app_park') }}">Le parc</a>.</p>
+                </details>
+                <details>
+                    <summary>Comment réserver un spectacle ?</summary>
+                    <p>Consultez les <a href="{{ path('app_creneaux_list') }}">créneaux disponibles</a>. Une réduction de 15 % est appliquée dès quatre participants sur les réservations concernées.</p>
+                </details>
+                <details>
+                    <summary>Les paiements sont-ils réels ?</summary>
+                    <p>Non. Solaris est un parc fictif réalisé dans le cadre d’un projet universitaire. Les paiements sont simulés.</p>
+                </details>
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% import 'public/_logo.html.twig' as solaris %}
+{% import '_icons.html.twig' as icons %}
+        <nav class="top-nav" aria-label="Navigation principale">
+            <a class="brand-logo" href="{{ path('app_home') }}" aria-label="Solaris : accueil">
+                {{ solaris.logo() }}
+            </a>
+            <div class="nav-links">
+                {% for entry in [
+                    {key: 'home', route: 'app_home', label: 'Accueil'},
+                    {key: 'park', route: 'app_park', label: 'Le parc'},
+                    {key: 'tickets', route: 'app_tickets', label: 'Billets'},
+                    {key: 'contact', route: 'app_contact', label: 'Contact'}
+                ] %}
+                    <a href="{{ path(entry.route) }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ entry.label }}</a>
+                {% endfor %}
+            </div>
+            <div class="nav-icons">
+                {% if app.user %}
+                    <a class="icon-circle-user" href="{{ path('app_logout') }}" aria-label="Déconnexion">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg>
+                    </a>
+                {% else %}
+                    <a class="icon-circle-user" href="{{ path('app_login') }}" aria-label="Connexion">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 23a9 9 0 0 1 18 0"/></svg>
+                    </a>
+                {% endif %}
+                <a class="icon-circle-cart" href="{{ path('app_cart') }}" aria-label="Panier">{{ icons.panier(20) }}</a>
+            </div>
+        </nav>

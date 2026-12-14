@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page_title|default('Les Légendes au Soleil') }} | Solaris{% endblock %}
+
+{% block body %}
+    {% include 'public/_styles.html.twig' %}
+    <header class="hero-wrapper">
+        {% include 'public/_nav.html.twig' %}
+        {% block public_hero %}{% endblock %}
+    </header>
+    <div class="frise-grecque" aria-hidden="true"></div>
+
+    {% if page_section != 'home' %}
+        {% include 'public/_tools.html.twig' %}
+    {% endif %}
+
+    <main id="contenu">
+        {% block page_content %}{% endblock %}
+    </main>
+
+    {% if page_section == 'home' %}
+        {% include 'public/_tools.html.twig' %}
+    {% endif %}
+    {% include 'public/_footer.html.twig' %}
+    {% include 'public/_scripts.html.twig' %}
+{% endblock %}

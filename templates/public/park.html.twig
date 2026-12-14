@@ -1,0 +1,96 @@
+{% extends 'public/layout.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block page_content %}
+    <section class="public-page-heading">
+        <p class="eyebrow">Explorez Solaris</p>
+        <h1>Le parc</h1>
+        <p>Quatre univers, des attractions pour tous les âges et des aventures inspirées des grandes civilisations antiques.</p>
+    </section>
+    {% include 'public/_worlds.html.twig' %}
+    <div class="frise-grecque" aria-hidden="true"></div>
+    <div class="container public-content">
+        <section aria-labelledby="incontournables-title">
+            <h2 id="incontournables-title">Les incontournables</h2>
+            <div class="grid">
+                {% for moment in moments %}
+                    <article class="card">
+                        <div class="card-media"><img class="card-img" src="{{ asset(moment.image) }}" alt="" loading="lazy"></div>
+                        <span class="badge">{{ moment.zone }}</span>
+                        <h3>{{ moment.titre }}</h3>
+                        <p>{{ moment.description }}</p>
+                        <a class="btn-cart" href="{{ path('app_park_experience', {slug: moment.theme}) }}">Découvrir l’attraction</a>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+            <section class="interactive-box">
+                <h2>
+                    {% if mode == 'explorateur' %}
+                        Bienvenue jeune héros ! Suis Râyon et pars à l'aventure
+                    {% else %}
+                        Préparez votre journée à Solaris
+                    {% endif %}
+                </h2>
+
+                {% if mode == 'explorateur' %}
+                    <p>Quel est ton style d'aventurier aujourd'hui ?<br>Clique pour découvrir ton dieu protecteur !</p>
+
+                    <button class="interactive-btn" type="button" data-dieu="apollon">La lumière et la musique</button>
+                    <button class="interactive-btn" type="button" data-dieu="poseidon">Les vagues et les océans</button>
+                    <button class="interactive-btn" type="button" data-dieu="ares">La vitesse et le courage</button>
+
+                    <p id="resultat-dieu" aria-live="polite"></p>
+                {% else %}
+                    <p>Sélectionnez nos attractions selon l'intensité recherchée.</p>
+
+                    <div id="filtres-sensations">
+                        <button class="filter-pill active" type="button" data-filtre="tous" aria-pressed="true">Toutes</button>
+                        <button class="filter-pill" type="button" data-filtre="familial" aria-pressed="false">Familial</button>
+                        <button class="filter-pill" type="button" data-filtre="modere" aria-pressed="false">Modéré</button>
+                        <button class="filter-pill" type="button" data-filtre="fort" aria-pressed="false">Sensations fortes</button>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section id="attractions">
+                <h2>
+                    {{ icons.coaster(22) }}
+                    {{ mode == 'explorateur' ? 'Tes épreuves héroïques' : 'Nos attractions' }}
+                </h2>
+
+                <div class="grid">
+                    {% for attraction in attractions %}
+                        <article class="card attraction-item" data-sensations="{{ attraction.niveauSensations|default('')|lower|replace({'é': 'e', 'sensations fortes': 'fort', 'fortes': 'fort'}) }}">
+                            {% if attraction.image %}
+                                <div class="card-media">
+                                    <img class="card-img" src="{{ asset(attraction.image) }}" alt="{{ attraction.nom }}" loading="lazy">
+                                </div>
+                            {% endif %}
+
+                            <span class="badge">{{ attraction.zone.nom }}</span>
+                            <h3>{{ attraction.nom }}</h3>
+                            <p>{{ mode == 'explorateur' ? attraction.descriptionEnfant : attraction.descriptionAdulte }}</p>
+
+                            <p class="meta">
+                                {% if mode == 'explorateur' %}
+                                    {{ icons.taille() }} Dès {{ attraction.tailleMin }} cm
+                                {% else %}
+                                    {{ icons.eclair() }} {{ attraction.niveauSensations|default('') }}
+                                    | {{ icons.taille() }} Min. {{ attraction.tailleMin }} cm
+                                    | {{ icons.sablier() }} {{ attraction.tempsAttente }} min d'attente
+                                {% endif %}
+                            </p>
+                        </article>
+                    {% else %}
+                        <p class="empty-state">Aucune attraction disponible pour le moment.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        <section class="interactive-box">
+            <h2>Spectacles et ateliers</h2>
+            <p>Découvrez les créneaux disponibles et réservez vos activités à capacité limitée.</p>
+            <a class="btn-cart" href="{{ path('app_creneaux_list') }}">Voir les spectacles</a>
+        </section>
+    </div>
+{% endblock %}

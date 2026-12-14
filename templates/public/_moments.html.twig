@@ -1,0 +1,28 @@
+        <section class="section-moments" id="moments" aria-labelledby="moments-title">
+            <h2 id="moments-title">Les meilleurs moments</h2>
+            <p class="intro">
+                Râ en Égypte, Hélios en Grèce, Sol à Rome : le même astre, trois civilisations.<br>
+                Passez les portes des univers et plongez dans un nouveau monde !
+            </p>
+
+            <div class="moments-list">
+                {% for moment in moments %}
+                    <article class="moment-card moment-card--{{ moment.theme }}">
+                        <div class="moment-visual" aria-hidden="true"{% if moment.theme in ['nil', 'neptune'] and moment.image %} style="--moment-photo: url('{{ asset(moment.image) }}')"{% endif %}>
+                            {% if moment.image and moment.theme not in ['nil', 'neptune'] %}
+                                <img src="{{ asset(moment.image) }}" alt="" loading="lazy" decoding="async">
+                            {% endif %}
+                        </div>
+                        <div class="moment-content">
+                            <h3>{{ moment.titre }}</h3>
+                            <p>{{ moment.description }}</p>
+                            <p class="moment-meta">{{ moment.zone }} · {{ moment.type }}</p>
+                            <a class="moment-link" href="{{ path('app_park_experience', {slug: moment.theme}) }}" aria-label="Voir l’attraction : {{ moment.titre }}">
+                                Voir l’attraction
+                                <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>

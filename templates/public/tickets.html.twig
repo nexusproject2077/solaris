@@ -1,0 +1,25 @@
+{% extends 'public/layout.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block page_content %}
+    <section class="public-page-heading">
+        <p class="eyebrow">Préparez votre visite</p>
+        <h1>Billets et pass</h1>
+        <p>Choisissez vos entrées, préparez votre journée et retrouvez vos sélections dans votre panier.</p>
+        <div class="experience-links">
+            <a class="btn-cart" href="{{ path('app_cart') }}">{{ icons.panier(18) }} Mon panier</a>
+            <a class="btn-cart" href="{{ path('app_creneaux_list') }}">Réserver un spectacle</a>
+        </div>
+    </section>
+    <div class="container public-content">
+        <section id="billetterie">
+            <h2>{{ icons.billet(22) }} Billetterie</h2>
+            {% include 'public/_products.html.twig' with {products: billets} %}
+        </section>
+        <section id="boutique">
+            <h2>Boutique Solaris</h2>
+            {% include 'public/_products.html.twig' with {products: boutique} %}
+        </section>
+        <p>Solaris est un projet fictif : les commandes et paiements sont simulés.</p>
+    </div>
+{% endblock %}

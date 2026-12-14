@@ -1,0 +1,21 @@
+{% extends 'public/layout.html.twig' %}
+
+{% block page_content %}
+    <section class="public-page-heading">
+        <p class="eyebrow">{{ experience.zone }}</p>
+        <h1>{{ experience.titre }}</h1>
+        <p>{{ experience.type }}</p>
+    </section>
+    <div class="container public-content">
+        <img class="experience-photo" src="{{ asset(experience.image) }}" alt="{{ experience.titre }}">
+        <section class="interactive-box">
+            <h2>Vivez l’aventure</h2>
+            <p>{{ experience.description }}</p>
+            <p>{{ experience.presentation }}</p>
+            <div class="experience-links">
+                <a class="btn-cart" href="{{ path('app_tickets') }}">Découvrir les billets</a>
+                <a class="btn-cart" href="{{ path('app_park') }}">Toutes les attractions</a>
+            </div>
+        </section>
+    </div>
+{% endblock %}

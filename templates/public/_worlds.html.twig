@@ -1,0 +1,51 @@
+        <section class="section-mondes" id="mondes">
+            <h2>Quatre mondes, un seul Soleil</h2>
+            <p class="intro">
+                Râ en Égypte, Hélios en Grèce, Sol à Rome : le même astre, trois civilisations.<br>
+                Passez les portes des univers et plongez dans un nouveau monde !
+            </p>
+            {% set mondes = [
+                {
+                    nom: 'La Vallée du Nil',
+                    description: 'Attractions familiales, adaptées aux grands et aux petits.'
+                },
+                {
+                    nom: 'Le Mont Olympe',
+                    description: 'Attractions à sensations fortes, ne convient pas aux petits enfants.'
+                },
+                {
+                    nom: 'Le Forum des Légendes',
+                    description: 'Spectacles et show en plein air'
+                },
+                {
+                    nom: 'Les Eaux de Neptune',
+                    description: 'Attractions aquatiques, piscines et rivières sauvages.',
+                    complement: 'Ouvert de Juin à Septembre.'
+                }
+            ] %}
+
+            <div class="arches-grid">
+                {% for monde in mondes %}
+                    {% set imageMonde = null %}
+                    {% for zone in zones %}
+                        {% if zone.nom|lower == monde.nom|lower and zone.image|default(null) %}
+                            {% set imageMonde = zone.image %}
+                        {% endif %}
+                    {% endfor %}
+                    <article class="arche-card">
+                        <div class="arche-frame">
+                            {% if imageMonde %}
+                                <img src="{{ asset(imageMonde) }}" alt="" loading="lazy">
+                            {% endif %}
+                        </div>
+                        <h3>{{ monde.nom }}</h3>
+                        <p>
+                            {{ monde.description }}
+                            {% if monde.complement is defined %}
+                                <br>{{ monde.complement }}
+                            {% endif %}
+                        </p>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
