@@ -135,9 +135,20 @@
                     const destination = link.href;
                     const veil = document.createElement('div');
                     activeVeil = veil;
-                    veil.className = 'solaris-mode-veil ' +
-                        (link.dataset.solarisMode === 'explorateur' ? 'to-night' : 'to-day');
+                    const toChild = link.dataset.solarisMode === 'explorateur';
+                    veil.className = 'solaris-mode-veil ' + (toChild ? 'to-child' : 'to-adult');
                     veil.setAttribute('aria-hidden', 'true');
+
+                    if (toChild) {
+                        veil.innerHTML = '<div class="solaris-mode-adventure">' +
+                            '<svg class="solaris-mode-sun" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<g stroke="#25183F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+                            '<path d="M80 5l9 23 19-17 1 27 25-8-8 25 27 1-17 19 23 9-23 9 17 19-27 1 8 25-25-8-1 27-19-17-9 23-9-23-19 17-1-27-25 8 8-25-27-1 17-19-23-9 23-9-17-19 27-1-8-25 25 8 1-27 19 17z" fill="#FFB511" transform="translate(0 -3) scale(.98)"/>' +
+                            '<circle cx="80" cy="80" r="48" fill="#FFDA50"/>' +
+                            '<path d="M54 72q8-11 16 0M90 72q8-11 16 0M66 91q14 22 28 0z" fill="#FFF3DC"/>' +
+                            '</g><ellipse cx="49" cy="85" rx="8" ry="5" fill="#F6A28D"/><ellipse cx="111" cy="85" rx="8" ry="5" fill="#F6A28D"/>' +
+                            '</svg><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span><span class="solaris-mode-spark"></span></div>';
+                    }
 
                     let navigationStarted = false;
                     const navigate = () => {
@@ -149,9 +160,13 @@
                         window.location.assign(destination);
                     };
 
-                    veil.addEventListener('animationend', navigate, { once: true });
+                    veil.addEventListener('animationend', (animationEvent) => {
+                        if (animationEvent.target === veil && animationEvent.animationName === 'solaris-mode-sweep') {
+                            navigate();
+                        }
+                    });
                     document.body.appendChild(veil);
-                    navigationTimer = setTimeout(navigate, 750);
+                    navigationTimer = setTimeout(navigate, toChild ? 1050 : 750);
                 });
             });
 
