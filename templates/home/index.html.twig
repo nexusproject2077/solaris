@@ -738,6 +738,154 @@
             color: var(--heading);
         }
         {% endif %}
+
+        .section-moments {
+            --moment-slope: clamp(32px, 5.2vw, 100px);
+            --moment-border: var(--terre);
+            padding: clamp(22px, 1.9vw, 38px) var(--marge) clamp(48px, 5vw, 95px);
+            background: var(--background);
+            color: var(--accent);
+        }
+
+        .section-moments h2 {
+            margin: 0 0 .52em;
+            font-size: clamp(30px, 3.2vw, 58px);
+            line-height: 1.15;
+            color: var(--accent);
+        }
+
+        .section-moments .intro {
+            margin: 0 0 clamp(20px, 2vw, 36px);
+            font-size: clamp(14px, 1.24vw, 23px);
+            line-height: 1.55;
+        }
+
+        .moments-list {
+            display: grid;
+            gap: clamp(7px, .7vw, 12px);
+        }
+
+        .moment-card {
+            --moment-shape: polygon(0 var(--moment-slope), 100% 0, 100% 100%, 0 100%);
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: flex-end;
+            min-height: clamp(270px, 27vw, 490px);
+            padding: calc(var(--moment-slope) + 22px) clamp(24px, 4vw, 72px) clamp(25px, 3vw, 54px);
+            background: var(--moment-border);
+            clip-path: var(--moment-shape);
+        }
+
+        .moment-card:nth-child(2) {
+            --moment-shape: polygon(0 0, 100% 0, 100% calc(100% - var(--moment-slope)), 0 100%);
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding-top: clamp(25px, 3vw, 54px);
+            padding-bottom: calc(var(--moment-slope) + 22px);
+        }
+
+        .moment-card:nth-child(3) {
+            margin-top: calc(-1 * var(--moment-slope));
+        }
+
+        .moment-visual {
+            position: absolute;
+            inset: clamp(3px, .3vw, 5px);
+            overflow: hidden;
+            clip-path: var(--moment-shape);
+            z-index: -1;
+            background: var(--moment-fallback);
+        }
+
+        .moment-visual img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 650ms cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .moment-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(20, 12, 8, .83), rgba(20, 12, 8, .40) 43%, transparent 78%);
+        }
+
+        .moment-card:nth-child(2) .moment-visual::after {
+            background: linear-gradient(270deg, rgba(20, 12, 8, .83), rgba(20, 12, 8, .40) 43%, transparent 78%);
+        }
+
+        .moment-card--pegase { --moment-fallback: linear-gradient(135deg, #72482D, #C38D50); }
+        .moment-card--nil { --moment-fallback: linear-gradient(120deg, #D49C3A, #A66A35 55%, #57321F); }
+        .moment-card--neptune { --moment-fallback: linear-gradient(120deg, #193E4D, #397A86 55%, #8FAEA6); }
+
+        .moment-content {
+            width: min(100%, 440px);
+            position: relative;
+            color: #FFFFFF;
+        }
+
+        .moment-content h3 {
+            margin: 0 0 .45rem;
+            color: #FFFFFF;
+            font-size: clamp(25px, 2.5vw, 44px);
+            line-height: 1.12;
+        }
+
+        .moment-content p {
+            margin: 0 0 .65rem;
+            color: #FFFFFF;
+            font-size: clamp(13px, 1.05vw, 17px);
+            line-height: 1.5;
+        }
+
+        .moment-content .moment-meta {
+            margin-bottom: 1rem;
+            color: #FFF1D8;
+            font-size: .85rem;
+        }
+
+        .moment-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            min-height: 44px;
+            padding: .6rem 1.05rem;
+            border: 2px solid #FFF1D8;
+            border-radius: 999px;
+            background: #A64C30;
+            color: #FFFFFF;
+            font-family: var(--titre);
+            font-size: clamp(16px, 1.45vw, 25px);
+            text-decoration: none;
+            transition: background-color 200ms ease, transform 250ms ease;
+        }
+
+        .moment-link svg { width: .55em; height: 1em; }
+        .moment-link:focus-visible { outline: 3px solid #FFB511; outline-offset: 4px; }
+
+        @media (hover: hover) and (pointer: fine) {
+            .moment-card:hover .moment-visual img { transform: scale(1.035); }
+            .moment-link:hover { background: #843B24; transform: translateX(3px); }
+        }
+
+        @media (max-width: 768px) {
+            .section-moments { --moment-slope: 24px; }
+            .moment-card { min-height: 295px; padding-inline: 22px; }
+            .moment-card:nth-child(2) { justify-content: flex-start; }
+            .moment-card:nth-child(2) .moment-visual::after,
+            .moment-visual::after {
+                background: linear-gradient(90deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .35));
+            }
+        }
+
+        {% if mode != 'explorateur' %}
+        .section-moments { --moment-border: var(--or); color: var(--text-muted); }
+        .section-moments h2 { color: var(--heading); }
+        {% endif %}
     </style>
 
     <header class="hero-wrapper">
@@ -831,6 +979,64 @@
                 {% endfor %}
             </div>
         </section>
+        <div class="frise-grecque" aria-hidden="true"></div>
+
+        <section class="section-moments" id="moments" aria-labelledby="moments-title">
+            <h2 id="moments-title">Les meilleurs moments</h2>
+            <p class="intro">
+                Râ en Égypte, Hélios en Grèce, Sol à Rome : le même astre, trois civilisations.<br>
+                Passez les portes des univers et plongez dans un nouveau monde !
+            </p>
+
+            {% set moments = [
+                {
+                    titre: 'Le vol de Pégase',
+                    description: 'Prenez votre envol à bord de ce grand huit au cœur de la mythologie grecque.',
+                    zone: 'Le Mont Olympe',
+                    type: 'Attraction à sensations',
+                    theme: 'pegase',
+                    image: 'images/hero-solaris.png'
+                },
+                {
+                    titre: "L’Odyssée du Nil",
+                    description: 'Embarquez sur le fleuve sacré et traversez les portes des temples de Râ.',
+                    zone: 'La Vallée du Nil',
+                    type: 'Attraction familiale',
+                    theme: 'nil',
+                    image: null
+                },
+                {
+                    titre: 'Les Bouées de Neptune',
+                    description: 'Suivez le courant en famille au milieu des cascades et des décors antiques.',
+                    zone: 'Les Eaux de Neptune',
+                    type: 'Attraction aquatique',
+                    theme: 'neptune',
+                    image: null
+                }
+            ] %}
+
+            <div class="moments-list">
+                {% for moment in moments %}
+                    <article class="moment-card moment-card--{{ moment.theme }}">
+                        <div class="moment-visual" aria-hidden="true">
+                            {% if moment.image %}
+                                <img src="{{ asset(moment.image) }}" alt="" loading="lazy" decoding="async">
+                            {% endif %}
+                        </div>
+                        <div class="moment-content">
+                            <h3>{{ moment.titre }}</h3>
+                            <p>{{ moment.description }}</p>
+                            <p class="moment-meta">{{ moment.zone }} · {{ moment.type }}</p>
+                            <a class="moment-link" href="#attractions" aria-label="Voir les attractions : {{ moment.titre }}">
+                                Voir l’attraction
+                                <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
         <div class="frise-grecque" aria-hidden="true"></div>
 
         <div class="container">
