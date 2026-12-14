@@ -5,11 +5,45 @@
     <section class="public-page-heading">
         <p class="eyebrow">Explorez Solaris</p>
         <h1>Le parc</h1>
-        <p>Quatre univers, des attractions pour tous les âges et des aventures inspirées des grandes civilisations antiques.</p>
+        {% if mode == 'explorateur' %}
+            <p>Pars à l’aventure dans les mondes de Solaris ! Explore les temples, découvre les créatures des légendes et choisis les attractions qui te ressemblent.</p>
+        {% else %}
+            <p>À Armissan, près de Narbonne et du littoral méditerranéen, Solaris imagine un parc d’aventure réunissant les mythologies grecque, romaine et égyptienne autour d’un même symbole : le soleil.</p>
+        {% endif %}
+        <div class="experience-links">
+            <a class="btn-cart" href="#attractions">{{ mode == 'explorateur' ? 'Choisir mes attractions' : 'Consulter les attractions' }}</a>
+            <a class="btn-cart" href="#infos-parc">{{ mode == 'explorateur' ? 'Découvrir Solaris' : 'Informations sur le parc' }}</a>
+        </div>
     </section>
     {% include 'public/_worlds.html.twig' %}
     <div class="frise-grecque" aria-hidden="true"></div>
     <div class="container public-content">
+        <section id="infos-parc" aria-labelledby="concept-parc-title">
+            <h2 id="concept-parc-title">{{ mode == 'explorateur' ? 'Une aventure sous le soleil' : 'Un parc, trois civilisations' }}</h2>
+            {% if mode == 'explorateur' %}
+                <p>Le soleil relie les légendes de l’Égypte, de la Grèce et de Rome. Avec Râyon, découvre ces univers, explore leurs décors et trouve les aventures que tu aimerais partager avec ta famille.</p>
+            {% else %}
+                <p>Solaris propose un concept de loisirs immersifs où chacun peut composer sa journée : découvrir des décors antiques, partager des attractions familiales ou rechercher des sensations fortes. Les trois civilisations conservent leurs identités. Les histoires du parc sont des adaptations imaginaires de leurs mythologies, et non des reconstitutions historiques.</p>
+            {% endif %}
+            <div class="grid">
+                <article class="card">
+                    <span class="badge">{{ icons.soleil(18) }} Découverte</span>
+                    <h3>{{ mode == 'explorateur' ? 'Explore les légendes' : 'Immersion mythologique' }}</h3>
+                    <p>{{ mode == 'explorateur' ? 'Découvre des temples, des statues et des histoires de dieux et de héros.' : 'Des univers inspirés des civilisations antiques, avec des décors monumentaux et des récits mythologiques.' }}</p>
+                </article>
+                <article class="card">
+                    <span class="badge">{{ icons.coaster(18) }} Aventure</span>
+                    <h3>{{ mode == 'explorateur' ? 'Amuse-toi à ton rythme' : 'Des expériences pour tous les âges' }}</h3>
+                    <p>{{ mode == 'explorateur' ? 'Choisis des aventures en famille, des jeux d’eau ou des sensations adaptées à ta taille.' : 'Attractions familiales, expériences aquatiques, activités immersives et sensations fortes, selon les préférences et restrictions de chaque visiteur.' }}</p>
+                </article>
+                <article class="card">
+                    <span class="badge">{{ icons.temple(18) }} Partage</span>
+                    <h3>{{ mode == 'explorateur' ? 'Vis une aventure ensemble' : 'Une sortie à partager' }}</h3>
+                    <p>{{ mode == 'explorateur' ? 'Retrouve les spectacles et imagine ton aventure avec tes proches.' : 'Un concept intergénérationnel associant découverte, divertissement et préparation de visite, pour les familles, les couples et les groupes d’amis.' }}</p>
+                </article>
+            </div>
+        </section>
+
         <section aria-labelledby="incontournables-title">
             <h2 id="incontournables-title">Les incontournables</h2>
             <div class="grid">
@@ -74,11 +108,11 @@
 
                             <p class="meta">
                                 {% if mode == 'explorateur' %}
-                                    {{ icons.taille() }} Dès {{ attraction.tailleMin }} cm
+                                    {{ icons.taille() }} Dès {{ attraction.tailleMin }} cm<br>{{ icons.eclair() }} {{ attraction.niveauSensations|default('') }}
                                 {% else %}
                                     {{ icons.eclair() }} {{ attraction.niveauSensations|default('') }}
                                     | {{ icons.taille() }} Min. {{ attraction.tailleMin }} cm
-                                    | {{ icons.sablier() }} {{ attraction.tempsAttente }} min d'attente
+                                    | {{ icons.sablier() }} {{ attraction.tempsAttente }} min d’attente (simulée)
                                 {% endif %}
                             </p>
                         </article>
@@ -87,6 +121,34 @@
                     {% endfor %}
                 </div>
             </section>
+        <section aria-labelledby="visite-title">
+            <h2 id="visite-title">{{ mode == 'explorateur' ? 'Prépare ton aventure' : 'Préparer votre visite' }}</h2>
+            <div class="grid">
+                <article class="card">
+                    <span class="badge">Localisation</span>
+                    <h3>Armissan, Occitanie</h3>
+                    <p>Le parc fictif est imaginé dans l’Aude, près de Narbonne et du littoral méditerranéen. Une destination pensée pour les habitants de la région et les vacanciers.</p>
+                </article>
+                <article class="card">
+                    <span class="badge">Conditions de visite</span>
+                    <h3>{{ mode == 'explorateur' ? 'Vérifie si tu peux monter' : 'Taille et sensations' }}</h3>
+                    <p>{{ mode == 'explorateur' ? 'Regarde la taille minimale et le niveau de sensations de chaque attraction avec un adulte.' : 'Consultez les tailles minimales et niveaux de sensations du catalogue avant de choisir vos attractions. Les temps d’attente affichés sont des données de démonstration, pas des mesures en direct.' }}</p>
+                </article>
+                <article class="card">
+                    <span class="badge">À l’étude</span>
+                    <h3>Les prochaines expériences</h3>
+                    <p>Quêtes et énigmes, parcours des trois civilisations, espaces de restauration et soirées lumineuses : ces idées font partie du dossier de conception. Elles ne constituent pas encore des services disponibles.</p>
+                </article>
+            </div>
+            {% if mode != 'explorateur' %}
+                <div class="experience-links">
+                    <a class="btn-cart" href="{{ path('app_tickets') }}">Consulter les billets et tarifs</a>
+                    <a class="btn-cart" href="{{ path('app_contact') }}">Questions fréquentes</a>
+                </div>
+            {% endif %}
+            <p>Solaris est un projet fictif réalisé dans le cadre de la SAE 301. Les informations et réservations du site servent à la démonstration.</p>
+        </section>
+
         <section class="interactive-box">
             <h2>Spectacles et ateliers</h2>
             <p>Découvrez les créneaux disponibles et réservez vos activités à capacité limitée.</p>
