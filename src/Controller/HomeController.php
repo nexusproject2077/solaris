@@ -218,9 +218,7 @@ final class HomeController extends AbstractController
                 $values[$key] = trim($request->request->getString($key));
             }
 
-            if (!$enabled) {
-                $error = 'Le service de messagerie est indisponible.';
-            } elseif (!$this->isCsrfTokenValid('solaris_contact', $request->request->getString('_token'))) {
+            if (!$this->isCsrfTokenValid('solaris_contact', $request->request->getString('_token'))) {
                 $error = 'Votre session a expiré. Veuillez réessayer.';
             } elseif ($values['nom'] === '' || mb_strlen($values['nom']) > 120
                 || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || strlen($values['email']) > 254
@@ -230,6 +228,10 @@ final class HomeController extends AbstractController
                 $error = 'Vérifiez les champs du formulaire.';
             } elseif (time() - (int) $request->getSession()->get('last_contact_at', 0) < 60) {
                 $error = 'Veuillez patienter avant d’envoyer un autre message.';
+            } elseif (!$enabled) {
+                $request->getSession()->set('last_contact_at', time());
+                $request->getSession()->set('solaris_contact_result', 'simulation');
+                return $this->redirectToRoute('app_contact_success', [], Response::HTTP_SEE_OTHER);
             } else {
                 try {
                     $mail = (new Email())
@@ -241,8 +243,8 @@ final class HomeController extends AbstractController
 
                     (new Mailer(Transport::fromDsn($dsn)))->send($mail);
                     $request->getSession()->set('last_contact_at', time());
-                    $this->addFlash('contact_success', 'Votre message a été transmis.');
-                    return $this->redirectToRoute('app_contact', [], Response::HTTP_SEE_OTHER);
+                    $request->getSession()->set('solaris_contact_result', 'sent');
+                    return $this->redirectToRoute('app_contact_success', [], Response::HTTP_SEE_OTHER);
                 } catch (\Exception $exception) {
                     $logger->error('Solaris contact transport failed', ['exception_class' => $exception::class]);
                     $error = 'Le message n’a pas pu être envoyé. Veuillez réessayer plus tard.';
@@ -257,10 +259,26 @@ final class HomeController extends AbstractController
         ]);
     }
 
+    #[Route('/contact/confirmation', name: 'app_contact_success', methods: ['GET'])]
+    public function contactSuccess(Request $request): Response
+    {
+        $result = $request->getSession()->get('solaris_contact_result');
+        if (!in_array($result, ['simulation', 'sent'], true)) {
+            return $this->redirectToRoute('app_contact');
+        }
+
+        return $this->render('public/confirmation.html.twig', $this->page($request, 'confirmation', 'Confirmation de contact') + [
+            'kind' => 'contact',
+            'simulated' => $result === 'simulation',
+        ]);
+    }
+
+    #[Route('/mentions-legales', name: 'app_legal', methods: ['GET'])]
     #[Route('/a-propos', name: 'app_about', methods: ['GET'])]
+
     public function about(Request $request): Response
     {
-        return $this->render('public/about.html.twig', $this->page($request, 'about', 'À propos du site'));
+        return $this->render('public/about.html.twig', $this->page($request, 'about', 'Mentions légales'));
     }
 
     #[Route('/spectacles', name: 'app_spectacles', methods: ['GET'])]
@@ -283,7 +301,7 @@ final class HomeController extends AbstractController
             }
         }
 
-        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register', 'app_cart', 'app_cart_payment', 'app_visit_payment', 'app_my_orders'], true)) {
+        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register', 'app_cart', 'app_cart_payment', 'app_visit_payment', 'app_my_orders', 'app_profile', 'app_login_success', 'app_register_success', 'app_contact_success', 'app_legal', 'app_payment_success', 'app_reservation_confirmation', 'app_visit_payment_success', 'app_visit_confirmation'], true)) {
             $route = 'app_home';
         }
 

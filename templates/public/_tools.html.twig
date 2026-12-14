@@ -10,6 +10,7 @@
         {% endif %}
         <a href="{{ mode == 'explorateur' ? path('app_park') ~ '#spectacle-enfant' : path('app_creneaux_list') }}">Spectacles</a>
         {% if app.user %}
+            <a href="{{ path('app_profile') }}">Mon compte</a>
             <a href="{{ path('app_my_orders') }}">Mes commandes</a>
         {% endif %}
         {% if is_granted('ROLE_ADMIN') %}

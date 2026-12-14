@@ -1,0 +1,38 @@
+{% extends 'public/layout.html.twig' %}
+{% set child = mode == 'explorateur' %}
+{% set titles = {
+    contact: child ? 'Message bien reçu !' : 'Confirmation de contact',
+    login: child ? 'Te revoilà !' : 'Connexion réussie',
+    register: child ? 'Bienvenue dans l’équipe !' : 'Bienvenue chez Solaris',
+    payment: child ? 'C’est validé !' : 'Paiement simulé validé',
+    reservation: child ? 'Direction l’Olympe !' : 'Votre réservation est confirmée'
+} %}
+{% block page_content %}
+<section class="solaris-confirmation {{ child ? 'is-child' : 'is-adult' }}">
+    <div class="solaris-confirmation-inner">
+        <p class="confirmation-kicker">✦ {{ child ? 'Page de ton carnet' : 'Espace Solaris' }}</p>
+        <svg class="confirmation-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1Q29 19 47 24Q29 29 24 47Q19 29 1 24Q19 19 24 1Z" fill="currentColor"/></svg>
+        <p class="confirmation-label">{{ kind == 'reservation' ? 'Dossier ' ~ reference : {'contact':'Contact','login':'Espace Solaris','register':'Bienvenue chez Solaris','payment':'Paiement simulé'}[kind]|default('Solaris') }}</p>
+        <h1>{{ titles[kind] }}</h1>
+        {% if kind == 'contact' %}
+            <p>{{ simulated ? 'Votre envoi a été simulé. Aucun message réel n’a été transmis.' : 'Votre message a été transmis à Solaris.' }}</p>
+            <a class="solaris-auth-button" href="{{ path('app_home') }}">Revenir à l’accueil →</a>
+        {% elseif kind == 'login' %}
+            <p>Vous êtes connecté. Retrouvez votre profil et vos visites.</p>
+            <a class="solaris-auth-button" href="{{ path('app_profile') }}">Accéder à mon compte →</a>
+        {% elseif kind == 'register' %}
+            <p>Votre compte a été créé. Découvrez votre espace et vos soleils.</p>
+            <a class="solaris-auth-button" href="{{ path('app_profile') }}">Voir mon profil →</a>
+        {% elseif kind == 'payment' %}
+            <p>Aucun montant n’a été débité. Consultez la confirmation de visite.</p>
+            <a class="solaris-auth-button" href="{{ path(reservation_route) }}">Voir ma réservation →</a>
+        {% elseif kind == 'reservation' %}
+            <p>Visite de démonstration · Solaris à Armissan. Aucun billet réel n’est délivré.</p>
+            {% if visit_date %}<p class="confirmation-date">{{ visit_date|date('d/m/Y') }}</p>{% endif %}
+            {% if session_visit|default(false) %}<p>Cette simulation est conservée uniquement dans cette session.</p>{% endif %}
+            <a class="solaris-auth-button" href="{{ path(account_route) }}">Voir mon compte →</a>
+            <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_cart') }}">Voir mon panier</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

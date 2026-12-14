@@ -82,10 +82,15 @@ final class CartController extends AbstractController
                 $this->addFlash('payment_error', 'La date de visite est passée. Modifiez la sélection.');
             } elseif (empty($visit['completed'])) {
                 $visit['completed'] = true;
+                $visit['reference'] = 'SOL-' . strtoupper(bin2hex(random_bytes(6)));
                 $session->set('child_ticket_selection', $visit);
             }
 
-            return $this->redirectToRoute('app_visit_payment', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute(!empty($visit['completed']) ? 'app_visit_payment_success' : 'app_visit_payment', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if (!empty($visit['completed'])) {
+            return $this->redirectToRoute('app_visit_confirmation');
         }
 
         return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif et paiement') + [
@@ -180,9 +185,73 @@ final class CartController extends AbstractController
 
         $session->remove('panier');
 
-        $this->addFlash('success', 'Commande ' . $order->getReference() . ' confirmée en simulation. Aucun paiement effectué.');
+        $session->set('solaris_last_order', $order->getReference());
 
-        return $this->redirectToRoute('app_my_orders');
+        return $this->redirectToRoute('app_payment_success', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/paiement/confirmation', name: 'app_payment_success', methods: ['GET'])]
+    #[Route('/reservation/confirmation', name: 'app_reservation_confirmation', methods: ['GET'])]
+    #[IsGranted('ROLE_USER')]
+    public function orderConfirmation(Request $request): Response
+    {
+        $reference = $request->getSession()->get('solaris_last_order');
+        $order = null;
+        foreach ($this->getUser()->getOrders() as $candidate) {
+            if ($candidate->getReference() === $reference) {
+                $order = $candidate;
+                break;
+            }
+        }
+        if (!$order) {
+            return $this->redirectToRoute('app_my_orders');
+        }
+
+        $kind = $request->attributes->get('_route') === 'app_payment_success' ? 'payment' : 'reservation';
+
+        return $this->render('public/confirmation.html.twig', $this->page($request, 'Confirmation') + [
+            'kind' => $kind,
+            'reference' => $order->getReference(),
+            'visit_date' => $order->getDateVisite(),
+            'reservation_route' => 'app_reservation_confirmation',
+            'account_route' => 'app_profile',
+        ]);
+    }
+
+    #[Route('/visite/paiement/confirmation', name: 'app_visit_payment_success', methods: ['GET'])]
+    #[Route('/visite/confirmation', name: 'app_visit_confirmation', methods: ['GET'])]
+    public function visitConfirmation(Request $request): Response
+    {
+        $session = $request->getSession();
+        $visit = $session->get('child_ticket_selection', []);
+        if (empty($visit['completed'])) {
+            return $this->redirectToRoute('app_visit_payment');
+        }
+        if (empty($visit['reference'])) {
+            $visit['reference'] = 'SOL-' . strtoupper(bin2hex(random_bytes(6)));
+            $session->set('child_ticket_selection', $visit);
+        }
+        $kind = $request->attributes->get('_route') === 'app_visit_payment_success' ? 'payment' : 'reservation';
+
+        return $this->render('public/confirmation.html.twig', $this->page($request, 'Confirmation de visite') + [
+            'kind' => $kind,
+            'reference' => $visit['reference'],
+            'visit_date' => $visit['date'],
+            'reservation_route' => 'app_visit_confirmation',
+            'account_route' => 'app_profile',
+            'session_visit' => true,
+        ]);
+    }
+
+    #[Route('/apercu', name: 'app_cart_drawer', methods: ['GET'])]
+    public function drawer(Request $request, ProductRepository $products): Response
+    {
+        $response = $this->render('cart/_drawer_content.html.twig', $this->page($request, 'Panier') + $this->cartData($request, $products) + [
+            'visit' => $request->getSession()->get('child_ticket_selection', []),
+        ]);
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
     }
 
     #[Route('/mes-commandes', name: 'app_my_orders')]

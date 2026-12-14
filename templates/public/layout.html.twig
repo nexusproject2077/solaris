@@ -22,5 +22,7 @@
         {% include 'public/_tools.html.twig' %}
     {% endif %}
     {% include 'public/_footer.html.twig' %}
+    {% include 'cart/_drawer.html.twig' %}
     {% include 'public/_scripts.html.twig' %}
+    <script src="{{ asset('js/panier-lateral.js') }}" defer></script>
 {% endblock %}

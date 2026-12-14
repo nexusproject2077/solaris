@@ -7,7 +7,7 @@
     {% if app.user %}
         <p>Vous êtes connecté avec {{ app.user.userIdentifier }}.</p>
         <div class="solaris-auth-actions">
-            <a class="solaris-auth-button" href="{{ path('app_my_orders') }}">Mes commandes <span aria-hidden="true">→</span></a>
+            <a class="solaris-auth-button" href="{{ path('app_profile') }}">Mon compte <span aria-hidden="true">→</span></a>
             <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a>
         </div>
     {% else %}

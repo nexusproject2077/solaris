@@ -6,7 +6,7 @@
 {% if visit %}
     <section class="checkout-card checkout-visit-preview">
         <div><h2>Ta visite Solaris</h2><p>{{ visit.date|date('d/m/Y') }} · {{ visit.adults }} adulte(s) · {{ visit.children }} enfant(s)</p><p class="checkout-total">Total <strong>{{ visit.total|number_format(0, ',', ' ') }} €</strong></p></div>
-        <a class="checkout-button" href="{{ path('app_visit_payment') }}">{{ visit.completed|default(false) ? 'Voir ma simulation' : 'Finaliser la visite' }} →</a>
+        <a class="checkout-button" href="{{ path(visit.completed|default(false) ? 'app_visit_confirmation' : 'app_visit_payment') }}">{{ visit.completed|default(false) ? 'Voir ma simulation' : 'Finaliser la visite' }} →</a>
     </section>
 {% endif %}
 {% if items is empty %}

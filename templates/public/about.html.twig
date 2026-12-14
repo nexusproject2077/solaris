@@ -1,22 +1,14 @@
-{% extends 'public/layout.html.twig' %}
-
-{% block page_content %}
-    <section class="public-page-heading">
-        <h1>À propos du site</h1>
-        <p>Découvrez le projet Solaris et le fonctionnement de ce site.</p>
+{% extends 'security/layout.html.twig' %}
+{% block auth_heading %}Mentions légales{% endblock %}
+{% block auth_intro %}Solaris / Informations sur le site{% endblock %}
+{% block auth_form %}
+    <p>Solaris est un projet universitaire de la SAE 301 imaginant un parc mythologique à Armissan, près de Narbonne. Les tarifs, horaires et réservations sont des exemples. Aucun paiement réel ni billet utilisable à l’entrée n’est proposé.</p>
+    <section class="solaris-contact-faq" id="confidentialite">
+        <h2>Données et cookies</h2>
+        <p>Le site utilise une session pour conserver le mode de visite, le panier et la connexion. Les comptes enregistrent le prénom, le nom, l’adresse e-mail et un mot de passe haché. Les commandes du panier classique sont conservées dans la base de données ; les simulations de visite enfant restent en session.</p>
+        <p>Le formulaire de contact transmet les informations saisies si le service de messagerie est configuré. Sinon, l’envoi est simulé. Google Maps et Google Fonts peuvent recevoir des informations de connexion lors de leur chargement.</p>
+        <p>Vous pouvez limiter les cookies dans les réglages de votre navigateur, mais certaines fonctionnalités peuvent alors devenir indisponibles.</p>
+        <p>Ces informations décrivent le prototype universitaire. Les informations de l’éditeur, de l’hébergeur et les modalités complètes de protection des données restent à compléter avant toute exploitation commerciale.</p>
     </section>
-    <div class="container public-content">
-        <section class="contact-card">
-            <h2>Le projet Solaris</h2>
-            <p>Solaris est un projet universitaire de la SAE 301, imaginant un parc d’aventure mythologique à Armissan, près de Narbonne. Le site présente un concept de parc et une démonstration de réservation. Les commandes et paiements sont simulés ; aucun billet réel n’est délivré.</p>
-            <p>Pour toute question concernant le site, consultez la <a href="{{ path('app_contact') }}">page Contact</a>.</p>
-        </section>
-        <section class="contact-card" id="confidentialite" style="margin-top: 1.5rem;">
-            <h2>Données et cookies</h2>
-            <p>Le site utilise une session pour conserver le mode de visite, le panier et l’état de connexion. Lors de la création d’un compte, l’adresse e-mail et le mot de passe haché sont enregistrés pour permettre la connexion.</p>
-            <p>Les cartes intégrées proviennent de Google Maps et les polices sont chargées depuis Google Fonts. Ces services externes peuvent recevoir des informations de connexion, comme l’adresse IP, lors de leur chargement.</p>
-            <p>Pour limiter les cookies, vous pouvez modifier les réglages de votre navigateur. Certaines fonctionnalités, notamment la connexion et le panier, peuvent alors ne plus fonctionner normalement.</p>
-            <p>Ces informations décrivent le fonctionnement du prototype et ne constituent pas une politique de confidentialité complète pour une exploitation commerciale.</p>
-        </section>
-    </div>
+    <div class="solaris-auth-actions"><a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_home') }}">Retour à l’accueil</a><a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_contact') }}">Contact</a></div>
 {% endblock %}

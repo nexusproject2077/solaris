@@ -1,0 +1,21 @@
+{% set labels = {'day':'Billet journée','season':'Pass saison','family':'Pass famille','group':'Pass groupe','fast':'Fast Pass + billet journée','stay':'Pass séjour','night':'Pass nocturne'} %}
+{% set extras = {'parking':{label:'Parking',price:8},'fast':{label:'Fast Pass',price:19},'meal':{label:'Restauration',price:16},'vip':{label:'Expérience VIP',price:59}} %}
+{% if visit %}
+    <section class="drawer-summary">
+        <h3>Détail de la visite</h3>
+        <p><strong>{{ visit.date|date('d/m/Y') }}</strong></p><p><strong>{{ labels[visit.plan] }}</strong></p>
+        <div class="drawer-people"><span>Adultes <strong>{{ visit.adults }}</strong></span><span>Enfants <strong>{{ visit.children }}</strong></span></div>
+        {% for option in visit.options %}<p>{{ extras[option].label }} · {{ extras[option].price * (option == 'parking' ? 1 : visit.adults + visit.children) }} €</p>{% endfor %}
+        <p class="drawer-total">Total <strong>{{ visit.total|number_format(0, ',', ' ') }} €</strong></p>
+    </section>
+    <a class="drawer-button" href="{{ path(visit.completed|default(false) ? 'app_visit_confirmation' : 'app_visit_payment') }}">{{ visit.completed|default(false) ? 'Voir ma réservation' : 'Voir le récapitulatif' }} →</a>
+{% endif %}
+{% if items %}
+    <section class="drawer-summary"><h3>Articles du panier</h3>
+        {% for item in items %}<div class="drawer-item"><span>{{ item.quantite }} × {{ item.product.nom }}</span><strong>{{ (item.quantite * item.product.prix)|number_format(2, ',', ' ') }} €</strong></div>{% endfor %}
+        <p class="drawer-total">Total <strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
+    </section>
+    <a class="drawer-button" href="{{ path('app_cart') }}">Voir mon panier →</a>
+{% elseif not visit %}
+    <p>Votre panier est vide.</p><a class="drawer-button" href="{{ path('app_tickets') }}">Découvrir les billets →</a>
+{% endif %}

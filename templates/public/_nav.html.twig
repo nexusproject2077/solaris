@@ -12,24 +12,19 @@
                     {key: 'contact', route: 'app_contact', label: 'Contact'}
                 ] %}
                     {% set destination = path(entry.route) %}
-                    {% if mode == 'explorateur' %}
-                        {% if entry.key == 'contact' %}
-                            {% set destination = path('app_switch_mode', {mode: 'monument', retour: entry.route}) %}
-                        {% endif %}
-                    {% endif %}
                     <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ entry.label }}</a>
                 {% endfor %}
             </div>
             <div class="nav-icons">
                 {% if app.user %}
-                    <a class="icon-circle-user" href="{{ path('app_logout') }}" aria-label="Déconnexion">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg>
+                    <a class="icon-circle-user" href="{{ path('app_profile') }}" aria-label="Mon compte">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 23a9 9 0 0 1 18 0"/></svg>
                     </a>
                 {% else %}
                     <a class="icon-circle-user" href="{{ path('app_login') }}" aria-label="Connexion">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 23a9 9 0 0 1 18 0"/></svg>
                     </a>
                 {% endif %}
-                <a class="icon-circle-cart" href="{{ path('app_cart') }}" aria-label="Panier">{{ icons.panier(20) }}</a>
+                <a class="icon-circle-cart" href="{{ path('app_cart') }}" data-solaris-cart aria-label="Panier">{{ icons.panier(20) }}</a>
             </div>
         </nav>

@@ -1383,7 +1383,7 @@
         .footer-column h2 { color: #FFDA50; }
         .public-tools .solaris-mode-tools a { border-color: #FFDA50; color: #FFF3DC; }
         {% endif %}
-        {% if page_section == 'account' %}
+        {% if page_section in ['account', 'contact', 'about', 'confirmation'] %}
         body { background: {{ mode == 'explorateur' ? '#FFF3DC' : 'var(--sable)' }}; color-scheme: light; }
         {% if mode == 'explorateur' %}
         .public-tools .solaris-mode-tools a { color: #25183F; border-color: #25183F; }
@@ -1510,4 +1510,66 @@
         @media (max-width: 800px) { .checkout-grid { grid-template-columns: 1fr; } }
         @media (max-width: 440px) { .checkout-fields-row { grid-template-columns: 1fr; } .checkout-button { width: 100%; } .checkout-people { flex-wrap: wrap; } }
         {% endif %}
+
+        .solaris-auth-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+        .solaris-auth-field textarea { display: block; width: 100%; min-height: 100px; resize: vertical; padding: .8rem 1rem; border: 1px solid var(--auth-border); border-radius: 12px; background: var(--auth-bg); color: var(--auth-ink); font: inherit; }
+        .solaris-auth--child textarea { border-radius: 20px; }
+        .solaris-info { font-size: .82rem; }
+        .solaris-contact-faq { margin-top: 1.5rem; border-top: 1px solid var(--auth-border); padding-top: 1rem; }
+        .solaris-contact-faq h2, .solaris-profile h2 { color: var(--auth-title); font: 400 clamp(22px,2.1vw,36px)/1.2 var(--titre); margin: 0 0 .55em; }
+        .solaris-contact-faq a { color: inherit; }
+        .solaris-contact-faq details { padding: .7rem 0; border-bottom: 1px solid var(--auth-border); }
+        .solaris-contact-faq summary { cursor: pointer; font-weight: 600; }
+        .solaris-profile-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+        .solaris-profile .solaris-points { background: var(--auth-button); }
+        .solaris-profile .solaris-points h2 { font-size: clamp(32px,3.8vw,58px); color: var(--auth-ink); }
+        .solaris-profile .solaris-points progress { display: block; width: 100%; height: 10px; appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: #fff; margin: 1rem 0; accent-color: var(--auth-focus); }
+        .solaris-profile progress::-webkit-progress-bar { background: #fff; }
+        .solaris-profile progress::-webkit-progress-value { background: var(--auth-focus); border-radius: 999px; }
+        .solaris-profile progress::-moz-progress-bar { background: var(--auth-focus); border-radius: 999px; }
+        .solaris-profile .solaris-auth-card { overflow-wrap: anywhere; }
+        .solaris-profile.solaris-auth--child .solaris-profile-grid .solaris-auth-card { border: 2px solid #25183f; border-radius: 16px; box-shadow: 4px 5px 0 #25183f; }
+        .solaris-profile-history { margin-top: 1.5rem; }
+        .solaris-history-line { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--auth-border); }
+        .solaris-history-line p { margin: .25rem 0; }
+        .solaris-confirmation {
+            --auth-ink: #4A2511; --auth-border: #D7C6A7; --auth-button: #FFB511; --auth-secondary: #F7E9C9;
+            background: linear-gradient(115deg,#F7E9C9,#F5D38C); color: var(--auth-ink);
+            padding: clamp(48px,6vw,100px) var(--marge); min-height: 50vh;
+        }
+        .solaris-confirmation.is-child { --auth-ink: #25183f; --auth-border: #25183f; --auth-button: #FFDA50; --auth-secondary: #EEE7FB; background: #B6A0F4; }
+        .solaris-confirmation-inner { max-width: 1560px; margin-inline: auto; }
+        .solaris-confirmation h1 { font: 400 clamp(36px,4vw,70px)/1.12 var(--titre); color: var(--auth-ink); margin: .4em 0; }
+        .confirmation-kicker,.confirmation-label { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+        .confirmation-star { width: 42px; height: 42px; margin: .8rem 0; }
+        .confirmation-date { font-weight: 600; }
+        .solaris-confirmation .solaris-auth-button { margin: .6rem .5rem .3rem 0; }
+        .solaris-confirmation.is-child .solaris-auth-button { border: 2px solid #25183f; box-shadow: 2px 3px 0 #25183f; }
+        .solaris-confirmation .solaris-auth-button { display: inline-flex; align-items: center; padding: .75rem 1.15rem; min-height: 44px; border: 1px solid var(--auth-border); border-radius: 8px; background: var(--auth-button); color: var(--auth-ink); text-decoration: none; font: 600 .9rem/1.35 Poppins,sans-serif; }
+        .solaris-confirmation .solaris-auth-secondary { background: var(--auth-secondary); }
+        .solaris-drawer {
+            --drawer-ink: #4A2511; --drawer-bg: #F7E9C9; --drawer-card: #FFF4DC; --drawer-border: #D7C6A7; --drawer-button: #FFB511;
+            position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 410px); max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; overflow-y: auto;
+            padding: clamp(20px,3vw,30px); background: var(--drawer-bg); color: var(--drawer-ink); border: 1px solid var(--drawer-border); border-radius: 16px 0 0 16px; color-scheme: light; box-shadow: -8px 0 30px #0002;
+        }
+        .solaris-drawer.is-child { --drawer-ink: #25183F; --drawer-bg: #EEE7FB; --drawer-card: #EEE7FB; --drawer-border: #D9CBAE; --drawer-button: #FFDA50; border: 2px solid #25183f; }
+        .solaris-drawer[open] { animation: drawer-arrive .3s cubic-bezier(.16,1,.3,1) both; }
+        .solaris-drawer::backdrop { background: #1E1D3A88; }
+        .solaris-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.2rem; }
+        .solaris-drawer h2, .solaris-drawer h3 { font: 400 clamp(24px,2vw,32px)/1.1 var(--titre); color: var(--drawer-ink); margin: 0; }
+        .solaris-drawer h3 { font-size: 24px; margin-bottom: .75rem; }
+        .drawer-summary { padding: 1.2rem; border: 1px solid var(--drawer-border); background: var(--drawer-card); border-radius: 18px; margin: 0 0 1rem; overflow-wrap: anywhere; }
+        .drawer-summary p { margin: .5rem 0; font-size: .9rem; }
+        .drawer-people,.drawer-item { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; margin: .5rem 0; }
+        .drawer-total { display: flex; align-items: baseline; gap: .5rem; font-weight: 600; }
+        .drawer-total strong { font: 400 30px/1.15 var(--titre); }
+        .drawer-button { display: inline-flex; align-items: center; justify-content: center; padding: .7rem .9rem; min-height: 42px; margin-bottom: .8rem; border: 1px solid var(--drawer-border); border-radius: 8px; background: var(--drawer-button); color: var(--drawer-ink); text-decoration: none; font: 600 .86rem/1.3 Poppins,sans-serif; cursor: pointer; }
+        .drawer-header .drawer-button, .solaris-drawer-header .drawer-button { margin-bottom: 0; }
+        .solaris-drawer.is-child .drawer-button { border: 2px solid #25183f; box-shadow: 2px 3px 0 #25183f; }
+        .solaris-drawer .drawer-secondary { background: transparent; box-shadow: none !important; }
+        .drawer-note { font-size: .8rem; font-weight: 600; }
+        .solaris-drawer :focus-visible { outline: 2px solid var(--drawer-ink); outline-offset: 3px; }
+        @keyframes drawer-arrive { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @media (max-width: 700px) { .solaris-profile-grid,.solaris-auth-row { grid-template-columns: 1fr; gap: 0; } .solaris-profile-grid { gap: 1rem; } .solaris-history-line { flex-wrap: wrap; } }
+        @media (prefers-reduced-motion: reduce) { .solaris-drawer[open] { animation: none; } }
     </style>

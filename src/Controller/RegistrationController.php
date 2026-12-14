@@ -34,7 +34,11 @@ class RegistrationController extends AbstractController
 
             // do anything else you need here, like send an email
 
-            return $security->login($user, 'form_login', 'main');
+            $pendingTarget = $request->getSession()->get('_security.main.target_path');
+            $response = $security->login($user, 'form_login', 'main');
+            $request->getSession()->set('solaris_registered_user', $user->getId());
+
+            return $pendingTarget && $response ? $response : $this->redirectToRoute('app_register_success', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('registration/register.html.twig', [

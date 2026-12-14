@@ -4,7 +4,7 @@
 {% set worldsUrl = child ? path('app_park') ~ '#mondes-enfant' : path('app_park') ~ '#mondes' %}
 {% set attractionsUrl = child ? path('app_park') ~ '#attractions-enfant' : path('app_park') ~ '#attractions' %}
 {% set ticketsUrl = path('app_tickets') %}
-{% set contactUrl = child ? path('app_switch_mode', {mode: 'monument', retour: 'app_contact'}) : path('app_contact') %}
+{% set contactUrl = path('app_contact') %}
 <div class="frise-grecque" aria-hidden="true"></div>
 <footer class="public-footer">
     <div class="public-footer-inner">
@@ -42,7 +42,7 @@
         <div class="footer-bottom">
             <p>© {{ "now"|date("Y") }} Solaris — Tous droits réservés</p>
             <nav aria-label="Informations sur le site">
-                <a href="{{ path('app_about') }}">À propos du site</a>
+                <a href="{{ path('app_legal') }}">Mentions légales</a>
                 <a href="{{ path('app_about') }}#confidentialite">Données et cookies</a>
                 <a class="footer-top-link" href="#solaris-top">Retour en haut <span aria-hidden="true">↑</span></a>
             </nav>
