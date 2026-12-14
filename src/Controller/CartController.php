@@ -19,28 +19,81 @@ final class CartController extends AbstractController
     #[Route('/', name: 'app_cart')]
     public function index(Request $request, ProductRepository $productRepository): Response
     {
-        $session = $request->getSession();
-        $mode = $session->get('parcours_mode', 'monument');
-        $panier = $session->get('panier', []);
+        $data = $this->cartData($request, $productRepository);
 
-        $panierComplet = [];
+        return $this->render('cart/index.html.twig', $this->page($request, 'Mon panier') + $data + [
+            'visit' => $request->getSession()->get('child_ticket_selection', []),
+        ]);
+    }
+
+    private function page(Request $request, string $title): array
+    {
+        return [
+            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
+            'page_section' => 'checkout',
+            'page_title' => $title,
+        ];
+    }
+
+    private function cartData(Request $request, ProductRepository $products): array
+    {
+        $items = [];
         $total = 0;
-
-        foreach ($panier as $id => $quantite) {
-            $product = $productRepository->find($id);
-            if ($product) {
-                $panierComplet[] = [
-                    'product' => $product,
-                    'quantite' => $quantite,
-                ];
-                $total += $product->getPrix() * $quantite;
+        foreach ($request->getSession()->get('panier', []) as $id => $quantity) {
+            $product = $products->find($id);
+            if ($product && $quantity > 0) {
+                $items[] = ['product' => $product, 'quantite' => $quantity];
+                $total += $product->getPrix() * $quantity;
             }
         }
 
-        return $this->render('cart/index.html.twig', [
-            'mode' => $mode,
-            'items' => $panierComplet,
-            'total' => $total,
+        return ['items' => $items, 'total' => $total];
+    }
+
+    #[Route('/paiement', name: 'app_cart_payment', methods: ['GET'])]
+    #[IsGranted('ROLE_USER')]
+    public function payment(Request $request, ProductRepository $products): Response
+    {
+        $data = $this->cartData($request, $products);
+        if (!$data['items']) {
+            return $this->redirectToRoute('app_cart');
+        }
+
+        return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif et paiement') + $data + [
+            'source' => 'cart',
+            'visit' => [],
+            'completed' => false,
+        ]);
+    }
+
+    #[Route('/visite/paiement', name: 'app_visit_payment', methods: ['GET', 'POST'])]
+    public function visitPayment(Request $request): Response
+    {
+        $session = $request->getSession();
+        $visit = $session->get('child_ticket_selection', []);
+        if (!$visit || !isset($visit['total'], $visit['date'], $visit['plan'])) {
+            return $this->redirectToRoute('app_cart');
+        }
+
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('visit_payment', $request->request->getString('_token'))) {
+                $this->addFlash('payment_error', 'La session a expiré. Réessayez.');
+            } elseif ($visit['date'] < (new \DateTimeImmutable('today', new \DateTimeZone('Europe/Paris')))->format('Y-m-d')) {
+                $this->addFlash('payment_error', 'La date de visite est passée. Modifiez la sélection.');
+            } elseif (empty($visit['completed'])) {
+                $visit['completed'] = true;
+                $session->set('child_ticket_selection', $visit);
+            }
+
+            return $this->redirectToRoute('app_visit_payment', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif et paiement') + [
+            'source' => 'visit',
+            'visit' => $visit,
+            'items' => [],
+            'total' => $visit['total'],
+            'completed' => !empty($visit['completed']),
         ]);
     }
 
@@ -83,37 +136,42 @@ final class CartController extends AbstractController
         EntityManagerInterface $em
     ): Response {
         $session = $request->getSession();
-        $panier = $session->get('panier', []);
+        if (!$this->isCsrfTokenValid('cart_payment', $request->request->getString('_token'))) {
+            $this->addFlash('payment_error', 'La session a expiré. Réessayez.');
+            return $this->redirectToRoute('app_cart_payment', [], Response::HTTP_SEE_OTHER);
+        }
 
-        if (empty($panier)) {
-            return $this->redirectToRoute('app_home');
+        $data = $this->cartData($request, $productRepository);
+        if (!$data['items']) {
+            return $this->redirectToRoute('app_cart');
+        }
+
+        $dateVisite = $request->request->getString('date_visite');
+        $timezone = new \DateTimeZone('Europe/Paris');
+        $date = null;
+        if ($dateVisite !== '') {
+            $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $dateVisite, $timezone);
+            if (!$date || $date->format('Y-m-d') !== $dateVisite || $date < new \DateTimeImmutable('today', $timezone)) {
+                $this->addFlash('payment_error', 'Choisissez une date de visite valide et non passée.');
+                return $this->redirectToRoute('app_cart_payment', [], Response::HTTP_SEE_OTHER);
+            }
         }
 
         $order = new Order();
         $order->setUser($this->getUser());
-        $order->setReference('SOL-' . strtoupper(uniqid()));
+        $order->setReference('SOL-' . strtoupper(bin2hex(random_bytes(8))));
         $order->setCreatedAt(new \DateTimeImmutable());
         $order->setStatut('Payée (Simulée)');
+        $order->setDateVisite($date);
 
-        $dateVisite = $request->request->get('date_visite');
-        if ($dateVisite) {
-            $order->setDateVisite(new \DateTimeImmutable($dateVisite));
-        }
-
-        $total = 0;
-
-        foreach ($panier as $id => $quantite) {
-            $product = $productRepository->find($id);
-            if ($product) {
-                $item = new OrderItem();
-                $item->setCommande($order);
-                $item->setProduct($product);
-                $item->setQuantite($quantite);
-                $item->setPrixUnitaire($product->getPrix());
-
-                $total += $product->getPrix() * $quantite;
-                $em->persist($item);
-            }
+        $total = $data['total'];
+        foreach ($data['items'] as $entry) {
+            $item = new OrderItem();
+            $item->setCommande($order);
+            $item->setProduct($entry['product']);
+            $item->setQuantite($entry['quantite']);
+            $item->setPrixUnitaire($entry['product']->getPrix());
+            $em->persist($item);
         }
 
         $order->setTotal($total);
@@ -122,7 +180,7 @@ final class CartController extends AbstractController
 
         $session->remove('panier');
 
-        $this->addFlash('success', 'Commande ' . $order->getReference() . ' confirmée !');
+        $this->addFlash('success', 'Commande ' . $order->getReference() . ' confirmée en simulation. Aucun paiement effectué.');
 
         return $this->redirectToRoute('app_my_orders');
     }
@@ -131,8 +189,7 @@ final class CartController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function myOrders(Request $request): Response
     {
-        return $this->render('cart/orders.html.twig', [
-            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
+        return $this->render('cart/orders.html.twig', $this->page($request, 'Mes commandes') + [
             'orders' => $this->getUser()->getOrders(),
         ]);
     }

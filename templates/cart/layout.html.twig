@@ -1,0 +1,15 @@
+{% extends 'public/layout.html.twig' %}
+{% block page_content %}
+<section class="solaris-checkout {{ mode == 'explorateur' ? 'solaris-checkout--child' : 'solaris-checkout--adult' }}" aria-labelledby="checkout-title">
+    <div class="checkout-inner">
+        <header class="checkout-heading">
+            <p class="checkout-eyebrow">{% block checkout_step %}Espace Solaris{% endblock %}</p>
+            <h1 id="checkout-title">{% block checkout_heading %}{% endblock %}</h1>
+            <p>{% block checkout_intro %}{% endblock %}</p>
+        </header>
+        {% for message in app.flashes('payment_error') %}<p class="checkout-message checkout-error" role="alert">{{ message }}</p>{% endfor %}
+        {% for message in app.flashes('success') %}<p class="checkout-message" role="status">{{ message }}</p>{% endfor %}
+        {% block checkout_content %}{% endblock %}
+    </div>
+</section>
+{% endblock %}

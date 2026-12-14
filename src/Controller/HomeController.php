@@ -179,8 +179,7 @@ final class HomeController extends AbstractController
             'plan' => $plan, 'date' => $date, 'adults' => $adults, 'children' => $children,
             'options' => $options, 'total' => $total,
         ]);
-        $this->addFlash('child_ticket_confirmation', 'Ta visite de démonstration a été enregistrée dans cette session. Aucun paiement ni billet réel n’a été émis.');
-        return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_visit_payment', [], Response::HTTP_SEE_OTHER);
     }
 
     private function childVisitDates(): array
@@ -284,7 +283,7 @@ final class HomeController extends AbstractController
             }
         }
 
-        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register'], true)) {
+        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register', 'app_cart', 'app_cart_payment', 'app_visit_payment', 'app_my_orders'], true)) {
             $route = 'app_home';
         }
 
