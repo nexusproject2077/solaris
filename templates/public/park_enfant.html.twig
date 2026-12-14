@@ -26,7 +26,6 @@
 ] %}
 {% set types = {'fort': 'Sensations fortes', 'famille': 'Familial', 'eau': 'Aquatique', 'spectacle': 'Spectacle'} %}
 
-{% set tickets = path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) %}
 {% block title %}Le parc | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
@@ -117,7 +116,7 @@
                 <h2>Les Légendes de l’Olympe</h2>
                 <p>Les dieux grecs prennent vie ! Découvre leurs pouvoirs et leurs aventures dans un spectacle de costumes et de lumières.</p>
                 <p>Retrouve les créneaux proposés avec un adulte.</p>
-                <a class="kid-button" href="{{ path('app_switch_mode', {mode: 'monument', retour: 'app_park'}) }}#attractions">Préparer la visite →</a>
+                <a class="kid-button" href="{{ path('app_creneaux_list') }}">Voir les créneaux avec un adulte →</a>
             </div>
         </div>
     </section>

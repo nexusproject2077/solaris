@@ -27,7 +27,7 @@
                 <a href="{{ ticketsUrl }}#boutique">Boutique</a>
                 <a href="{{ path('app_cart') }}">Mon panier</a>
                 <a href="{{ path('app_my_orders') }}">Mes commandes</a>
-                <a href="{{ contactUrl }}#faq">Questions fréquentes</a>
+                <a href="{{ child ? path('app_park') ~ '#faq-enfant' : contactUrl ~ '#faq' }}">Questions fréquentes</a>
             </nav>
             <div class="footer-column">
                 <h2>Nous retrouver</h2>
