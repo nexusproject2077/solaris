@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Mon Panier | Solaris{% endblock %}
+
+{% block body %}
+<div style="max-width: 900px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
+    <a href="{{ path('app_home') }}" style="text-decoration: none; font-weight: bold; color: #1E1D3A;">← Retour au parc</a>
+    <h1>{{ icons.panier(24) }} Mon Panier</h1>
+
+    {% if items is empty %}
+        <p>Votre panier est vide.</p>
+    {% else %}
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+            <thead>
+                <tr style="border-bottom: 2px solid #D49C3A; text-align: left;">
+                    <th style="padding: 0.75rem;">Article</th>
+                    <th>Type</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Sous-total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 0.75rem;"><strong>{{ item.product.nom }}</strong></td>
+                        <td>{{ item.product.categorie|upper }}</td>
+                        <td>{{ item.product.prix|number_format(2, ',', ' ') }} €</td>
+                        <td>{{ item.quantite }}</td>
+                        <td><strong>{{ (item.product.prix * item.quantite)|number_format(2, ',', ' ') }} €</strong></td>
+                        <td><a href="{{ path('app_cart_remove', {id: item.product.id}) }}" style="color: #BE5A38;">Retirer</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>Total : {{ total|number_format(2, ',', ' ') }} €</h3>
+
+        {% if app.user %}
+            <form action="{{ path('app_cart_checkout') }}" method="post" style="background: #F4EBD1; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem;">
+                <h3>Valider ma réservation</h3>
+                <label for="date_visite">Date de visite (facultatif pour la boutique) :</label><br>
+                <input type="date" id="date_visite" name="date_visite" style="padding: 0.5rem; margin: 0.5rem 0 1rem 0;"><br>
+                <button type="submit" style="background: #BE5A38; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    {{ icons.carte(18) }} Confirmer et payer (simulation)
+                </button>
+            </form>
+        {% else %}
+            <p style="background: #F4EBD1; padding: 1rem; border-radius: 8px;">
+                Connectez-vous pour valider votre commande :
+                <a href="{{ path('app_login') }}"><strong>Se connecter</strong></a>
+            </p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

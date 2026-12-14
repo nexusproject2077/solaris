@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Spectacles & Ateliers | Solaris{% endblock %}
+
+{% block body %}
+<div style="max-width: 1000px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
+    <a href="{{ path('app_home') }}" style="text-decoration: none; font-weight: bold; color: #1E1D3A;">← Retour au parc</a>
+    <h1>{{ icons.temple(24) }} Spectacles et Ateliers sur créneaux</h1>
+    <p>Réservez votre créneau horaire à capacité limitée. <strong>Tarif groupe/famille : -15 % automatiques dès 4 personnes !</strong></p>
+
+    {% for message in app.flashes('success') %}
+        <div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: bold;">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        {% for creneau in creneaux %}
+            <div style="background: white; border-radius: 12px; padding: 1.5rem; border-top: 4px solid #D49C3A; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                <span style="background: #165E9E; color: white; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: bold;">
+                    {{ creneau.dateHeure|date('d/m/Y à H:i') }}
+                </span>
+                <h3>{{ creneau.titre }}</h3>
+                <p>{{ creneau.description }}</p>
+                <p style="font-size: 0.9rem;">
+                    <strong>Tarifs :</strong> {{ creneau.prixAdulte|number_format(2, ',', ' ') }} € / adulte | {{ creneau.prixEnfant|number_format(2, ',', ' ') }} € / enfant<br>
+                    <strong>Contrainte :</strong> Max. {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte<br>
+                    <strong>Disponibilité :</strong>
+                    {% if creneau.placesRestantes > 0 %}
+                        <span style="color: #155724; font-weight: bold;">{{ creneau.placesRestantes }} / {{ creneau.capaciteMax }} places restantes</span>
+                    {% else %}
+                        <span style="color: #BE5A38; font-weight: bold;">Complet</span>
+                    {% endif %}
+                </p>
+
+                {% if creneau.placesRestantes > 0 %}
+                    <a href="{{ path('app_creneau_book', {id: creneau.id}) }}" style="display: inline-block; margin-top: 0.5rem; background: #D49C3A; color: #1E1D3A; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                        Réserver ce créneau
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

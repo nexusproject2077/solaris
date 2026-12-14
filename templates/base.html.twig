@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Solaris{% endblock %}</title>
+        <link rel="preconnect" href="https://googleapis.com">
+        <link rel="preconnect" href="https://gstatic.com" crossorigin>
+        <link href="https://googleapis.com" rel="stylesheet">
+        {% block stylesheets %}{% endblock %}
+        <style>
+            :root {
+                --or: #D49C3A;
+                --terre: #BE5A38;
+                --egee: #165E9E;
+                --creme: #F4EBD1;
+                --nuit: #1E1D3A;
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                font-family: 'Poppins', sans-serif;
+                background-color: #FAF7F0;
+                color: var(--nuit);
+                line-height: 1.5;
+            }
+            h1, h2, h3 {
+                font-family: 'Playfair Display', serif;
+                color: var(--nuit);
+            }
+            .admin-bar {
+                background: var(--nuit);
+                color: white;
+                padding: 0.8rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                border-bottom: 3px solid var(--or);
+            }
+            .admin-bar a {
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                margin-left: 1rem;
+                font-size: 0.9rem;
+            }
+            .admin-bar a:hover { color: var(--or); }
+            .crud-wrapper {
+                max-width: 1100px;
+                margin: 2rem auto;
+                padding: 2rem;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+                border-top: 4px solid var(--or);
+            }
+            .crud-wrapper table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 1.5rem 0;
+                font-size: 0.92rem;
+            }
+            .crud-wrapper th {
+                background: var(--nuit);
+                color: white;
+                text-align: left;
+                padding: 0.8rem;
+            }
+            .crud-wrapper td {
+                padding: 0.8rem;
+                border-bottom: 1px solid #EAE4D3;
+            }
+            .crud-wrapper tr:hover td { background: #FAF7F0; }
+            .crud-wrapper a {
+                color: var(--egee);
+                font-weight: 600;
+                text-decoration: none;
+                margin-right: 0.5rem;
+            }
+            .crud-wrapper a:hover { text-decoration: underline; }
+            .crud-wrapper form div { margin-bottom: 1rem; }
+            .crud-wrapper label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+            }
+            .crud-wrapper input[type="text"],
+            .crud-wrapper input[type="number"],
+            .crud-wrapper input[type="email"],
+            .crud-wrapper input[type="password"],
+            .crud-wrapper input[type="datetime-local"],
+            .crud-wrapper textarea,
+            .crud-wrapper select {
+                width: 100%;
+                padding: 0.65rem 0.8rem;
+                border: 1px solid #D5CCB8;
+                border-radius: 8px;
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.95rem;
+            }
+            .crud-wrapper input:focus,
+            .crud-wrapper textarea:focus,
+            .crud-wrapper select:focus {
+                outline: none;
+                border-color: var(--or);
+                box-shadow: 0 0 0 3px rgba(212, 156, 58, 0.2);
+            }
+            .crud-wrapper button,
+            .btn-solaris {
+                display: inline-block;
+                background: var(--or);
+                color: var(--nuit) !important;
+                border: none;
+                padding: 0.7rem 1.4rem;
+                border-radius: 8px;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 0.95rem;
+                cursor: pointer;
+                text-decoration: none !important;
+                margin-top: 0.5rem;
+            }
+            .crud-wrapper button:hover,
+            .btn-solaris:hover { background: #C28B2E; }
+        </style>
+    </head>
+    <body>
+        {% set current_route = app.request.attributes.get('_route') %}
+        {% set is_crud = current_route starts with 'app_attraction_' or current_route starts with 'app_product_' or current_route starts with 'app_creneau_' and current_route != 'app_creneau_book' %}
+
+        {% if is_crud %}
+            <div class="admin-bar">
+                <strong>Administration Solaris</strong>
+                <div>
+                    <a href="{{ path('app_admin_dashboard') }}">Tableau de bord</a>
+                    <a href="{{ path('app_attraction_index') }}">Attractions</a>
+                    <a href="{{ path('app_product_index') }}">Billets & Boutique</a>
+                    <a href="{{ path('app_creneau_index') }}">Créneaux</a>
+                    <a href="{{ path('app_home') }}" style="color: var(--or);">Retour au site →</a>
+                </div>
+            </div>
+            <div class="crud-wrapper">
+                {% block body %}{% endblock %}
+            </div>
+        {% else %}
+            {{ block('body') }}
+        {% endif %}
+
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

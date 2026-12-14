@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Attraction index{% endblock %}
+
+{% block body %}
+    <h1>Attraction index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>DescriptionEnfant</th>
+                <th>DescriptionAdulte</th>
+                <th>TailleMin</th>
+                <th>NiveauSensations</th>
+                <th>TempsAttente</th>
+                <th>Image</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for attraction in attractions %}
+            <tr>
+                <td>{{ attraction.id }}</td>
+                <td>{{ attraction.nom }}</td>
+                <td>{{ attraction.descriptionEnfant }}</td>
+                <td>{{ attraction.descriptionAdulte }}</td>
+                <td>{{ attraction.tailleMin }}</td>
+                <td>{{ attraction.niveauSensations }}</td>
+                <td>{{ attraction.tempsAttente }}</td>
+                <td>{{ attraction.image }}</td>
+                <td>
+                    <a href="{{ path('app_attraction_show', {'id': attraction.id}) }}">show</a>
+                    <a href="{{ path('app_attraction_edit', {'id': attraction.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_attraction_new') }}">Create new</a>
+{% endblock %}

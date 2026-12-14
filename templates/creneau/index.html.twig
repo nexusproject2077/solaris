@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Creneau index{% endblock %}
+
+{% block body %}
+    <h1>Creneau index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>DateHeure</th>
+                <th>CapaciteMax</th>
+                <th>PlacesRestantes</th>
+                <th>MaxEnfantsParAdulte</th>
+                <th>PrixAdulte</th>
+                <th>PrixEnfant</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for creneau in creneaus %}
+            <tr>
+                <td>{{ creneau.id }}</td>
+                <td>{{ creneau.titre }}</td>
+                <td>{{ creneau.description }}</td>
+                <td>{{ creneau.dateHeure ? creneau.dateHeure|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ creneau.capaciteMax }}</td>
+                <td>{{ creneau.placesRestantes }}</td>
+                <td>{{ creneau.maxEnfantsParAdulte }}</td>
+                <td>{{ creneau.prixAdulte }}</td>
+                <td>{{ creneau.prixEnfant }}</td>
+                <td>
+                    <a href="{{ path('app_creneau_show', {'id': creneau.id}) }}">show</a>
+                    <a href="{{ path('app_creneau_edit', {'id': creneau.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_creneau_new') }}">Create new</a>
+{% endblock %}
