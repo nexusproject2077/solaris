@@ -1,0 +1,20 @@
+{% set child = mode == 'explorateur' %}
+<dialog class="solaris-quest {{ child ? 'solaris-quest--child' : 'solaris-quest--adult' }}" id="solaris-minotaure-quest" aria-labelledby="solaris-quest-title">
+    <div data-quest-play>
+        <p class="solaris-quest-kicker">Quête 01 / Solaris</p>
+        <h2 id="solaris-quest-title" tabindex="-1">Le Labyrinthe du Minotaure</h2>
+        <p>{{ child ? 'Tu es au croisement. Un fil doré passe sous l’une des portes. Suis le fil d’Ariane !' : 'Vous arrivez à un croisement. Un fil doré passe sous l’une des portes. Suivez le fil d’Ariane pour retrouver la sortie.' }}</p>
+        <div class="solaris-quest-actions">
+            <button type="button" class="solaris-quest-button" data-quest-choice="wrong">Porte gauche · sans fil</button>
+            <button type="button" class="solaris-quest-button" data-quest-choice="right">Porte droite · fil doré</button>
+            <p class="solaris-quest-feedback" role="status" data-quest-feedback></p>
+            <button type="button" class="solaris-quest-button" data-quest-close>Quitter le jeu</button>
+        </div>
+    </div>
+    <div data-quest-win hidden>
+        <h2 id="solaris-quest-win-title" tabindex="-1"><svg class="solaris-quest-star" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0Q20 12 32 16Q20 20 16 32Q12 20 0 16Q12 12 16 0Z"/></svg> Défi réussi !</h2>
+        <p>{{ child ? 'Le fil t’a guidé jusqu’à la sortie du labyrinthe !' : 'Le fil d’Ariane vous a guidé jusqu’à la sortie du labyrinthe. Votre quête est accomplie !' }}</p>
+        <button type="button" class="solaris-quest-button solaris-quest-primary" data-quest-close>Retour au parc</button>
+    </div>
+</dialog>
+<script src="{{ asset('js/quete-minotaure.js') }}" defer></script>

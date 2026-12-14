@@ -77,5 +77,17 @@
                     {% endfor %}
                 </div>
             </section>
+            <section id="jeux-adulte" class="solaris-quest-section" aria-labelledby="solaris-quest-section-title">
+                <p class="eyebrow">Les défis de Solaris</p>
+                <h2 id="solaris-quest-section-title">À vous de jouer</h2>
+                <article class="card solaris-quest-card">
+                    <span class="badge">Quête 01</span>
+                    <h3>Le Labyrinthe du Minotaure</h3>
+                    <p>Retrouvez la sortie en suivant le fil d’Ariane.</p>
+                    <button class="btn-cart" type="button" data-solaris-quest>Relever le défi →</button>
+                </article>
+                <noscript><p>Activez JavaScript pour jouer au défi.</p></noscript>
+            </section>
     </div>
+    {% include 'public/_quest_minotaure.html.twig' %}
 {% endblock %}

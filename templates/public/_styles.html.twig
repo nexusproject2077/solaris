@@ -1573,4 +1573,64 @@
         @keyframes drawer-arrive { from { transform: translateX(100%); } to { transform: translateX(0); } }
         @media (max-width: 700px) { .solaris-profile-grid,.solaris-auth-row { grid-template-columns: 1fr; gap: 0; } .solaris-profile-grid { gap: 1rem; } .solaris-history-line { flex-wrap: wrap; } }
         @media (prefers-reduced-motion: reduce) { .solaris-drawer[open] { animation: none; } }
+
+        .solaris-quest-section { margin: clamp(32px, 4vw, 64px) 0; }
+        .solaris-quest-card { max-width: 580px; }
+        .solaris-quest-card .btn-cart { cursor: pointer; }
+        .solaris-quest {
+            --quest-bg: #F7E9C9;
+            --quest-ink: #4A2511;
+            --quest-heading: #A64C30;
+            --quest-border: #A64C30;
+            --quest-primary: #FFB511;
+            --quest-success: #F5D38C;
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: min(390px, calc(100vw - 32px));
+            max-width: none;
+            max-height: calc(100dvh - 32px);
+            padding: 24px;
+            overflow: auto;
+            color: var(--quest-ink);
+            background: var(--quest-bg);
+            border: 2px solid var(--quest-border);
+            border-radius: 12px;
+            color-scheme: light;
+            box-shadow: 0 10px 38px #1E1D3A20;
+        }
+        .solaris-quest--child {
+            --quest-bg: #EEE7FB;
+            --quest-ink: #25183F;
+            --quest-heading: #25183F;
+            --quest-border: #25183F;
+            --quest-primary: #FFDA50;
+            --quest-success: #78D9CB;
+        }
+        .solaris-quest[open] { animation: solaris-quest-arrive .25s cubic-bezier(.16,1,.3,1) both; }
+        .solaris-quest--child[open] { animation: solaris-quest-pop .38s cubic-bezier(.18,.8,.25,1.3) both; }
+        .solaris-quest::backdrop { background: #1E1D3A88; }
+        .solaris-quest [hidden] { display: none !important; }
+        .solaris-quest h2 { font: 400 clamp(25px, 5vw, 30px)/1.05 var(--titre); color: var(--quest-heading); margin: 0 0 .45em; }
+        .solaris-quest p { font: 400 14px/1.5 Poppins, sans-serif; margin: 0 0 .85rem; }
+        .solaris-quest .solaris-quest-kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: .85rem; }
+        .solaris-quest-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+        .solaris-quest-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; max-width: 100%; padding: 10px 14px; border: 1.5px solid var(--quest-border); border-radius: 8px; background: transparent; color: var(--quest-ink); cursor: pointer; font: 600 13px/1.4 Poppins,sans-serif; text-align: left; transition: background .15s, transform .15s; }
+        .solaris-quest-button:hover { background: #fff7; transform: translateY(-2px); }
+        .solaris-quest-button:active { transform: translateY(2px); }
+        .solaris-quest .solaris-quest-feedback { color: #842d28; font-weight: 600; margin: 0; }
+        .solaris-quest-feedback:empty { display: none; }
+        .solaris-quest.is-success { background: var(--quest-success); }
+        .solaris-quest-star { width: 23px; height: 23px; vertical-align: baseline; margin-right: 3px; }
+        .solaris-quest-primary { background: var(--quest-primary); }
+        .solaris-quest-primary:hover { background: var(--quest-primary); }
+        .solaris-quest--child .solaris-quest-primary { box-shadow: 2px 3px 0 #25183F; }
+        .solaris-quest :focus-visible { outline: 2px solid var(--quest-heading); outline-offset: 3px; }
+        .solaris-quest h2:focus { outline: none; }
+        .solaris-quest-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .solaris-quest-confetti i { position: absolute; top: 26%; left: 18%; width: 9px; height: 6px; border-radius: 2px; opacity: 0; animation: solaris-quest-confetti .85s ease-out both; }
+        @keyframes solaris-quest-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes solaris-quest-pop { 0% { opacity: 0; transform: scale(.85); } 65% { opacity: 1; transform: scale(1.025); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes solaris-quest-confetti { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: 1; } 70% { opacity: 1; transform: translate(var(--quest-x),var(--quest-y)) rotate(var(--quest-spin)); } 100% { opacity: 0; transform: translate(var(--quest-x),calc(var(--quest-y) + 35px)) rotate(var(--quest-spin)) scale(.7); } }
+        @media (prefers-reduced-motion: reduce) { .solaris-quest[open], .solaris-quest--child[open] { animation: none; } .solaris-quest-button { transition: none; } }
     </style>

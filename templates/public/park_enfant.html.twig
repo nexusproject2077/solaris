@@ -142,7 +142,7 @@
                 <article class="kid-card kp-game-card">
                     <span class="kid-tag">{{ game.label }}</span>
                     <h3>{{ game.title }}</h3><p>{{ game.text }}</p>
-                    <button class="kid-button" type="button" data-kp-game="{{ game.id }}">Jouer →</button>
+                    <button class="kid-button" type="button" {% if game.id == 'maze' %}data-solaris-quest{% else %}data-kp-game="{{ game.id }}"{% endif %}>Jouer →</button>
                 </article>
                 {% endfor %}
             </div>
@@ -225,6 +225,7 @@
         </div>
     </section>
 </div>
+{% include 'public/_quest_minotaure.html.twig' %}
 {% endblock %}
 {% block javascripts %}
 <script src="{{ asset('js/enfant-parc.js') }}" defer></script>

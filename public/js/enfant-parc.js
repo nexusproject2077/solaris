@@ -52,13 +52,11 @@
             ['Quel animal garde les Enfers ?', ['Cerbère','Pégase','Hippocampe'], 0]
         ]}
     };
-    let move = null;
     function button(label, fn, className = 'kp-chip') {
         const b = document.createElement('button'); b.type = 'button'; b.className = className; b.textContent = label;
         b.addEventListener('click', fn); return b;
     }
     function quiz(id) {
-        move = null;
         const game = quizzes[id]; title.textContent = game.title;
         let index = 0, score = 0;
         function render() {
@@ -80,43 +78,9 @@
         }
         status.textContent = ''; render();
     }
-    function maze() {
-        title.textContent = 'Le Labyrinthe du Minotaure';
-        body.replaceChildren();
-        const board = ['S001000','1101010','0001000','0111011','0000000','0111110','000100G'];
-        let x = 0, y = 0, won = false;
-        const info = document.createElement('p'); info.textContent = 'Utilise les flèches pour atteindre la sortie. Évite les murs !';
-        const grid = document.createElement('div'); grid.className = 'kp-maze'; grid.setAttribute('aria-label','Labyrinthe à sept lignes et sept colonnes');
-        const controls = document.createElement('div'); controls.className = 'kp-maze-controls';
-        function render() {
-            grid.replaceChildren();
-            board.forEach((line, yy) => [...line].forEach((cell, xx) => {
-                const el = document.createElement('span'); el.className = 'kp-maze-cell';
-                if (cell === '1') el.classList.add('wall');
-                if (cell === 'G') { el.classList.add('goal'); el.textContent = '★'; }
-                if (x === xx && y === yy) { el.classList.add('player'); el.textContent = '●'; }
-                el.setAttribute('aria-hidden','true'); grid.append(el);
-            }));
-        }
-        move = (dx, dy) => {
-            if (won) return;
-            const nx = x + dx, ny = y + dy;
-            if (nx < 0 || nx >= 7 || ny < 0 || ny >= 7 || board[ny][nx] === '1') { status.textContent = 'Un mur bloque ton chemin.'; return; }
-            x = nx; y = ny; render();
-            won = board[y][x] === 'G';
-            status.textContent = won ? 'Bravo, tu as trouvé la sortie !' : 'Case : ligne ' + (y + 1) + ', colonne ' + (x + 1);
-        };
-        [['↑',0,-1],['←',-1,0],['↓',0,1],['→',1,0]].forEach(([name,dx,dy]) => controls.append(button(name, () => move(dx,dy))));
-        controls.append(button('Recommencer', maze));
-        body.append(info, grid, controls); status.textContent = 'Case : ligne 1, colonne 1'; render();
-    }
     document.querySelectorAll('[data-kp-game]').forEach(b => b.addEventListener('click', () => {
-        if (b.dataset.kpGame === 'maze') maze(); else quiz(b.dataset.kpGame);
+        if (!quizzes[b.dataset.kpGame]) return;
+        quiz(b.dataset.kpGame);
         if (!dialog.open) dialog.showModal();
     }));
-    dialog.addEventListener('keydown', e => {
-        const direction = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
-        if (move && direction) { e.preventDefault(); move(...direction); }
-    });
-    dialog.addEventListener('close', () => { move = null; });
 })();
