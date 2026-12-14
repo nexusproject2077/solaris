@@ -1,0 +1,90 @@
+
+.contact-motion-form, .contact-confirmation-motion {
+    --contact-ink: #4A2511;
+    --contact-gold: #FFB511;
+    --contact-paper: #F7E9C9;
+    --contact-halo: #FFF3D7;
+    --contact-seal: #F7E9C9;
+}
+.contact-motion-form.is-child, .contact-confirmation-motion.is-child {
+    --contact-ink: #25183F;
+    --contact-gold: #FFDA50;
+    --contact-paper: #EEE7FB;
+    --contact-halo: #EEE7FB;
+    --contact-seal: #78D9CB;
+}
+.contact-send-plane { width: 20px; height: 20px; flex-shrink: 0; }
+.contact-send-button[aria-disabled="true"] { cursor: progress; pointer-events: none; }
+.contact-send-button[aria-disabled="true"]:hover { transform: none; }
+.contact-motion-form.is-sending .contact-send-plane { animation: contact-button-launch .55s ease-out both; }
+.contact-send-status[hidden] { display: none; }
+.contact-send-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: 1rem; color: var(--contact-ink); font-size: .9rem; font-weight: 600; }
+.contact-flight { width: 150px; flex-shrink: 0; overflow: hidden; }
+.contact-flight svg { display: block; width: 100%; }
+.contact-flight-plane { transform: translate(0,20px); }
+.is-sending .contact-flight-plane { animation: contact-flight .65s cubic-bezier(.24,.75,.3,1) both; }
+.is-child.is-sending .contact-flight-plane { animation: contact-flight-child .65s cubic-bezier(.24,.75,.3,1) both; }
+.is-sending .contact-flight-trail { animation: contact-trail .6s ease both; }
+.is-sending .contact-flight-star { animation: contact-star-pop .5s .25s both; transform-box: fill-box; transform-origin: center; }
+.contact-loading-dots { display: inline-flex; gap: 4px; }
+.contact-loading-dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: contact-dot 1.1s infinite; }
+.contact-loading-dots i:nth-child(2) { animation-delay: .15s; }
+.contact-loading-dots i:nth-child(3) { animation-delay: .3s; }
+.contact-error-motion { animation: contact-error .32s ease-out both; }
+.contact-confirmation-motion .solaris-confirmation-inner { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; gap: clamp(20px,4vw,70px); }
+.contact-confirmation-copy > * { animation: contact-copy-in .55s cubic-bezier(.16,1,.3,1) both; }
+.contact-confirmation-copy > :nth-child(2) { animation-delay: .07s; }
+.contact-confirmation-copy > :nth-child(3) { animation-delay: .13s; }
+.contact-confirmation-copy > :nth-child(4) { animation-delay: .19s; }
+.contact-confirmation-copy > :nth-child(5) { animation-delay: .25s; }
+.contact-confirmation-copy > :nth-child(6) { animation-delay: .31s; }
+.contact-confirmation-motion.is-child .confirmation-star { animation: contact-star-pop .55s .07s cubic-bezier(.2,.8,.25,1.3) both; }
+.contact-celebration { position: relative; width: min(100%,440px); justify-self: center; isolation: isolate; color: var(--contact-ink); }
+.contact-celebration-art { display: block; width: 100%; height: auto; overflow: visible; }
+.contact-halo { transform-box: fill-box; transform-origin: center; animation: contact-halo-in .8s ease-out both; }
+.contact-orbit { opacity: .6; animation: contact-copy-in .8s .15s both; }
+.contact-arch { stroke-dashoffset: 1; animation: contact-draw .7s .2s ease-out forwards; }
+.contact-envelope { transform-box: view-box; transform-origin: 50% 70%; animation: contact-envelope-rise .7s .1s cubic-bezier(.16,1,.3,1) both; }
+.is-child .contact-envelope { animation: contact-envelope-bounce .85s .08s cubic-bezier(.2,.8,.3,1) both; }
+.contact-letter { transform-box: fill-box; transform-origin: center bottom; animation: contact-letter-rise .55s .4s cubic-bezier(.16,1,.3,1) both; }
+.contact-seal { transform-box: fill-box; transform-origin: center; animation: contact-seal-pop .42s .62s cubic-bezier(.2,.8,.25,1.2) both; }
+.contact-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: contact-draw .35s .87s ease-out forwards; }
+.contact-wing { transform-box: fill-box; animation: contact-wing-flap .42s .16s ease-in-out 2 alternate both; }
+.contact-wing-left { transform-origin: right center; }
+.contact-wing-right { transform-origin: left center; animation-name: contact-wing-flap-right; }
+.contact-art-spark { transform-box: fill-box; transform-origin: center; animation: contact-star-pop .5s .65s cubic-bezier(.2,.8,.25,1.3) both; }
+.spark-b { animation-delay: .78s; }
+.spark-c { animation-delay: .92s; }
+.contact-celebration-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.contact-celebration-confetti i {
+    position: absolute; top: 57%; left: 50%; width: 10px; height: 7px; border-radius: 2px; background: var(--particle-color); opacity: 0;
+    --direction: calc(var(--particle-index) * 18deg);
+    --distance: clamp(85px, 12vw, 155px);
+    animation: contact-confetti 1s calc(.68s + var(--particle-index) * 11ms) cubic-bezier(.18,.7,.25,1) both;
+}
+.contact-celebration-confetti .is-dot { border-radius: 50%; height: 9px; }
+.contact-celebration-confetti .is-star { width: 17px; height: 17px; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
+@keyframes contact-button-launch { 0% { transform: translate(0,0); opacity: 1; } 55% { transform: translate(12px,-12px) scale(.8); opacity: 0; } 56% { transform: translate(-8px,8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes contact-flight { from { transform: translate(-50px,40px) rotate(6deg); } to { transform: translate(152px,7px) rotate(-8deg); } }
+@keyframes contact-flight-child { 0% { transform: translate(-50px,45px) rotate(15deg); } 42% { transform: translate(62px,0) rotate(-18deg); } 70% { transform: translate(110px,20px) rotate(12deg); } 100% { transform: translate(152px,7px) rotate(-8deg); } }
+@keyframes contact-trail { from { opacity: 0; } to { opacity: .65; } }
+@keyframes contact-star-pop { 0% { opacity: 0; transform: scale(.2) rotate(-25deg); } 65% { opacity: 1; transform: scale(1.14) rotate(8deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes contact-dot { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+@keyframes contact-error { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes contact-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes contact-halo-in { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes contact-envelope-rise { from { opacity: 0; transform: translateY(32px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes contact-envelope-bounce { 0% { opacity: 0; transform: translateY(38px) scale(.7) rotate(-8deg); } 40% { opacity: 1; transform: translateY(-12px) scale(1.06) rotate(4deg); } 65% { transform: translateY(5px) scale(1.04,.94) rotate(-2deg); } 85% { transform: translateY(-4px) scale(.98,1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes contact-letter-rise { from { transform: translateY(46px); } to { transform: translateY(0); } }
+@keyframes contact-seal-pop { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes contact-draw { to { stroke-dashoffset: 0; } }
+@keyframes contact-wing-flap { from { transform: rotate(12deg); } to { transform: rotate(-16deg); } }
+@keyframes contact-wing-flap-right { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes contact-confetti { 0% { opacity: 0; transform: rotate(var(--direction)) translateX(8px) scale(.2); } 20% { opacity: 1; } 68% { opacity: 1; transform: rotate(var(--direction)) translateX(var(--distance)) rotate(120deg); } 100% { opacity: 0; transform: rotate(var(--direction)) translateX(var(--distance)) translateY(25px) rotate(220deg) scale(.7); } }
+@media (max-width: 720px) { .contact-confirmation-motion .solaris-confirmation-inner { grid-template-columns: 1fr; gap: 12px; } .contact-celebration { width: min(74vw,300px); } }
+@media (prefers-reduced-motion: reduce) {
+    .contact-motion-form *, .contact-confirmation-motion * { animation: none !important; }
+    .contact-check, .contact-arch { stroke-dashoffset: 0; }
+    .contact-flight-plane { transform: translate(152px,7px); }
+    .contact-celebration-confetti { display: none; }
+}

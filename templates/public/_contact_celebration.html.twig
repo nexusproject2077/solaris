@@ -1,0 +1,34 @@
+<div class="contact-celebration" aria-hidden="true">
+    <svg class="contact-celebration-art" viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="contact-halo" cx="170" cy="145" r="115" fill="var(--contact-halo)"/>
+        {% if child %}
+            <g class="contact-orbit" stroke="currentColor" stroke-width="2" stroke-dasharray="4 9"><ellipse cx="170" cy="145" rx="145" ry="99" transform="rotate(-24 170 145)"/></g>
+            <g class="contact-wing contact-wing-left" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="#FFF3DC"><path d="M100 149C76 113 37 108 18 115c9 12 20 24 34 29-19-2-29 1-30 6 13 13 32 19 50 18-12 5-18 10-17 15 18 5 35 0 51-12Z"/></g>
+            <g class="contact-wing contact-wing-right" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="#FFF3DC"><path d="M240 149c24-36 63-41 82-34-9 12-20 24-34 29 19-2 29 1 30 6-13 13-32 19-50 18 12 5 18 10 17 15-18 5-35 0-51-12Z"/></g>
+        {% else %}
+            <g class="contact-orbit" stroke="currentColor" stroke-width="1.4"><circle cx="170" cy="145" r="131" stroke-dasharray="2 8"/><path d="M51 235V142a119 119 0 0 1 238 0v93" stroke-dasharray="1" pathLength="1" class="contact-arch"/></g>
+        {% endif %}
+        <g class="contact-envelope" stroke="currentColor" stroke-width="{{ child ? 3 : 2 }}" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="83" y="106" width="174" height="120" rx="12" fill="var(--contact-paper)"/>
+            <g class="contact-letter"><rect x="105" y="64" width="130" height="99" rx="8" fill="#FFF9ED"/><path d="M124 86h64m-64 14h90m-90 14h54" stroke-width="2" opacity=".65"/></g>
+            <path d="m84 117 86 55 86-55v97a12 12 0 0 1-12 12H96a12 12 0 0 1-12-12Z" fill="var(--contact-gold)"/>
+            <path d="m87 221 66-59m100 59-66-59" stroke-width="2"/>
+        </g>
+        <g class="contact-seal" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="170" cy="174" r="28" fill="var(--contact-seal)"/>
+            <path class="contact-check" d="m157 174 9 9 17-19" stroke-width="4" pathLength="1"/>
+        </g>
+        {% if child %}
+            <g class="contact-art-spark spark-a" fill="#FFDA50" stroke="currentColor" stroke-width="1.5"><path d="M63 40l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z"/></g>
+            <g class="contact-art-spark spark-b" fill="#FFF3DC" stroke="currentColor" stroke-width="1.5"><path d="M273 38l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/></g>
+            <g class="contact-art-spark spark-c" fill="#78D9CB" stroke="currentColor" stroke-width="1.5"><path d="M292 216l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/></g>
+        {% endif %}
+    </svg>
+    {% if child %}
+        <div class="contact-celebration-confetti">
+            {% for i in 0..19 %}
+                <i class="{{ i % 4 == 0 ? 'is-star' : (i % 3 == 0 ? 'is-dot' : '') }}" style="--particle-index:{{ i }};--particle-color:{{ ['#FFDA50','#78D9CB','#FFC0AE','#FFF3DC','#25183F'][i % 5] }}"></i>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

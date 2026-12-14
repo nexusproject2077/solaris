@@ -1,12 +1,13 @@
 {% extends 'security/layout.html.twig' %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/contact-motion.css') }}">{% endblock %}
 {% block auth_eyebrow %}Une question ?{% endblock %}
 {% block auth_heading %}{{ mode == 'explorateur' ? 'Écris à Solaris !' : 'Contactez Solaris' }}{% endblock %}
 {% block auth_intro %}Une question sur le parc, votre visite ou votre réservation ?{% endblock %}
 {% block auth_form %}
     {% if not contact_enabled %}<p class="solaris-info">Mode démonstration : aucun message réel ne sera envoyé. N’indiquez pas de données personnelles réelles.</p>{% endif %}
     {% if mode == 'explorateur' %}<p class="solaris-info">Si tu es mineur, demande l’aide d’un adulte.</p>{% endif %}
-    {% if error %}<p class="solaris-auth-error" role="alert">{{ error }}</p>{% endif %}
-    <form method="post" action="{{ path('app_contact') }}">
+    {% if error %}<p class="solaris-auth-error contact-error-motion" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ path('app_contact') }}" id="solaris-contact-form" class="contact-motion-form {{ mode == 'explorateur' ? 'is-child' : 'is-adult' }}" data-simulated="{{ contact_enabled ? 'false' : 'true' }}">
         <input type="hidden" name="_token" value="{{ csrf_token('solaris_contact') }}">
         <div class="solaris-auth-row">
             <div class="solaris-auth-field"><label for="contact-name">Nom</label><input id="contact-name" name="nom" maxlength="120" autocomplete="name" value="{{ values.nom }}" required></div>
@@ -14,8 +15,23 @@
         </div>
         <div class="solaris-auth-field"><label for="contact-subject">Sujet</label><input id="contact-subject" name="sujet" maxlength="150" value="{{ values.sujet }}" placeholder="Ma prochaine visite" required></div>
         <div class="solaris-auth-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" maxlength="3000" rows="4" placeholder="Écrivez votre message…" required>{{ values.message }}</textarea></div>
-        <button class="solaris-auth-button" type="submit">{{ contact_enabled ? 'Envoyer mon message' : 'Simuler l’envoi' }} →</button>
+        <button class="solaris-auth-button contact-send-button" type="submit">
+            <span data-contact-button-label>{{ contact_enabled ? 'Envoyer mon message' : 'Simuler l’envoi' }}</span>
+            <svg class="contact-send-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
+        </button>
+        <div class="contact-send-status" hidden data-contact-progress>
+            <div class="contact-flight" aria-hidden="true">
+                <svg viewBox="0 0 240 65" fill="none">
+                    <path class="contact-flight-trail" d="M5 48C45 70 98 1 124 30s43 25 61-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+                    <g class="contact-flight-plane" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m0 12 48-12-19 39-9-17-20-10Z" fill="var(--contact-gold)"/><path d="M48 0 20 22"/></g>
+                    <path class="contact-flight-star" d="M214 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z" fill="var(--contact-gold)" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <span data-contact-status role="status" aria-live="polite"></span>
+            <span class="contact-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
     </form>
+    <script src="{{ asset('js/contact-motion.js') }}" defer></script>
 {% endblock %}
 {% block auth_after %}
     <div class="solaris-auth-card solaris-contact-faq" id="faq">

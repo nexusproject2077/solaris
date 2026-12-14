@@ -7,13 +7,15 @@
     payment: child ? 'C’est validé !' : 'Paiement simulé validé',
     reservation: child ? 'Direction l’Olympe !' : 'Votre réservation est confirmée'
 } %}
+{% block stylesheets %}{{ parent() }}{% if kind == 'contact' %}<link rel="stylesheet" href="{{ asset('css/contact-motion.css') }}">{% endif %}{% endblock %}
 {% block page_content %}
-<section class="solaris-confirmation {{ child ? 'is-child' : 'is-adult' }}">
+<section class="solaris-confirmation {{ child ? 'is-child' : 'is-adult' }}{{ kind == 'contact' ? ' contact-confirmation-motion' : '' }}">
     <div class="solaris-confirmation-inner">
+        {% if kind == 'contact' %}<div class="contact-confirmation-copy">{% endif %}
         <p class="confirmation-kicker">✦ {{ child ? 'Page de ton carnet' : 'Espace Solaris' }}</p>
         <svg class="confirmation-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1Q29 19 47 24Q29 29 24 47Q19 29 1 24Q19 19 24 1Z" fill="currentColor"/></svg>
         <p class="confirmation-label">{{ kind == 'reservation' ? 'Dossier ' ~ reference : {'contact':'Contact','login':'Espace Solaris','register':'Bienvenue chez Solaris','payment':'Paiement simulé'}[kind]|default('Solaris') }}</p>
-        <h1>{{ kind == 'contact' and simulated|default(false) ? (child ? 'Message bien reçu !' : 'Envoi simulé') : titles[kind] }}</h1>
+        <h1>{{ kind == 'contact' and simulated|default(false) ? (child ? 'Bravo, jeune messager !' : 'Envoi simulé') : titles[kind] }}</h1>
         {% if kind == 'contact' %}
             <p>{{ simulated ? 'Votre envoi a été simulé. Aucun message réel n’a été transmis.' : 'Votre message a été transmis à Solaris.' }}</p>
             <a class="solaris-auth-button" href="{{ path('app_home') }}">Revenir à l’accueil →</a>
@@ -32,6 +34,10 @@
             {% if session_visit|default(false) %}<p>Cette simulation est conservée uniquement dans cette session.</p>{% endif %}
             <a class="solaris-auth-button" href="{{ path(account_route) }}">Voir mon compte →</a>
             <a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_cart') }}">Voir mon panier</a>
+        {% endif %}
+        {% if kind == 'contact' %}
+            </div>
+            {% include 'public/_contact_celebration.html.twig' %}
         {% endif %}
     </div>
 </section>
