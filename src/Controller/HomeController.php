@@ -49,7 +49,13 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(Request $request, ZoneRepository $zoneRepository): Response
     {
-        return $this->render('home/index.html.twig', $this->page($request, 'home', 'Accueil') + [
+        $page = $this->page($request, 'home', 'Accueil');
+
+        if ($page['mode'] === 'explorateur') {
+            return $this->render('home/enfant.html.twig', $page);
+        }
+
+        return $this->render('home/index.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
             'moments' => self::MOMENTS,
         ]);
