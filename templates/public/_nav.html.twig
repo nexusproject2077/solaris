@@ -13,7 +13,7 @@
                 ] %}
                     {% set destination = path(entry.route) %}
                     {% if mode == 'explorateur' %}
-                        {% if entry.key in ['tickets', 'contact'] %}
+                        {% if entry.key == 'contact' %}
                             {% set destination = path('app_switch_mode', {mode: 'monument', retour: entry.route}) %}
                         {% endif %}
                     {% endif %}

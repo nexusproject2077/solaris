@@ -3,7 +3,7 @@
 {% set parkUrl = path('app_park') %}
 {% set worldsUrl = child ? path('app_park') ~ '#mondes-enfant' : path('app_park') ~ '#mondes' %}
 {% set attractionsUrl = child ? path('app_park') ~ '#attractions-enfant' : path('app_park') ~ '#attractions' %}
-{% set ticketsUrl = child ? path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) : path('app_tickets') %}
+{% set ticketsUrl = path('app_tickets') %}
 {% set contactUrl = child ? path('app_switch_mode', {mode: 'monument', retour: 'app_contact'}) : path('app_contact') %}
 <div class="frise-grecque" aria-hidden="true"></div>
 <footer class="public-footer">
@@ -24,7 +24,7 @@
             <nav class="footer-column" aria-label="Préparer votre visite">
                 <h2>Votre visite</h2>
                 <a href="{{ ticketsUrl }}">Billets et pass</a>
-                <a href="{{ ticketsUrl }}#boutique">Boutique</a>
+                <a href="{{ child ? path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) ~ '#boutique' : ticketsUrl ~ '#boutique' }}">Boutique</a>
                 <a href="{{ path('app_cart') }}">Mon panier</a>
                 <a href="{{ path('app_my_orders') }}">Mes commandes</a>
                 <a href="{{ child ? path('app_park') ~ '#faq-enfant' : contactUrl ~ '#faq' }}">Questions fréquentes</a>

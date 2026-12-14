@@ -90,10 +90,105 @@ final class HomeController extends AbstractController
     #[Route('/billets', name: 'app_tickets', methods: ['GET'])]
     public function tickets(Request $request, ProductRepository $productRepository): Response
     {
-        return $this->render('public/tickets.html.twig', $this->page($request, 'tickets', 'Billets') + [
+        $page = $this->page($request, 'tickets', 'Billets');
+
+        if ($page['mode'] === 'explorateur') {
+            return $this->render('public/tickets_enfant.html.twig', $page + [
+                'visit_dates' => $this->childVisitDates(),
+                'selection' => $request->getSession()->get('child_ticket_selection', []),
+                'confirmation' => $request->getSession()->getFlashBag()->get('child_ticket_confirmation'),
+                'ticket_errors' => $request->getSession()->getFlashBag()->get('child_ticket_error'),
+            ]);
+        }
+
+        return $this->render('public/tickets.html.twig', $page + [
             'billets' => $productRepository->findBy(['categorie' => ['billet', 'pass']]),
             'boutique' => $productRepository->findBy(['categorie' => 'boutique']),
         ]);
+    }
+
+    #[Route('/billets/simulation', name: 'app_child_ticket_simulation', methods: ['POST'])]
+    public function childTicketSimulation(Request $request): Response
+    {
+        $session = $request->getSession();
+        if ($session->get('parcours_mode', 'monument') !== 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if (!$this->isCsrfTokenValid('child_ticket_simulation', $request->request->getString('_token'))) {
+            $this->addFlash('child_ticket_error', 'La session a expiré. Réessaie avec un adulte.');
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
+        $plan = $request->request->getString('plan');
+        $date = $request->request->getString('visit_date');
+        $adults = $request->request->getString('adults');
+        $children = $request->request->getString('children');
+        $options = $request->request->all('options');
+        $allowedOptions = ['parking' => 8, 'fast' => 19, 'meal' => 16, 'vip' => 59];
+        $prices = ['day' => 39, 'season' => 99, 'family' => 119, 'group' => 31, 'fast' => 19, 'stay' => 65, 'night' => 25];
+        $dates = array_column($this->childVisitDates(), 'value');
+        $valid = isset($prices[$plan]) && in_array($date, $dates, true)
+            && preg_match('/^\d{1,2}$/D', $adults) && preg_match('/^\d{1,2}$/D', $children)
+            && count($options) <= count($allowedOptions);
+        foreach ($options as $option) {
+            if (!is_string($option) || !isset($allowedOptions[$option])) {
+                $valid = false;
+            }
+        }
+        if (!$valid) {
+            $this->addFlash('child_ticket_error', 'Vérifie la date, la formule et les options sélectionnées.');
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
+        $adults = (int) $adults;
+        $children = (int) $children;
+        $count = $adults + $children;
+        $options = array_values(array_unique($options));
+        if ($adults < 1 || $adults > 30 || $children > 30
+            || ($plan === 'family' && ($adults !== 2 || $children !== 2))
+            || ($plan === 'group' && $count < 10)) {
+            $this->addFlash('child_ticket_error', 'Un adulte est nécessaire. Le pass famille prévoit 2 adultes et 2 enfants ; le pass groupe exige au moins 10 visiteurs.');
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if ($plan === 'fast') {
+            $options = array_values(array_diff($options, ['fast']));
+        }
+        $total = match ($plan) {
+            'day' => $adults * 39 + $children * 29,
+            'family' => 119,
+            'fast' => $adults * 39 + $children * 29 + $count * 19,
+            default => $count * $prices[$plan],
+        };
+        foreach ($options as $option) {
+            $total += $allowedOptions[$option] * ($option === 'parking' ? 1 : $count);
+        }
+        $session->set('child_ticket_selection', [
+            'plan' => $plan, 'date' => $date, 'adults' => $adults, 'children' => $children,
+            'options' => $options, 'total' => $total,
+        ]);
+        $this->addFlash('child_ticket_confirmation', 'Ta visite de démonstration a été enregistrée dans cette session. Aucun paiement ni billet réel n’a été émis.');
+        return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+    }
+
+    private function childVisitDates(): array
+    {
+        $today = new \DateTimeImmutable('today', new \DateTimeZone('Europe/Paris'));
+        $year = (int) $today->format('Y');
+        $lastDate = new \DateTimeImmutable($year.'-07-25', $today->getTimezone());
+        if ($today > $lastDate) {
+            ++$year;
+        }
+        $dates = [];
+        foreach ([18, 19, 25] as $day) {
+            $date = new \DateTimeImmutable(sprintf('%04d-07-%02d', $year, $day), $today->getTimezone());
+            if ($date >= $today) {
+                $dates[] = ['value' => $date->format('Y-m-d'), 'label' => $day.' juil. '.$year];
+            }
+        }
+
+        return $dates;
     }
 
     #[Route('/contact', name: 'app_contact', methods: ['GET', 'POST'])]

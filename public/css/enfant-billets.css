@@ -1,0 +1,58 @@
+.kid-tickets .kid-wrap { width: auto; max-width: 1560px; margin-inline: auto; padding-inline: var(--marge); }
+.kid-tickets .kid-band { padding-block: clamp(32px, 4vw, 72px); scroll-margin-top: 20px; }
+.kt-hero, .kt-booking { background: var(--kid-purple); }
+.kt-hero { border-bottom: 2px solid var(--kid-ink); }
+.kt-hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 70px); }
+.kt-ticket-art { width: min(100%, 470px); height: auto; justify-self: end; }
+.kt-plan-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.8vw,30px); }
+.kt-plan { display: flex; flex-direction: column; align-items: flex-start; }
+.kt-plan:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.kt-plan.is-selected { background: var(--kid-yellow); }
+.kt-plan .kid-tag, .kt-summary .kid-tag { background: var(--kid-lavender); text-transform: uppercase; }
+.kt-plan h3 { margin-top: .65rem; }
+.kt-price { display: block; font: 400 clamp(30px,3vw,48px)/1.1 var(--kid-title); margin: .25rem 0; }
+.kt-plan-detail { font-weight: 600; font-size: .85em; }
+.kt-plan .kid-go { margin-top: auto; background: transparent; color: var(--kid-ink); cursor: pointer; font-family: inherit; }
+.kt-plan .kid-go:hover { background: #fff9; }
+.kt-booking-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(18px,2vw,34px); margin-top: 1.5rem; }
+.kt-fields, .kt-summary { padding: clamp(18px,2vw,32px); }
+.kt-fields fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+.kt-fields fieldset:last-child { margin-bottom: 0; }
+.kt-fields legend { font-weight: 600; margin-bottom: .65rem; }
+.kt-fields small, .kt-disclosure { display: block; font-size: .76em; margin-top: .6rem; }
+.kt-dates, .kt-counter { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.kt-date, .kt-option { position: relative; cursor: pointer; }
+.kt-date input, .kt-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.kt-date span, .kt-option > span:first-of-type, .kt-small { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: .55em .75em; border: 1.5px solid var(--kid-ink); border-radius: 6px; background: var(--kid-lavender); color: var(--kid-ink); font: 600 .85em Poppins,sans-serif; cursor: pointer; min-height: 36px; }
+.kt-date input:checked + span, .kt-option input:checked + span, .kt-plus { background: var(--kid-yellow); }
+.kt-date input:focus-visible + span, .kt-option input:focus-visible + span { outline: 3px solid #5b3bb8; outline-offset: 3px; }
+.kt-counter-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
+.kt-counter-row label { font-weight: 600; }
+.kt-counter input { width: 3ch; min-width: 38px; text-align: center; font: 600 1em Poppins,sans-serif; background: white; color: var(--kid-ink); border: 0; appearance: textfield; }
+.kt-counter input::-webkit-inner-spin-button, .kt-counter input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.kt-fields select { width: 100%; padding: .6rem; font: inherit; color: var(--kid-ink); background: white; border: 1.5px solid var(--kid-ink); border-radius: 6px; }
+.kt-compare { margin-top: .6rem; }
+.kt-options { display: grid; justify-items: start; gap: .65rem; }
+.kt-option { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.kt-option > span:first-of-type { justify-content: flex-start; flex-wrap: wrap; }
+.kt-option small { margin: 0; font-size: .76em; font-weight: 400; }
+.kt-checked { display: none; font-size: .78em; font-weight: 600; }
+.kt-option input:checked ~ .kt-checked { display: inline; }
+.kt-option input:disabled + span { opacity: .6; cursor: not-allowed; }
+.kt-summary h3 { font-size: clamp(26px,2.4vw,40px); margin: .6em 0; }
+.kt-summary #kt-summary-date, .kt-summary #kt-summary-plan { font-weight: 600; }
+.kt-summary-people { display: flex; justify-content: space-between; gap: 1rem; }
+.kt-summary-options { list-style: none; padding: 0; margin: .6rem 0; font-size: .9em; }
+.kt-total { display: flex; align-items: baseline; gap: .5rem; font-weight: 600; }
+.kt-total strong { font: 400 clamp(30px,3vw,48px)/1 var(--kid-title); }
+.kt-summary button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.kt-validation { font-size: .85em; color: #892b24; }
+.kt-message { background: #fff; padding: .9rem 1rem; border: 2px solid var(--kid-ink); border-radius: 8px; }
+.kt-error { color: #892b24; }
+.kt-catalog-link { display: block; margin-top: 1rem; font-size: .8em; text-decoration: underline !important; }
+.kt-faq { display: grid; gap: 1rem; }
+.kt-faq details { background: white; border: 1px solid #e6d9bb; padding: 1rem; border-radius: 14px; }
+.kt-faq summary { cursor: pointer; font-weight: 600; }
+.kt-faq p { font-size: .9em; }
+@media (max-width: 850px) { .kt-plan-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .kt-plan:last-child:nth-child(3n + 1) { grid-column: auto; } .kt-plan:last-child:nth-child(odd) { grid-column: 1/-1; } .kt-booking-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .kt-plan-grid, .kt-hero-grid { grid-template-columns: 1fr; } .kt-ticket-art { width: min(85%,350px); justify-self: center; } .kt-plan:last-child:nth-child(odd) { grid-column: auto; } }

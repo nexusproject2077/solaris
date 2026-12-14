@@ -1,6 +1,6 @@
 {% extends 'public/layout.html.twig' %}
 {% import 'public/_logo.html.twig' as solaris %}
-{% set tickets = path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) %}
+{% set tickets = path('app_tickets') %}
 {% set worlds = [
     {id: 'olympe', numero: '01', label: 'Royaume des dieux', title: 'L’Olympe', text: 'Monte jusqu’aux temples de Zeus et défie les nuages !', image: 'olympe.webp', attractions: ['La Foudre de Zeus', 'Les Ailes d’Hermès', 'Les Légendes de l’Olympe']},
     {id: 'poseidon', numero: '02', label: 'Océans et monde marin', title: 'Le Royaume de Poséidon', text: 'Prêt à faire des vagues ? Plonge au royaume du dieu des mers !', image: 'poseidon.webp', attractions: ['La Colère de Poséidon', 'Les Cascades de l’Olympe', 'Le Bassin d’Amphitrite', 'Le Voyage des Nymphes']},
