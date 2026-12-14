@@ -102,3 +102,17 @@
     .kid-location-card .kid-picture { aspect-ratio: 2.8 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { .kid-site *, .kid-site *::before, .kid-site *::after { transition: none !important; } }
+
+.kid-site .kid-map-card { background: #fff; padding: clamp(12px, 1.2vw, 22px); }
+.kid-map-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .85rem; font-family: var(--kid-title); font-size: clamp(19px, 1.45vw, 25px); }
+.kid-map-heading strong { font-weight: 400; }
+.kid-map-pin { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 2px solid var(--kid-ink); border-radius: 12px; background: var(--kid-yellow); color: var(--kid-ink); }
+.kid-site .kid-map-card .park-location-map { width: 100%; aspect-ratio: 16 / 9; min-height: 260px; overflow: hidden; border: 2px solid var(--kid-ink); border-radius: 10px; background: var(--kid-lavender); }
+.kid-site .kid-map-card .park-location-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.kid-map-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
+.kid-map-caption > span { font-size: clamp(10px, .75vw, 13px); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.kid-map-caption .kid-go { background: var(--kid-yellow); }
+.kid-map-caption .kid-go:hover { background: var(--kid-mint); }
+@media (max-width: 600px) {
+    .kid-site .kid-map-card .park-location-map { aspect-ratio: 4 / 3; min-height: 250px; }
+}

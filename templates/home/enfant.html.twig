@@ -126,12 +126,19 @@
                     <h2>On se retrouve où ?</h2>
                     <p>Près de Narbonne et de la mer Méditerranée.</p>
                     <p class="kid-practical"><strong>Saison :</strong> printemps et été<br><strong>Horaires indicatifs :</strong> 10 h – 18 h au printemps ; 10 h – 20 h en été.<br><strong>Accès :</strong> Armissan (11110) · 43.192368, 3.094156</p>
-                    <a class="kid-button" href="{{ path('app_switch_mode', {mode: 'monument', retour: 'app_park'}) }}#localisation">Préparer ma visite <span aria-hidden="true">→</span></a>
+                    <a class="kid-button" href="{{ path('app_park') }}#acces-enfant">Préparer ma visite <span aria-hidden="true">→</span></a>
                 </div>
-                <a class="kid-card kid-location-card" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer" aria-label="Voir l’emplacement envisagé sur Google Maps">
-                    <div class="kid-picture"><img src="{{ asset('images/enfant/apollon.webp') }}" alt="" loading="lazy" decoding="async"></div>
-                    <span>Armissan / 43.192368, 3.094156 <span aria-hidden="true">↗</span></span>
-                </a>
+                <div class="kid-card kid-location-card kid-map-card">
+                    <div class="kid-map-heading">
+                        <span class="kid-map-pin" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                        <strong>Cap sur Solaris !</strong>
+                    </div>
+                    {% include 'public/_map.html.twig' %}
+                    <div class="kid-map-caption">
+                        <span>Armissan / 43.192368, 3.094156</span>
+                        <a class="kid-go" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">Ouvrir la carte <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
             </div>
         </section>
 
