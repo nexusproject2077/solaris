@@ -77,6 +77,7 @@ final class HomeController extends AbstractController
 
             return $this->render('public/park_enfant.html.twig', $page + [
                 'attraction_artworks' => $artworks,
+                'world_artworks' => array_values(array_filter(['olympe', 'poseidon', 'hades', 'apollon'], fn (string $id): bool => is_file(dirname($artworkDirectory).'/'.$id.'-parc.webp'))),
             ]);
         }
 

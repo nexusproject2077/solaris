@@ -78,7 +78,7 @@
                         <h2>{{ world.title }}</h2>
                         <p>{{ world.text }}</p>
                     </div>
-                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ world.image) }}" alt="" loading="lazy" decoding="async"></div>
+                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}" alt="" loading="lazy" decoding="async"></div>
                 </div>
                 <div class="kp-attraction-grid">
                     {% for item in world.items %}
