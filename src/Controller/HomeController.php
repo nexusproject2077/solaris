@@ -173,9 +173,6 @@ final class HomeController extends AbstractController
             'mode' => $request->getSession()->get('parcours_mode', 'explorateur'),
             'page_section' => $section,
             'page_title' => $title,
-            'mapkit_token' => in_array($section, ['park', 'contact'], true)
-                ? trim((string) ($_ENV['APPLE_MAPKIT_TOKEN'] ?? $_SERVER['APPLE_MAPKIT_TOKEN'] ?? ''))
-                : '',
         ];
     }
 }
