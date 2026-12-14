@@ -140,6 +140,12 @@ final class HomeController extends AbstractController
         ]);
     }
 
+    #[Route('/a-propos', name: 'app_about', methods: ['GET'])]
+    public function about(Request $request): Response
+    {
+        return $this->render('public/about.html.twig', $this->page($request, 'about', 'À propos du site'));
+    }
+
     #[Route('/spectacles', name: 'app_spectacles', methods: ['GET'])]
     public function spectacles(): Response
     {
@@ -160,7 +166,7 @@ final class HomeController extends AbstractController
             }
         }
 
-        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact'], true)) {
+        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about'], true)) {
             $route = 'app_home';
         }
 

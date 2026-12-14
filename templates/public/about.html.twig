@@ -1,0 +1,22 @@
+{% extends 'public/layout.html.twig' %}
+
+{% block page_content %}
+    <section class="public-page-heading">
+        <h1>À propos du site</h1>
+        <p>Découvrez le projet Solaris et le fonctionnement de ce site.</p>
+    </section>
+    <div class="container public-content">
+        <section class="contact-card">
+            <h2>Le projet Solaris</h2>
+            <p>Solaris est un projet universitaire de la SAE 301, imaginant un parc d’aventure mythologique à Armissan, près de Narbonne. Le site présente un concept de parc et une démonstration de réservation. Les commandes et paiements sont simulés ; aucun billet réel n’est délivré.</p>
+            <p>Pour toute question concernant le site, consultez la <a href="{{ path('app_contact') }}">page Contact</a>.</p>
+        </section>
+        <section class="contact-card" id="confidentialite" style="margin-top: 1.5rem;">
+            <h2>Données et cookies</h2>
+            <p>Le site utilise une session pour conserver le mode de visite, le panier et l’état de connexion. Lors de la création d’un compte, l’adresse e-mail et le mot de passe haché sont enregistrés pour permettre la connexion.</p>
+            <p>Les cartes intégrées proviennent de Google Maps et les polices sont chargées depuis Google Fonts. Ces services externes peuvent recevoir des informations de connexion, comme l’adresse IP, lors de leur chargement.</p>
+            <p>Pour limiter les cookies, vous pouvez modifier les réglages de votre navigateur. Certaines fonctionnalités, notamment la connexion et le panier, peuvent alors ne plus fonctionner normalement.</p>
+            <p>Ces informations décrivent le fonctionnement du prototype et ne constituent pas une politique de confidentialité complète pour une exploitation commerciale.</p>
+        </section>
+    </div>
+{% endblock %}

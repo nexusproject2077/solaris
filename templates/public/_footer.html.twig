@@ -2,17 +2,44 @@
 <div class="frise-grecque" aria-hidden="true"></div>
 <footer class="public-footer">
     <div class="public-footer-inner">
-        <div>
+        <div class="footer-brand">
             <a href="{{ path('app_home') }}" aria-label="Solaris : accueil">{{ solaris.logo() }}</a>
             <p>Les Légendes au Soleil</p>
-            <p>Parc fictif · Projet universitaire SAE 301</p>
         </div>
-        <nav aria-label="Navigation de pied de page">
-            <a href="{{ path('app_home') }}">Accueil</a>
-            <a href="{{ path('app_park') }}">Le parc</a>
-            <a href="{{ path('app_tickets') }}">Billets</a>
-            <a href="{{ path('app_creneaux_list') }}">Spectacles</a>
-            <a href="{{ path('app_contact') }}">Contact</a>
-        </nav>
+        <div class="footer-columns">
+            <nav class="footer-column" aria-label="Découvrir Solaris">
+                <h2>Découvrir</h2>
+                <a href="{{ path('app_home') }}">Accueil</a>
+                <a href="{{ path('app_park') }}">Le parc</a>
+                <a href="{{ path('app_park') }}#mondes">Les quatre mondes</a>
+                <a href="{{ path('app_park') }}#attractions">Les attractions</a>
+                <a href="{{ path('app_creneaux_list') }}">Spectacles et ateliers</a>
+            </nav>
+            <nav class="footer-column" aria-label="Préparer votre visite">
+                <h2>Votre visite</h2>
+                <a href="{{ path('app_tickets') }}">Billets et pass</a>
+                <a href="{{ path('app_tickets') }}#boutique">Boutique</a>
+                <a href="{{ path('app_cart') }}">Mon panier</a>
+                <a href="{{ path('app_my_orders') }}">Mes commandes</a>
+                <a href="{{ path('app_contact') }}#faq">Questions fréquentes</a>
+            </nav>
+            <div class="footer-column">
+                <h2>Nous retrouver</h2>
+                <p>Armissan, Occitanie<br>Près de Narbonne, France</p>
+                <a href="{{ path('app_contact') }}">Nous contacter</a>
+                <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">
+                    Voir sur Google Maps
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© {{ "now"|date("Y") }} Solaris — Tous droits réservés</p>
+            <nav aria-label="Informations sur le site">
+                <a href="{{ path('app_about') }}">À propos du site</a>
+                <a href="{{ path('app_about') }}#confidentialite">Données et cookies</a>
+                <a class="footer-top-link" href="#solaris-top">Retour en haut <span aria-hidden="true">↑</span></a>
+            </nav>
+        </div>
     </div>
 </footer>
