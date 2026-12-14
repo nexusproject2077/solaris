@@ -245,7 +245,6 @@
         .card {
             padding: 1.5rem;
             background-color: var(--card);
-            border-top: 4px solid var(--accent);
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -464,7 +463,6 @@
             .card:hover {
                 transform: translateY(-7px);
                 box-shadow: 0 16px 36px rgba(0, 0, 0, .15);
-                border-top-color: var(--or-vif);
             }
             .card:hover .card-img { transform: scale(1.065); }
             .card:hover .card-media::after { opacity: 1; }
@@ -670,7 +668,6 @@
         main .container .card {
             background-color: var(--card);
             color: var(--text);
-            border-top-color: var(--or);
         }
 
         main .container .card h3 {
@@ -963,7 +960,7 @@
         .public-content .card-media { width: 100%; }
         .public-content .empty-state { padding: 1.5rem; border: 1px solid var(--accent); border-radius: 12px; }
         .public-content .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; align-items: start; }
-        .public-content .contact-card { background: var(--card); padding: clamp(20px, 3vw, 36px); border-radius: 12px; border-top: 4px solid var(--accent); }
+        .public-content .contact-card { background: var(--card); padding: clamp(20px, 3vw, 36px); border-radius: 12px; }
         .contact-card h2 { margin-top: 0; }
         .contact-card details { border-bottom: 1px solid currentColor; padding: 1rem 0; }
         .contact-card details:last-child { border-bottom: 0; }
@@ -1018,7 +1015,6 @@
             margin: 1.5rem 0 2rem;
             background: var(--card);
             color: var(--text);
-            border-top: 4px solid var(--accent);
             border-radius: var(--radius-card);
             box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
         }
