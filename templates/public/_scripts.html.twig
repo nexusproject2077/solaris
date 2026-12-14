@@ -234,6 +234,108 @@
             const childWorlds = document.querySelector('#mondes-enfant.kid-worlds');
             bindWorldScroll(childWorlds, childWorlds?.querySelector('.kid-world-grid'), '.kid-world', true);
 
+            const featureGrid = document.querySelector('#sensations-enfant .kid-feature-grid');
+            if (featureGrid && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+                const cards = [...featureGrid.querySelectorAll('.kid-feature')];
+                const states = new Map();
+                const palette = ['#FFDA50', '#B6A0F4', '#78D9CB', '#FFC0AE', '#C9E6FA', '#FFF3DC'];
+                const burst = card => {
+                    const layer = document.createElement('span');
+                    layer.className = 'kid-feature-confetti';
+                    layer.setAttribute('aria-hidden', 'true');
+                    const width = Math.min(card.offsetWidth, 540);
+                    for (let i = 0; i < 20; i++) {
+                        const particle = document.createElement('i');
+                        const side = i % 2 ? 1 : -1;
+                        const spread = 22 + (i % 7) * 13;
+                        particle.className = 'kid-feature-particle ' + (i % 4 === 0 ? 'is-star' : i % 3 === 0 ? 'is-dot' : '');
+                        particle.style.setProperty('--particle-color', palette[i % palette.length]);
+                        particle.style.setProperty('--origin-x', (side * width * (.24 + (i % 4) * .065)) + 'px');
+                        particle.style.setProperty('--particle-x', (side * spread) + 'px');
+                        particle.style.setProperty('--particle-y', (-65 - (i % 6) * 22) + 'px');
+                        particle.style.setProperty('--particle-spin', (side * (90 + (i % 5) * 70)) + 'deg');
+                        particle.style.setProperty('--particle-delay', ((i % 5) * 13) + 'ms');
+                        particle.style.setProperty('--particle-size', (8 + (i % 4) * 4) + 'px');
+                        layer.appendChild(particle);
+                    }
+                    card.appendChild(layer);
+                    setTimeout(() => layer.remove(), 1150);
+                };
+
+                const reset = card => {
+                    const state = states.get(card);
+                    if (state) {
+                        clearTimeout(state.start);
+                        clearTimeout(state.landing);
+                        state.animation?.cancel();
+                        card.querySelectorAll('.kid-feature-confetti').forEach(layer => layer.remove());
+                        states.delete(card);
+                    }
+                    card.classList.remove('kid-feature-in-flight');
+                    card.classList.add('kid-feature-awaiting');
+                };
+
+                const reveal = (card, delay) => {
+                    if (states.has(card)) return;
+                    const state = {};
+                    states.set(card, state);
+                    state.start = setTimeout(() => {
+                        if (states.get(card) !== state) return;
+                        card.classList.remove('kid-feature-awaiting');
+                        card.classList.add('kid-feature-in-flight');
+                        state.animation = card.animate([
+                            { opacity: 0, transform: 'translateY(-76px) scale(.80) rotate(-5deg)', offset: 0, easing: 'cubic-bezier(.30,.05,.80,.55)' },
+                            { opacity: 1, transform: 'translateY(-32px) scale(1.02) rotate(3deg)', offset: .24, easing: 'cubic-bezier(.4,0,.8,.6)' },
+                            { opacity: 1, transform: 'translateY(0) scale(1.065,.90) rotate(0deg)', offset: .46, easing: 'cubic-bezier(.1,.65,.3,1)' },
+                            { opacity: 1, transform: 'translateY(-25px) scale(.96,1.05) rotate(-2deg)', offset: .64, easing: 'ease-in' },
+                            { opacity: 1, transform: 'translateY(0) scale(1.025,.97) rotate(0deg)', offset: .79, easing: 'ease-out' },
+                            { opacity: 1, transform: 'translateY(-7px) scale(1) rotate(0deg)', offset: .9, easing: 'ease-in-out' },
+                            { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)', offset: 1 }
+                        ], { duration: 920, fill: 'none' });
+                        state.landing = setTimeout(() => {
+                            if (states.get(card) === state && card.isConnected) burst(card);
+                        }, 423);
+                        state.animation.onfinish = () => {
+                            if (states.get(card) === state) card.classList.remove('kid-feature-in-flight');
+                        };
+                    }, delay);
+                };
+
+                const observer = new IntersectionObserver(entries => {
+                    const entering = entries.filter(entry => entry.isIntersecting && entry.intersectionRatio >= .18)
+                        .sort((a,b) => cards.indexOf(a.target) - cards.indexOf(b.target));
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight - 1) reset(entry.target);
+                        else if (entry.boundingClientRect.bottom <= 0 && !states.has(entry.target)) {
+                            entry.target.classList.remove('kid-feature-awaiting');
+                            states.set(entry.target, {});
+                        }
+                    });
+                    entering.forEach((entry,index) => reveal(entry.target, index * 145));
+                }, { threshold: [0, .18] });
+
+                cards.forEach(card => {
+                    if (card.getBoundingClientRect().bottom > 0) card.classList.add('kid-feature-awaiting');
+                    else states.set(card, {});
+                    card.addEventListener('focusin', () => {
+                        const state = states.get(card);
+                        if (!state || card.classList.contains('kid-feature-awaiting')) {
+                            if (state) clearTimeout(state.start);
+                            card.classList.remove('kid-feature-awaiting');
+                            states.set(card, {});
+                        }
+                    });
+                    observer.observe(card);
+                });
+                window.addEventListener('pageshow', event => {
+                    if (event.persisted) cards.forEach(card => {
+                        const rect = card.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0 && card.classList.contains('kid-feature-awaiting')) reveal(card, 0);
+                    });
+                });
+            }
+
+
         })();
     </script>
 
