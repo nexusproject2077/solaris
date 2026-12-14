@@ -4,9 +4,9 @@
 <div class="container public-tools">
     <div class="solaris-mode-tools">
         {% if mode == 'explorateur' %}
-            <a href="{{ path('app_switch_mode', {mode: 'monument', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="monument">{{ icons.lune(15) }} Passer en Mode Adulte</a>
+            <a href="{{ path('app_switch_mode', {mode: 'monument', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="monument">{{ icons.soleil(15) }} Passer en mode adulte</a>
         {% else %}
-            <a href="{{ path('app_switch_mode', {mode: 'explorateur', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="explorateur">{{ icons.soleil(15) }} Passer en Mode Enfant</a>
+            <a href="{{ path('app_switch_mode', {mode: 'explorateur', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="explorateur">{{ icons.lune(15) }} Passer en mode enfant</a>
         {% endif %}
         <a href="{{ path('app_creneaux_list') }}">Spectacles</a>
         {% if app.user %}

@@ -17,10 +17,10 @@
             --radius-panel: 16px;
             --radius-pill: 999px;
             --marge: clamp(24px, 5.6vw, 110px);
-            --background: {{ mode == 'explorateur' ? 'var(--sable)' : 'var(--nuit)' }};
-            --text: {{ mode == 'explorateur' ? '#4A2511' : '#F8F9FA' }};
-            --card: {{ mode == 'explorateur' ? '#FFFFFF' : '#28264A' }};
-            --accent: {{ mode == 'explorateur' ? 'var(--terre)' : 'var(--or-vif)' }};
+            --background: {{ mode == 'monument' ? 'var(--sable)' : 'var(--nuit)' }};
+            --text: {{ mode == 'monument' ? '#4A2511' : '#F8F9FA' }};
+            --card: {{ mode == 'monument' ? '#FFFFFF' : '#28264A' }};
+            --accent: {{ mode == 'monument' ? 'var(--terre)' : 'var(--or-vif)' }};
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -222,7 +222,7 @@
         .interactive-box {
             margin-bottom: 3rem;
             padding: 1.8rem 2rem;
-            background: {{ mode == 'explorateur'
+            background: {{ mode == 'monument'
                 ? 'linear-gradient(135deg, #FFFDF7 0%, #EAD5B3 100%)'
                 : 'linear-gradient(135deg, #28264A 0%, #141329 100%)'
             }};
@@ -270,8 +270,8 @@
             border-radius: 6px;
             font-size: 0.8rem;
             font-weight: 600;
-            background-color: {{ mode == 'explorateur' ? 'var(--or-vif)' : 'var(--egee)' }};
-            color: {{ mode == 'explorateur' ? '#4A2511' : '#FFFFFF' }};
+            background-color: {{ mode == 'monument' ? 'var(--or-vif)' : 'var(--egee)' }};
+            color: {{ mode == 'monument' ? '#4A2511' : '#FFFFFF' }};
         }
 
         .meta {
@@ -606,7 +606,7 @@
             outline-offset: 4px;
         }
 
-        {% if mode != 'explorateur' %}
+        {% if mode != 'monument' %}
         :root {
             --text: #F7F5F0;
             --text-muted: #D5D5E5;
@@ -922,7 +922,7 @@
             .moment-link:hover { background: var(--terre-fonce); transform: translateX(3px); }
         }
 
-        {% if mode != 'explorateur' %}
+        {% if mode != 'monument' %}
         .section-moments { --moment-border: var(--or); color: var(--text-muted); }
         .section-moments h2 { color: var(--heading); }
         {% endif %}
@@ -978,7 +978,7 @@
         .experience-photo { display: block; width: 100%; max-height: 550px; object-fit: contain; margin: 0 0 1.5rem; }
         .experience-links { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
         .public-footer {
-            background: {{ mode == 'explorateur' ? 'var(--terre)' : '#19182E' }};
+            background: {{ mode == 'monument' ? 'var(--terre)' : '#19182E' }};
             color: #FFF9EF;
             padding: clamp(32px, 4vw, 64px) var(--marge) 0;
         }
@@ -1016,7 +1016,7 @@
             .public-content { padding-inline: var(--marge); }
             .public-tools .solaris-mode-tools a { font-size: .85rem; }
         }
-        {% if mode != 'explorateur' %}
+        {% if mode != 'monument' %}
         .public-page-heading h1, .public-content h2 { color: var(--heading); }
         .public-content .card .price { color: var(--heading); }
         {% endif %}

@@ -19,7 +19,7 @@ final class ReservationController extends AbstractController
     public function index(CreneauRepository $creneauRepository, Request $request): Response
     {
         return $this->render('reservation/index.html.twig', [
-            'mode' => $request->getSession()->get('parcours_mode', 'explorateur'),
+            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
             'creneaux' => $creneauRepository->findBy([], ['dateHeure' => 'ASC']),
         ]);
     }

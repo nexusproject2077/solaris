@@ -20,7 +20,7 @@ final class CartController extends AbstractController
     public function index(Request $request, ProductRepository $productRepository): Response
     {
         $session = $request->getSession();
-        $mode = $session->get('parcours_mode', 'explorateur');
+        $mode = $session->get('parcours_mode', 'monument');
         $panier = $session->get('panier', []);
 
         $panierComplet = [];
@@ -132,7 +132,7 @@ final class CartController extends AbstractController
     public function myOrders(Request $request): Response
     {
         return $this->render('cart/orders.html.twig', [
-            'mode' => $request->getSession()->get('parcours_mode', 'explorateur'),
+            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
             'orders' => $this->getUser()->getOrders(),
         ]);
     }

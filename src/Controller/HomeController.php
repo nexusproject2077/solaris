@@ -176,7 +176,7 @@ final class HomeController extends AbstractController
     private function page(Request $request, string $section, string $title): array
     {
         return [
-            'mode' => $request->getSession()->get('parcours_mode', 'explorateur'),
+            'mode' => $request->getSession()->get('parcours_mode', 'monument'),
             'page_section' => $section,
             'page_title' => $title,
         ];
