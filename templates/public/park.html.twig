@@ -123,12 +123,8 @@
             </section>
         <section aria-labelledby="visite-title">
             <h2 id="visite-title">{{ mode == 'explorateur' ? 'Prépare ton aventure' : 'Préparer votre visite' }}</h2>
+            {% include 'public/_location.html.twig' %}
             <div class="grid">
-                <article class="card">
-                    <span class="badge">Localisation</span>
-                    <h3>Armissan, Occitanie</h3>
-                    <p>Le parc fictif est imaginé dans l’Aude, près de Narbonne et du littoral méditerranéen. Une destination pensée pour les habitants de la région et les vacanciers.</p>
-                </article>
                 <article class="card">
                     <span class="badge">Conditions de visite</span>
                     <h3>{{ mode == 'explorateur' ? 'Vérifie si tu peux monter' : 'Taille et sensations' }}</h3>

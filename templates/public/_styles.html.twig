@@ -12,6 +12,10 @@
             --sable: #F7E9C9;
             --nuit: #1E1D3A;
             --titre: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
+            --radius-card: 12px;
+            --radius-control: 8px;
+            --radius-panel: 16px;
+            --radius-pill: 999px;
             --marge: clamp(24px, 5.6vw, 110px);
             --background: {{ mode == 'explorateur' ? 'var(--sable)' : 'var(--nuit)' }};
             --text: {{ mode == 'explorateur' ? '#4A2511' : '#F8F9FA' }};
@@ -992,4 +996,57 @@
         .public-page-heading h1, .public-content h2 { color: var(--heading); }
         .public-content .card .price { color: var(--heading); }
         {% endif %}
+
+        .public-content .card,
+        .public-content .contact-card,
+        .public-content .empty-state {
+            border-radius: var(--radius-card);
+        }
+        .public-content .interactive-box { border-radius: var(--radius-panel); }
+        .public-content .card-img,
+        .public-content .contact-card input,
+        .public-content .contact-card textarea,
+        .public-content .contact-message { border-radius: var(--radius-control); }
+        .public-content .btn-cart,
+        .public-page-heading .btn-cart { border-radius: var(--radius-control); }
+        .park-location {
+            display: grid;
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+            align-items: center;
+            gap: clamp(20px, 3vw, 40px);
+            padding: clamp(20px, 3vw, 36px);
+            margin: 1.5rem 0 2rem;
+            background: var(--card);
+            color: var(--text);
+            border-top: 4px solid var(--accent);
+            border-radius: var(--radius-card);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+        .park-location-copy { min-width: 0; }
+        .park-location-copy h2 {
+            margin: .65rem 0 .45rem;
+            font-size: clamp(25px, 2.4vw, 38px);
+            line-height: 1.15;
+        }
+        .park-location-copy p { margin: .5rem 0 .9rem; line-height: 1.6; }
+        .park-location-address { font-weight: 600; }
+        .park-location-coordinates { font-size: .85rem; font-variant-numeric: tabular-nums; }
+        .park-location-copy small { display: block; margin-top: 1rem; line-height: 1.5; }
+        .park-location-link { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; }
+        .park-location-map {
+            width: 100%;
+            min-width: 0;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--background);
+            border: 1px solid var(--accent);
+        }
+        .park-location-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+        .park-location-map:focus-within { outline: 2px solid var(--or-vif); outline-offset: 3px; }
+        @media (max-width: 768px) {
+            .park-location { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+            .park-location-map { aspect-ratio: 4 / 3; }
+        }
     </style>
