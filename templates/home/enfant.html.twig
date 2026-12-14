@@ -1,9 +1,6 @@
-{% extends 'base.html.twig' %}
+{% extends 'public/layout.html.twig' %}
 {% import 'public/_logo.html.twig' as solaris %}
-{% import '_icons.html.twig' as icons %}
-{% set adult = path('app_switch_mode', {mode: 'monument', retour: 'app_home'}) %}
 {% set tickets = path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) %}
-{% set contact = path('app_switch_mode', {mode: 'monument', retour: 'app_contact'}) %}
 {% set worlds = [
     {id: 'olympe', numero: '01', label: 'Royaume des dieux', title: 'L’Olympe', text: 'Monte jusqu’aux temples de Zeus et défie les nuages !', image: 'olympe.webp', attractions: ['La Foudre de Zeus', 'Les Ailes d’Hermès', 'Les Légendes de l’Olympe']},
     {id: 'poseidon', numero: '02', label: 'Océans et monde marin', title: 'Le Royaume de Poséidon', text: 'Prêt à faire des vagues ? Plonge au royaume du dieu des mers !', image: 'poseidon.webp', attractions: ['La Colère de Poséidon', 'Les Cascades de l’Olympe', 'Le Bassin d’Amphitrite', 'Le Voyage des Nymphes']},
@@ -29,27 +26,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
 {% endblock %}
-{% block body %}
+{% block page_content %}
 <div class="kid-site" id="kid-top">
-    <header class="kid-header">
-        <nav class="kid-nav kid-wrap" aria-label="Navigation principale">
-            <a class="kid-brand" href="{{ path('app_home') }}" aria-label="Solaris, accueil">{{ solaris.logo() }}</a>
-            <div class="kid-nav-links">
-                <a class="kid-button kid-current" href="{{ path('app_home') }}" aria-current="page">Accueil</a>
-                <a href="#mondes-enfant">Les mondes</a>
-                <a href="{{ tickets }}">Billetterie</a>
-            </div>
-            <div class="kid-nav-actions">
-                <a class="kid-adult" href="{{ adult }}">Mode adulte</a>
-                <a class="kid-icon-button" href="{{ app.user ? path('app_my_orders') : path('app_login') }}" aria-label="Mon compte">
-                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg>
-                </a>
-                <a class="kid-icon-button" href="{{ path('app_cart') }}" aria-label="Panier">{{ icons.panier(23) }}</a>
-                <a class="kid-button" href="{{ tickets }}">Réserver <span aria-hidden="true">→</span></a>
-            </div>
-        </nav>
-    </header>
-    <main>
         <section class="kid-band kid-hero">
             <div class="kid-wrap">
                 <div class="kid-pills"><span>✦ Carnet des petits héros</span><span>✦ 4 mondes à explorer</span></div>
@@ -164,19 +142,6 @@
                 <a class="kid-button" href="{{ tickets }}">Réserver mes billets <span aria-hidden="true">→</span></a>
             </div>
         </section>
-    </main>
-    <footer class="kid-footer">
-        <div class="kid-wrap kid-footer-grid">
-            <div class="kid-footer-brand">
-                <a href="{{ path('app_home') }}" aria-label="Solaris, accueil">{{ solaris.logo() }}</a>
-                <p>Là où les dieux prennent vie</p>
-                <p>Armissan · Occitanie</p>
-            </div>
-            <nav aria-label="Explorer"><h2>Explorer</h2><a href="{{ path('app_home') }}">Accueil</a><a href="#mondes-enfant">Le parc</a><a href="{{ tickets }}">Billetterie</a></nav>
-            <nav aria-label="Préparer la visite"><h2>Préparer la visite</h2><a href="#acces-enfant">Accès et horaires</a><a href="{{ app.user ? path('app_my_orders') : path('app_login') }}">Mon compte</a><a href="{{ contact }}">Contact</a></nav>
-            <nav aria-label="À propos de Solaris"><h2>Solaris</h2><a href="{{ adult }}">Mode adulte</a><a href="{{ path('app_switch_mode', {mode: 'monument', retour: 'app_about'}) }}">À propos du site</a><p>© {{ 'now'|date('Y') }} Solaris</p></nav>
-        </div>
-    </footer>
 </div>
 {% endblock %}
 {% block javascripts %}

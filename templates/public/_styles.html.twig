@@ -1123,4 +1123,21 @@
             .public-page-heading.park-heading { grid-template-columns: minmax(0, 1fr); }
             .park-heading-location { width: 100%; }
         }
+        {% if mode == 'explorateur' %}
+        .top-nav {
+            background: #FFF3DC;
+            border-bottom: 0;
+        }
+        .brand-logo .solaris-logo g:nth-of-type(2) { fill: #25183F; }
+        .nav-links a { color: #25183F; }
+        .nav-links a.active-pill { background: #FFDA50; color: #25183F; }
+        .nav-links a:hover, .nav-links a.active-pill:hover { color: #25183F; }
+        .nav-links a:not(.active-pill):hover { text-decoration: underline; text-underline-offset: .25em; }
+        .icon-circle-user { border-color: #25183F; color: #25183F; }
+        .icon-circle-cart { background: #FFDA50; color: #25183F; }
+        .frise-grecque { background-color: #25183F; }
+        .public-footer { background: #25183F; color: #FFF3DC; }
+        .footer-column h2 { color: #FFDA50; }
+        .public-tools .solaris-mode-tools a { border-color: #FFDA50; color: #FFF3DC; }
+        {% endif %}
     </style>

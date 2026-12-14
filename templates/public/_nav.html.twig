@@ -11,7 +11,15 @@
                     {key: 'tickets', route: 'app_tickets', label: 'Billets'},
                     {key: 'contact', route: 'app_contact', label: 'Contact'}
                 ] %}
-                    <a href="{{ path(entry.route) }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ entry.label }}</a>
+                    {% set destination = path(entry.route) %}
+                    {% if mode == 'explorateur' %}
+                        {% if entry.key == 'park' %}
+                            {% set destination = path('app_home') ~ '#mondes-enfant' %}
+                        {% elseif entry.key in ['tickets', 'contact'] %}
+                            {% set destination = path('app_switch_mode', {mode: 'monument', retour: entry.route}) %}
+                        {% endif %}
+                    {% endif %}
+                    <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ entry.label }}</a>
                 {% endfor %}
             </div>
             <div class="nav-icons">

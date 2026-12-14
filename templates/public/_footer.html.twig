@@ -1,4 +1,10 @@
 {% import 'public/_logo.html.twig' as solaris %}
+{% set child = mode == 'explorateur' %}
+{% set parkUrl = child ? path('app_home') ~ '#mondes-enfant' : path('app_park') %}
+{% set worldsUrl = child ? path('app_home') ~ '#mondes-enfant' : path('app_park') ~ '#mondes' %}
+{% set attractionsUrl = child ? path('app_home') ~ '#sensations-enfant' : path('app_park') ~ '#attractions' %}
+{% set ticketsUrl = child ? path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) : path('app_tickets') %}
+{% set contactUrl = child ? path('app_switch_mode', {mode: 'monument', retour: 'app_contact'}) : path('app_contact') %}
 <div class="frise-grecque" aria-hidden="true"></div>
 <footer class="public-footer">
     <div class="public-footer-inner">
@@ -10,23 +16,23 @@
             <nav class="footer-column" aria-label="Découvrir Solaris">
                 <h2>Découvrir</h2>
                 <a href="{{ path('app_home') }}">Accueil</a>
-                <a href="{{ path('app_park') }}">Le parc</a>
-                <a href="{{ path('app_park') }}#mondes">Les quatre mondes</a>
-                <a href="{{ path('app_park') }}#attractions">Les attractions</a>
+                <a href="{{ parkUrl }}">Le parc</a>
+                <a href="{{ worldsUrl }}">Les quatre mondes</a>
+                <a href="{{ attractionsUrl }}">Les attractions</a>
                 <a href="{{ path('app_creneaux_list') }}">Spectacles et ateliers</a>
             </nav>
             <nav class="footer-column" aria-label="Préparer votre visite">
                 <h2>Votre visite</h2>
-                <a href="{{ path('app_tickets') }}">Billets et pass</a>
-                <a href="{{ path('app_tickets') }}#boutique">Boutique</a>
+                <a href="{{ ticketsUrl }}">Billets et pass</a>
+                <a href="{{ ticketsUrl }}#boutique">Boutique</a>
                 <a href="{{ path('app_cart') }}">Mon panier</a>
                 <a href="{{ path('app_my_orders') }}">Mes commandes</a>
-                <a href="{{ path('app_contact') }}#faq">Questions fréquentes</a>
+                <a href="{{ contactUrl }}#faq">Questions fréquentes</a>
             </nav>
             <div class="footer-column">
                 <h2>Nous retrouver</h2>
                 <p>Armissan, Occitanie<br>Près de Narbonne, France</p>
-                <a href="{{ path('app_contact') }}">Nous contacter</a>
+                <a href="{{ contactUrl }}">Nous contacter</a>
                 <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">
                     Voir sur Google Maps
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg>
