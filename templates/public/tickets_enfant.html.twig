@@ -17,7 +17,7 @@
 {% set chosen = selection.plan|default('day') %}
 {% set chosenDate = selection.date|default(visit_dates[0].value) %}
 {% if chosenDate not in visit_dates|map(d => d.value) %}{% set chosenDate = visit_dates[0].value %}{% endif %}
-{% set chosenOptions = selection.options|default(['parking']) %}
+{% set chosenOptions = selection.options ?? ['parking'] %}
 {% block title %}Billetterie | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
 <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
@@ -126,7 +126,7 @@
                     <span class="kid-tag">05 / Récapitulatif</span>
                     <h3>Votre visite</h3>
                     <p id="kt-summary-date">{{ chosenDate|date('d/m/Y') }}</p>
-                    <p id="kt-summary-plan">Billet journée</p>
+                    <p id="kt-summary-plan">{% for plan in plans %}{% if plan.id == chosen %}{{ plan.title }}{% endif %}{% endfor %}</p>
                     <div class="kt-summary-people"><span>Adultes <strong id="kt-summary-adults">{{ selection.adults|default(2) }}</strong></span><span>Enfants <strong id="kt-summary-children">{{ selection.children|default(1) }}</strong></span></div>
                     <ul id="kt-summary-options" class="kt-summary-options"></ul>
                     <p class="kt-total">Total <strong id="kt-total" aria-live="polite">{{ selection.total|default(115) }} €</strong></p>
