@@ -761,7 +761,7 @@
 
         .moments-list {
             display: grid;
-            gap: clamp(8px, 1.12vw, 22px);
+            gap: clamp(6px, .7vw, 14px);
             margin: 24px -.5vw 0;
         }
 
@@ -812,7 +812,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(90deg, rgba(20, 12, 8, .82), rgba(20, 12, 8, .48) 37%, rgba(20, 12, 8, .08) 80%, transparent);
+            background: linear-gradient(90deg, rgba(20, 12, 8, .72), rgba(20, 12, 8, .40) 37%, rgba(20, 12, 8, .04) 76%, transparent);
         }
 
         .moment-content {
@@ -867,7 +867,7 @@
 
             .moment-card {
                 --moment-shape: polygon(0 35.5%, 100% 0, 100% 100%, 0 100%);
-                --moment-inner-shape: polygon(.48% 36.65%, 99.52% 1.65%, 99.52% 98.35%, .48% 98.35%);
+                --moment-inner-shape: polygon(.40% 36.7%, 99.60% 1.35%, 99.60% 98.65%, .40% 98.65%);
                 min-height: 0;
                 aspect-ratio: 1746 / 518;
                 padding: 0 4.5% 3%;
@@ -876,7 +876,7 @@
 
             .moment-card--nil {
                 --moment-shape: polygon(0 0, 100% 0, 100% 64.5%, 0 100%);
-                --moment-inner-shape: polygon(.48% 1.65%, 99.52% 1.65%, 99.52% 63.35%, .48% 98.35%);
+                --moment-inner-shape: polygon(.40% 1.35%, 99.60% 1.35%, 99.60% 63.3%, .40% 98.65%);
                 justify-content: flex-end;
                 align-items: flex-start;
                 padding: 2.8% 4.5% 0;
@@ -911,7 +911,7 @@
             }
 
             .moment-card--nil .moment-visual::after {
-                background: linear-gradient(270deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .54) 31%, rgba(20, 12, 8, .08) 68%, transparent);
+                background: linear-gradient(270deg, rgba(20, 12, 8, .74), rgba(20, 12, 8, .43) 31%, rgba(20, 12, 8, .04) 68%, transparent);
             }
 
             .moment-content { width: 34%; max-width: none; }
@@ -938,7 +938,7 @@
             .moment-card--nil .moment-visual::before { background-position: 30% center; }
             .moment-card--neptune .moment-visual::before { background-position: 67% center; }
             .moment-visual::after {
-                background: linear-gradient(0deg, rgba(20, 12, 8, .9), rgba(20, 12, 8, .52) 46%, transparent 95%);
+                background: linear-gradient(0deg, rgba(20, 12, 8, .84), rgba(20, 12, 8, .44) 46%, transparent 95%);
             }
         }
 
