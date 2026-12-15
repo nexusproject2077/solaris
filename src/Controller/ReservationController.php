@@ -18,6 +18,10 @@ final class ReservationController extends AbstractController
     #[Route('/', name: 'app_creneaux_list')]
     public function index(CreneauRepository $creneauRepository, Request $request): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirect($this->generateUrl('app_park').'#spectacle-enfant', Response::HTTP_SEE_OTHER);
+        }
+
         return $this->render('reservation/index.html.twig', [
             'mode' => $request->getSession()->get('parcours_mode', 'monument'),
             'creneaux' => $creneauRepository->findBy([], ['dateHeure' => 'ASC']),
@@ -28,6 +32,10 @@ final class ReservationController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function book(Creneau $creneau, Request $request, EntityManagerInterface $em): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirect($this->generateUrl('app_park').'#spectacle-enfant', Response::HTTP_SEE_OTHER);
+        }
+
         $erreur = null;
 
         if ($request->isMethod('POST')) {

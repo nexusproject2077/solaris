@@ -19,10 +19,14 @@ final class CartController extends AbstractController
     #[Route('/', name: 'app_cart')]
     public function index(Request $request, ProductRepository $productRepository): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $data = $this->cartData($request, $productRepository);
 
         return $this->render('cart/index.html.twig', $this->page($request, 'Mon panier') + $data + [
-            'visit' => $request->getSession()->get('child_ticket_selection', []),
+            'visit' => [],
         ]);
     }
 
@@ -54,6 +58,10 @@ final class CartController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function payment(Request $request, ProductRepository $products): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $data = $this->cartData($request, $products);
         if (!$data['items']) {
             return $this->redirectToRoute('app_cart');
@@ -69,42 +77,16 @@ final class CartController extends AbstractController
     #[Route('/visite/paiement', name: 'app_visit_payment', methods: ['GET', 'POST'])]
     public function visitPayment(Request $request): Response
     {
-        $session = $request->getSession();
-        $visit = $session->get('child_ticket_selection', []);
-        if (!$visit || !isset($visit['total'], $visit['date'], $visit['plan'])) {
-            return $this->redirectToRoute('app_cart');
-        }
-
-        if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('visit_payment', $request->request->getString('_token'))) {
-                $this->addFlash('payment_error', 'La session a expiré. Réessayez.');
-            } elseif ($visit['date'] < (new \DateTimeImmutable('today', new \DateTimeZone('Europe/Paris')))->format('Y-m-d')) {
-                $this->addFlash('payment_error', 'La date de visite est passée. Modifiez la sélection.');
-            } elseif (empty($visit['completed'])) {
-                $visit['completed'] = true;
-                $visit['reference'] = 'SOL-' . strtoupper(bin2hex(random_bytes(6)));
-                $session->set('child_ticket_selection', $visit);
-            }
-
-            return $this->redirectToRoute(!empty($visit['completed']) ? 'app_visit_payment_success' : 'app_visit_payment', [], Response::HTTP_SEE_OTHER);
-        }
-
-        if (!empty($visit['completed'])) {
-            return $this->redirectToRoute('app_visit_confirmation');
-        }
-
-        return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif et paiement') + [
-            'source' => 'visit',
-            'visit' => $visit,
-            'items' => [],
-            'total' => $visit['total'],
-            'completed' => !empty($visit['completed']),
-        ]);
+        return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/ajouter/{id}', name: 'app_cart_add')]
     public function add(Product $product, Request $request): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $session = $request->getSession();
         $panier = $session->get('panier', []);
         $id = $product->getId();
@@ -120,6 +102,10 @@ final class CartController extends AbstractController
     #[Route('/supprimer/{id}', name: 'app_cart_remove')]
     public function remove(Product $product, Request $request): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $session = $request->getSession();
         $panier = $session->get('panier', []);
         $id = $product->getId();
@@ -140,6 +126,10 @@ final class CartController extends AbstractController
         ProductRepository $productRepository,
         EntityManagerInterface $em
     ): Response {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $session = $request->getSession();
         if (!$this->isCsrfTokenValid('cart_payment', $request->request->getString('_token'))) {
             $this->addFlash('payment_error', 'La session a expiré. Réessayez.');
@@ -195,6 +185,10 @@ final class CartController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function orderConfirmation(Request $request): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $reference = $request->getSession()->get('solaris_last_order');
         $order = null;
         foreach ($this->getUser()->getOrders() as $candidate) {
@@ -222,32 +216,18 @@ final class CartController extends AbstractController
     #[Route('/visite/confirmation', name: 'app_visit_confirmation', methods: ['GET'])]
     public function visitConfirmation(Request $request): Response
     {
-        $session = $request->getSession();
-        $visit = $session->get('child_ticket_selection', []);
-        if (empty($visit['completed'])) {
-            return $this->redirectToRoute('app_visit_payment');
-        }
-        if (empty($visit['reference'])) {
-            $visit['reference'] = 'SOL-' . strtoupper(bin2hex(random_bytes(6)));
-            $session->set('child_ticket_selection', $visit);
-        }
-        $kind = $request->attributes->get('_route') === 'app_visit_payment_success' ? 'payment' : 'reservation';
-
-        return $this->render('public/confirmation.html.twig', array_replace($this->page($request, 'Confirmation de visite'), ['page_section' => 'confirmation']) + [
-            'kind' => $kind,
-            'reference' => $visit['reference'],
-            'visit_date' => $visit['date'],
-            'reservation_route' => 'app_visit_confirmation',
-            'account_route' => 'app_profile',
-            'session_visit' => true,
-        ]);
+        return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/apercu', name: 'app_cart_drawer', methods: ['GET'])]
     public function drawer(Request $request, ProductRepository $products): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         $response = $this->render('cart/_drawer_content.html.twig', $this->page($request, 'Panier') + $this->cartData($request, $products) + [
-            'visit' => $request->getSession()->get('child_ticket_selection', []),
+            'visit' => [],
         ]);
         $response->headers->set('Cache-Control', 'private, no-store');
 
@@ -258,6 +238,10 @@ final class CartController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function myOrders(Request $request): Response
     {
+        if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
+
         return $this->render('cart/orders.html.twig', $this->page($request, 'Mes commandes') + [
             'orders' => $this->getUser()->getOrders(),
         ]);

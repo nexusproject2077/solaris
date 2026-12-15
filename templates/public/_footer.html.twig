@@ -23,10 +23,16 @@
             </nav>
             <nav class="footer-column" aria-label="Préparer votre visite">
                 <h2>Votre visite</h2>
-                <a href="{{ ticketsUrl }}">Billets et pass</a>
-                <a href="{{ child ? path('app_switch_mode', {mode: 'monument', retour: 'app_tickets'}) ~ '#boutique' : ticketsUrl ~ '#boutique' }}">Boutique</a>
-                <a href="{{ path('app_cart') }}">Mon panier</a>
-                <a href="{{ path('app_my_orders') }}">Mes commandes</a>
+                {% if child %}
+                    <a href="{{ ticketsUrl }}">Préparer ma visite</a>
+                    <a href="{{ path('app_park') }}#jeux-enfant">Les mini-jeux</a>
+                    <a href="{{ path('app_park') }}#taille-enfant">Mes attractions</a>
+                {% else %}
+                    <a href="{{ ticketsUrl }}">Billets et pass</a>
+                    <a href="{{ ticketsUrl }}#boutique">Boutique</a>
+                    <a href="{{ path('app_cart') }}">Mon panier</a>
+                    <a href="{{ path('app_my_orders') }}">Mes commandes</a>
+                {% endif %}
                 <a href="{{ child ? path('app_park') ~ '#faq-enfant' : contactUrl ~ '#faq' }}">Questions fréquentes</a>
             </nav>
             <div class="footer-column">

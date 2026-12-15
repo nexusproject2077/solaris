@@ -12,7 +12,7 @@
                     {key: 'contact', route: 'app_contact', label: 'Contact'}
                 ] %}
                     {% set destination = path(entry.route) %}
-                    <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ entry.label }}</a>
+                    <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ mode == 'explorateur' and entry.key == 'tickets' ? 'Ma visite' : entry.label }}</a>
                 {% endfor %}
             </div>
             <div class="nav-icons">
@@ -25,6 +25,6 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 23a9 9 0 0 1 18 0"/></svg>
                     </a>
                 {% endif %}
-                <a class="icon-circle-cart" href="{{ path('app_cart') }}" data-solaris-cart aria-label="Panier">{{ icons.panier(20) }}</a>
+                {% if mode != 'explorateur' %}<a class="icon-circle-cart" href="{{ path('app_cart') }}" data-solaris-cart aria-label="Panier">{{ icons.panier(20) }}</a>{% endif %}
             </div>
         </nav>

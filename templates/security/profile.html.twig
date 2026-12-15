@@ -14,20 +14,20 @@
                 <h2>{{ points }} soleils</h2>
                 {% if points >= 300 %}<p>Badge Héros de l’Olympe débloqué !</p>{% else %}<p>Encore {{ 300 - points }} soleils pour débloquer le badge Héros de l’Olympe.</p>{% endif %}
                 <progress value="{{ min(points, 300) }}" max="300" aria-label="Progression vers le badge Héros de l’Olympe"></progress>
-                <small>Fidélité de démonstration : 1 soleil par euro entier de commande simulée enregistrée. Aucun avantage réel.</small>
+                <small>1 soleil par euro entier de commande enregistrée. Aucun avantage commercial n’est associé à ces points.</small>
             </article>
             <article class="solaris-auth-card solaris-profile-card">
                 <h2>{{ (app.user.prenom ~ ' ' ~ app.user.nom)|trim ?: 'Mon compte' }}</h2>
                 <p>{{ app.user.email }}</p>
-                <div class="solaris-auth-actions"><a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_my_orders') }}">Mes commandes</a><a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a></div>
+                <div class="solaris-auth-actions">{% if not child %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_my_orders') }}">Mes commandes</a>{% endif %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a></div>
             </article>
         </div>
         <article class="solaris-auth-card solaris-profile-history">
             <h2>{{ child ? 'Tes aventures passées' : 'Historique de vos commandes' }}</h2>
             {% for entry in history %}
                 <div class="solaris-history-line"><div><strong>{{ entry.order.reference }}</strong> · {{ (entry.order.dateVisite ?? entry.order.createdAt)|date('d/m/Y') }}<p>{% for item in entry.order.orderItems %}{{ item.quantite }} × {{ item.product.nom }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div><strong>+{{ entry.points }} soleils</strong></div>
-            {% else %}<p>Aucune commande enregistrée. Votre première aventure vous attend !</p><a class="solaris-auth-button" href="{{ path('app_tickets') }}">Découvrir les billets →</a>{% endfor %}
-            <p class="solaris-info">Les visites de démonstration enregistrées uniquement dans le panier de session ne donnent pas de points.</p>
+            {% else %}<p>Aucune commande enregistrée. Votre première aventure vous attend !</p><a class="solaris-auth-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} →</a>{% endfor %}
+            <p class="solaris-info">Les visites sont préparées avec un adulte.</p>
         </article>
     </div>
 </section>

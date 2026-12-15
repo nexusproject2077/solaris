@@ -1,24 +1,5 @@
 {% extends 'public/layout.html.twig' %}
-{% set plans = [
-    {id:'day', tag:'Le classique', title:'Billet journée', text:'Une journée complète au parc.', price:39, detail:'Adulte · enfant 29 €'},
-    {id:'season', tag:'Formule 02', title:'Pass saison', text:'Reviens tout au long de la saison.', price:99, detail:'Par personne · printemps et été'},
-    {id:'family', tag:'Formule 03', title:'Pass famille', text:'Une journée à quatre.', price:119, detail:'2 adultes + 2 enfants'},
-    {id:'group', tag:'Formule 04', title:'Pass groupe', text:'Explorez le parc ensemble.', price:31, detail:'Par personne · dès 10 visiteurs'},
-    {id:'fast', tag:'Supplément', title:'Fast Pass', text:'Moins d’attente sur une sélection.', price:19, detail:'Par personne · billet d’entrée requis'},
-    {id:'stay', tag:'Formule 06', title:'Pass séjour', text:'Deux jours pour explorer le parc.', price:65, detail:'Par personne · hors hébergement'},
-    {id:'night', tag:'Formule 07', title:'Pass nocturne', text:'Découvre Solaris après le coucher du soleil.', price:25, detail:'Par personne · dates éligibles à confirmer'}
-] %}
-{% set extras = [
-    {id:'parking', title:'Parking', price:8, unit:'par visite'},
-    {id:'fast', title:'Fast Pass', price:19, unit:'par personne'},
-    {id:'meal', title:'Restauration', price:16, unit:'par personne'},
-    {id:'vip', title:'Expérience VIP', price:59, unit:'par personne'}
-] %}
-{% set chosen = selection.plan|default('day') %}
-{% set chosenDate = selection.date|default(visit_dates[0].value) %}
-{% if chosenDate not in visit_dates|map(d => d.value) %}{% set chosenDate = visit_dates[0].value %}{% endif %}
-{% set chosenOptions = selection.options ?? ['parking'] %}
-{% block title %}Billetterie | Solaris – Petits héros{% endblock %}
+{% block title %}Ma visite | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
 <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
 <link rel="stylesheet" href="{{ asset('css/enfant-billets.css') }}">
@@ -28,10 +9,10 @@
     <section class="kid-band kt-hero">
         <div class="kid-wrap kt-hero-grid">
             <div>
-                <p class="kid-eyebrow">Solaris / Billetterie</p>
-                <h1>Préparez votre aventure</h1>
-                <p>Choisis ton aventure avec un adulte : une journée, une saison ou même une soirée au parc !</p>
-                <a class="kid-button" href="#billetterie">Voir les billets <span aria-hidden="true">↓</span></a>
+                <p class="kid-eyebrow">Solaris / Ma visite</p>
+                <h1>Prépare ton aventure !</h1>
+                <p>Choisis les mondes que tu aimerais explorer et prépare ta journée avec ta famille. Les adultes s’occupent des billets.</p>
+                <a class="kid-button" href="#preparer-visite">Préparer ma visite ↓</a>
             </div>
             <svg class="kt-ticket-art" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M8 16H343V51C322 51 322 80 343 80V144H8Z" fill="#FFDA50" stroke="#25183F" stroke-width="3"/>
@@ -45,20 +26,25 @@
             </svg>
         </div>
     </section>
-    <section class="kid-band kid-featured" id="billetterie">
+    <section class="kid-band kid-featured" id="preparer-visite">
         <div class="kid-wrap">
             <p class="kid-kicker">✦ Départ du voyage</p>
-            <p class="kid-eyebrow">01 / Les formules</p>
+            <p class="kid-eyebrow">01 / Ton aventure</p>
             <h2>Ton passeport pour Solaris</h2>
             <div class="kt-plan-grid">
-                {% for plan in plans %}
-                <article class="kid-card kt-plan{% if plan.id == chosen %} is-selected{% endif %}" data-kt-card="{{ plan.id }}">
-                    <span class="kid-tag">{{ plan.tag }}</span>
-                    <h3>{{ plan.title }}</h3>
-                    <p>{{ plan.text }}</p>
-                    <strong class="kt-price">{{ plan.price }} €</strong>
-                    <p class="kt-plan-detail">{{ plan.detail }}</p>
-                    <button class="kid-go" type="button" data-kt-select="{{ plan.id }}" aria-pressed="{{ plan.id == chosen ? 'true' : 'false' }}">Choisir ce billet →</button>
+                {% for item in [
+                    {tag:'01 / Explorer', title:'Quatre mondes à découvrir', text:'Des temples, des créatures et des paysages extraordinaires t’attendent.', anchor:'mondes-enfant', button:'Explorer les mondes'},
+                    {tag:'02 / Se mesurer', title:'Tes attractions préférées', text:'Compare ta taille avec les conditions d’accès des attractions.', anchor:'taille-enfant', button:'Voir les attractions'},
+                    {tag:'03 / Jouer', title:'Les défis des héros', text:'Teste tes connaissances et retrouve le fil d’Ariane.', anchor:'jeux-enfant', button:'À toi de jouer'},
+                    {tag:'04 / Découvrir', title:'Les spectacles', text:'Découvre les légendes et les personnages du parc.', anchor:'spectacle-enfant', button:'Voir les spectacles'},
+                    {tag:'05 / Voyager', title:'On se retrouve où ?', text:'Retrouve Solaris à Armissan et prépare ton trajet avec ta famille.', anchor:'acces-enfant', button:'Préparer le trajet'},
+                    {tag:'06 / S’informer', title:'Toutes tes questions', text:'Retrouve les réponses pour bien préparer ton aventure.', anchor:'faq-enfant', button:'Voir les questions'}
+                ] %}
+                <article class="kid-card kt-plan{% if loop.first %} is-selected{% endif %}">
+                    <span class="kid-tag">{{ item.tag }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                    <a class="kid-go" href="{{ path('app_park') }}#{{ item.anchor }}">{{ item.button }} →</a>
                 </article>
                 {% endfor %}
             </div>
@@ -66,76 +52,13 @@
     </section>
     <section class="kid-band kt-booking" id="reservation-enfant">
         <div class="kid-wrap">
-            <p class="kid-kicker">✦ Ton prochain chapitre</p>
-            <p class="kid-eyebrow">02 / La réservation</p>
+            <p class="kid-kicker">✦ En famille</p>
             <h2>On prépare la sortie ensemble ?</h2>
-            <p>Simulation de réservation · tarifs de la maquette.</p>
-            {% for message in confirmation %}
-                <p class="kt-message" role="status">{{ message }}</p>
-            {% endfor %}
-            {% for error in ticket_errors %}
-                <p class="kt-message kt-error" role="alert">{{ error }}</p>
-            {% endfor %}
-            <noscript><p class="kt-message">Active JavaScript pour calculer le total en direct. Le formulaire reste utilisable.</p></noscript>
-            <form class="kt-booking-grid" method="post" action="{{ path('app_child_ticket_simulation') }}#reservation-enfant" id="kt-form">
-                <input type="hidden" name="_token" value="{{ csrf_token('child_ticket_simulation') }}">
-                <div class="kid-card kt-fields">
-                    <fieldset>
-                        <legend>01 &nbsp; Date de visite</legend>
-                        <div class="kt-dates">
-                            {% for date in visit_dates %}
-                                <label class="kt-date"><input type="radio" name="visit_date" value="{{ date.value }}"{% if chosenDate == date.value %} checked{% endif %} required><span>{{ date.label }}</span></label>
-                            {% endfor %}
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend>02 &nbsp; Nombre de billets</legend>
-                        {% for person in [{id:'adults',label:'Adultes',min:1,value:selection.adults|default(2)}, {id:'children',label:'Enfants',min:0,value:selection.children|default(1)}] %}
-                            <div class="kt-counter-row">
-                                <label for="kt-{{ person.id }}">{{ person.label }}</label>
-                                <div class="kt-counter">
-                                    <button type="button" class="kt-small" data-kt-count="{{ person.id }}" data-step="-1" aria-label="Retirer un billet {{ person.label|lower }}">−</button>
-                                    <input type="number" id="kt-{{ person.id }}" name="{{ person.id }}" min="{{ person.min }}" max="30" value="{{ person.value }}" required inputmode="numeric">
-                                    <button type="button" class="kt-small kt-plus" data-kt-count="{{ person.id }}" data-step="1" aria-label="Ajouter un billet {{ person.label|lower }}">+</button>
-                                </div>
-                            </div>
-                        {% endfor %}
-                        <small>Pass famille : 2 adultes et 2 enfants. Pass groupe : 10 visiteurs minimum.</small>
-                    </fieldset>
-                    <fieldset>
-                        <legend><label for="kt-plan">03 &nbsp; Formule</label></legend>
-                        <select id="kt-plan" name="plan">
-                            {% for plan in plans %}<option value="{{ plan.id }}"{% if plan.id == chosen %} selected{% endif %}>{{ plan.title }}</option>{% endfor %}
-                        </select>
-                        <a class="kt-small kt-compare" href="#billetterie">Comparer les formules ↑</a>
-                    </fieldset>
-                    <fieldset>
-                        <legend>04 &nbsp; Options – clique pour ajouter ou retirer</legend>
-                        <div class="kt-options">
-                            {% for option in extras %}
-                                <label class="kt-option">
-                                    <input type="checkbox" name="options[]" value="{{ option.id }}"{% if option.id in chosenOptions %} checked{% endif %}>
-                                    <span>{{ option.title }} · {{ option.price }} € <small>{{ option.unit }}</small></span>
-                                    <span class="kt-checked" aria-hidden="true">✓ Ajouté</span>
-                                </label>
-                            {% endfor %}
-                        </div>
-                    </fieldset>
-                </div>
-                <aside class="kid-card kt-summary">
-                    <span class="kid-tag">05 / Récapitulatif</span>
-                    <h3>Votre visite</h3>
-                    <p id="kt-summary-date">{{ chosenDate|date('d/m/Y') }}</p>
-                    <p id="kt-summary-plan">{% for plan in plans %}{% if plan.id == chosen %}{{ plan.title }}{% endif %}{% endfor %}</p>
-                    <div class="kt-summary-people"><span>Adultes <strong id="kt-summary-adults">{{ selection.adults|default(2) }}</strong></span><span>Enfants <strong id="kt-summary-children">{{ selection.children|default(1) }}</strong></span></div>
-                    <ul id="kt-summary-options" class="kt-summary-options"></ul>
-                    <p class="kt-total">Total <strong id="kt-total" aria-live="polite">{{ selection.total|default(115) }} €</strong></p>
-                    <p id="kt-validation" class="kt-validation" role="status" aria-live="polite"></p>
-                    <button class="kid-button" type="submit" id="kt-submit">Continuer vers le paiement →</button>
-                    <small class="kt-disclosure">Simulation : aucune somme ne sera débitée.</small>
-                    <a class="kt-catalog-link" href="{{ path('app_switch_mode', {mode:'monument', retour:'app_tickets'}) }}">Consulter la billetterie et le panier avec un adulte →</a>
-                </aside>
-            </form>
+            <div class="kid-card">
+                <h3>Les billets, c’est pour les grands !</h3>
+                <p>Parle de ta prochaine aventure à un adulte. Il pourra consulter les tarifs et les conditions de visite dans son espace.</p>
+                <a class="kid-button" href="{{ path('app_park') }}">Retour aux aventures →</a>
+            </div>
         </div>
     </section>
     <section class="kid-band kid-featured" id="faq-billets">
@@ -143,20 +66,11 @@
             <p class="kid-eyebrow">Questions fréquentes</p>
             <h2>Tu te poses une question ?</h2>
             <div class="kt-faq">
-                {% for item in [
-                    {q:'Peut-on modifier la date de son billet ?', a:'Dans cette démonstration, tu peux choisir une autre date puis enregistrer une nouvelle simulation.'},
-                    {q:'Les billets sont-ils remboursables ?', a:'Aucun paiement réel n’est effectué sur cette page. Les conditions de remboursement d’une future offre restent à définir.'},
-                    {q:'Peut-on présenter son billet sur téléphone ?', a:'Le concept prévoit un billet numérique. La simulation ne délivre pas de billet utilisable à l’entrée.'},
-                    {q:'Existe-t-il des tarifs pour les enfants ?', a:'Le billet journée enfant est affiché à 29 € dans la maquette.'},
-                    {q:'Comment fonctionne le Fast Pass ?', a:'C’est un supplément indicatif de 19 € par personne, avec un billet d’entrée, pour une sélection d’attractions.'}
-                ] %}
-                    <details open><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
-                {% endfor %}
+                <details open><summary>Qui s’occupe de mes billets ?</summary><p>Un adulte prépare les billets et les réservations pour ta famille.</p></details>
+                <details open><summary>Comment choisir mes attractions ?</summary><p>Découvre les quatre mondes et utilise le sélecteur de taille sur la page du parc.</p></details>
+                <details open><summary>Où se trouve Solaris ?</summary><p>À Armissan, près de Narbonne et de la mer Méditerranée. Prépare le trajet avec un adulte.</p></details>
             </div>
         </div>
     </section>
 </div>
-{% endblock %}
-{% block javascripts %}
-<script src="{{ asset('js/enfant-billets.js') }}" defer></script>
 {% endblock %}
