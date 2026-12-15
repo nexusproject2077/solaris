@@ -1,6 +1,6 @@
-{% macro logo(child = false) %}
+{% macro logo(child = false, on_dark = false) %}
     {% if child %}
-        <img class="solaris-logo solaris-logo-child" src="{{ asset('images/enfant/logo-solaris.svg') ~ '?v=2' }}" width="244" height="79" alt="" decoding="async" aria-hidden="true">
+        <img class="solaris-logo solaris-logo-child" src="{{ asset(on_dark ? 'images/enfant/logo-solaris-clair.svg' : 'images/enfant/logo-solaris.svg') ~ '?v=2' }}" width="244" height="79" alt="" decoding="async" aria-hidden="true">
     {% else %}
     <svg class="solaris-logo" viewBox="35 12 705 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <g fill="#FFB511">
