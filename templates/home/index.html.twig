@@ -1,22 +1,81 @@
 {% extends 'public/layout.html.twig' %}
 {% import 'public/_logo.html.twig' as solaris %}
+{% import '_icons.html.twig' as icons %}
 
 {% block title %}Solaris | Les Légendes au Soleil{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/accueil-adulte.css') }}">{% endblock %}
 {% block public_hero %}
-        <div class="hero-banner">
-            <div class="hero-content">
-                <h1 class="hero-title"><span class="visually-hidden">Solaris</span>{{ solaris.logo() }}</h1>
-                <p class="hero-subtitle">Les Légendes au Soleil</p>
-                <div class="hero-cta-group">
-                    <a class="btn-jaune" href="{{ path('app_tickets') }}">Réserver un billet</a>
-                    <a class="btn-terre" href="{{ path('app_park') }}">Découvrir le parc <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></a>
-                </div>
+    <section class="hero-banner adult-home-hero" aria-labelledby="adult-home-title">
+        <div class="hero-content">
+            <p class="adult-hero-kicker">Armissan · Occitanie</p>
+            <div class="hero-title">{{ solaris.logo() }}</div>
+            <h1 class="hero-subtitle" id="adult-home-title">Là où les dieux prennent vie</h1>
+            <p class="adult-hero-description">Traversez quatre royaumes inspirés de la Grèce antique, entre attractions, spectacles et aventures aquatiques.</p>
+            <div class="hero-cta-group">
+                <a class="btn-jaune" href="{{ path('app_tickets') }}">Réserver mes billets</a>
+                <a class="btn-terre" href="{{ path('app_park') }}">Découvrir le parc <span aria-hidden="true">→</span></a>
             </div>
         </div>
+    </section>
 {% endblock %}
 
 {% block page_content %}
+<div class="adult-home">
     {% include 'public/_worlds.html.twig' %}
     <div class="frise-grecque" aria-hidden="true"></div>
     {% include 'public/_moments.html.twig' %}
+
+    <section class="adult-home-section adult-home-experiences" aria-labelledby="adult-experiences-title">
+        <h2 id="adult-experiences-title">Une expérience pour tous</h2>
+        <div class="adult-experience-grid">
+            {% for item in [
+                {title:'Sensations fortes', text:'Des montées, des chutes et des virages.'},
+                {title:'Attractions familiales', text:'Des aventures à partager, même avec les plus petits.'},
+                {title:'Espace aquatique', text:'Des rapides, des bassins et des glissades.'},
+                {title:'Spectacles et animations', text:'Les légendes prennent vie sous vos yeux.'}
+            ] %}
+                <article class="adult-experience-card">
+                    <span class="adult-experience-number" aria-hidden="true">0{{ loop.index }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="adult-home-section adult-home-visit" id="preparer-visite" aria-labelledby="adult-visit-title">
+        <div class="adult-visit-copy">
+            <h2 id="adult-visit-title">Préparer votre visite</h2>
+            <p>Près de Narbonne et de la mer Méditerranée.</p>
+            <dl class="adult-visit-details">
+                <div><dt>Saison :</dt><dd>printemps et été</dd></div>
+                <div><dt>Horaires indicatifs :</dt><dd>10 h – 18 h au printemps ; 10 h – 20 h en été.</dd></div>
+                <div><dt>Accès :</dt><dd>Armissan (11110) · 43.192368, 3.094156</dd></div>
+            </dl>
+            <a class="adult-home-button" href="{{ path('app_park') }}#localisation">Préparer ma visite <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="adult-visit-map park-heading-location">
+            {% include 'public/_map.html.twig' %}
+            <figcaption class="park-heading-caption">
+                <div>
+                    <strong>Armissan, Occitanie</strong>
+                    <span>Près de Narbonne, France</span>
+                    <small>Emplacement envisagé du parc</small>
+                </div>
+                <a class="park-heading-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">Google Maps <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
+            </figcaption>
+        </figure>
+    </section>
+
+    <section class="adult-home-final" aria-labelledby="adult-final-title">
+        <div class="adult-final-panel">
+            <div>
+                <p class="adult-final-kicker">Dernier appel pour l’Olympe</p>
+                <h2 id="adult-final-title">Votre aventure mythologique commence ici.</h2>
+                <a class="adult-home-button" href="{{ path('app_tickets') }}">Réserver mes billets <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="adult-final-sun" aria-hidden="true">{{ icons.soleil(64) }}</span>
+        </div>
+    </section>
+</div>
 {% endblock %}
