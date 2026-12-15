@@ -95,7 +95,7 @@
 .adult-home .adult-final-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: clamp(11px,.85vw,15px); font-weight: 700; margin: 0 0 .7em; }
 .adult-home .adult-final-panel h2 { margin: 0 0 .55em; }
 .adult-home .adult-final-sun { color: #E6A023; flex: 0 0 auto; }
-.adult-home .adult-final-sun svg { width: clamp(44px,4.2vw,80px); height: auto; }
+.adult-home .adult-final-sun img { display: block; width: clamp(44px,4.2vw,68px); height: auto; }
 @media (max-width: 1000px) {
     .adult-home-hero .adult-hero-description { width: min(65%,650px); }
     .adult-home .adult-experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

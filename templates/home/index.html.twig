@@ -1,6 +1,5 @@
 {% extends 'public/layout.html.twig' %}
 {% import 'public/_logo.html.twig' as solaris %}
-{% import '_icons.html.twig' as icons %}
 
 {% block title %}Solaris | Les Légendes au Soleil{% endblock %}
 {% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/accueil-adulte.css') }}">{% endblock %}
@@ -74,7 +73,7 @@
                 <h2 id="adult-final-title">Votre aventure mythologique commence ici.</h2>
                 <a class="adult-home-button" href="{{ path('app_tickets') }}">Réserver mes billets <span aria-hidden="true">→</span></a>
             </div>
-            <span class="adult-final-sun" aria-hidden="true">{{ icons.soleil(64) }}</span>
+            <span class="adult-final-sun" aria-hidden="true"><img src="{{ asset('images/soleil-officiel.svg') }}" width="68" height="68" alt="" decoding="async"></span>
         </div>
     </section>
 </div>
