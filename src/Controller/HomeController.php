@@ -109,7 +109,6 @@ final class HomeController extends AbstractController
 
         return $this->render('public/tickets.html.twig', $page + [
             'billets' => $productRepository->findBy(['categorie' => ['billet', 'pass']]),
-            'boutique' => $productRepository->findBy(['categorie' => 'boutique']),
         ]);
     }
 
