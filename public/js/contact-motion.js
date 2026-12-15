@@ -37,9 +37,9 @@
         state = 'animating';
         form.classList.add('is-sending');
         button.setAttribute('aria-disabled', 'true');
-        label.textContent = simulated ? 'Simulation en cours…' : 'Envoi en cours…';
+        label.textContent = simulated ? 'Validation en cours…' : 'Envoi en cours…';
         progress.hidden = false;
-        status.textContent = simulated ? 'Préparation de la simulation…' : child ? 'Ton message prend son envol…' : 'Transmission de votre message…';
+        status.textContent = simulated ? 'Préparation de ton message…' : child ? 'Ton message prend son envol…' : 'Transmission de votre message…';
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         timer = setTimeout(() => {
             if (!form.reportValidity()) { reset(); return; }

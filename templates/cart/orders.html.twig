@@ -1,6 +1,6 @@
 {% extends 'cart/layout.html.twig' %}
 {% block checkout_heading %}Mes commandes{% endblock %}
-{% block checkout_intro %}Retrouvez vos commandes de démonstration Solaris.{% endblock %}
+{% block checkout_intro %}Retrouvez vos sélections et commandes enregistrées dans votre espace Solaris.{% endblock %}
 {% block checkout_content %}
     {% if orders is empty %}
         <section class="checkout-card"><h2>Aucune commande</h2><p>Vous n’avez aucune commande pour le moment.</p><a class="checkout-button" href="{{ path('app_tickets') }}">Découvrir les billets →</a></section>
@@ -9,7 +9,7 @@
             {% for order in orders|reverse %}
                 <article class="checkout-card">
                     <h2>Commande {{ order.reference }}</h2>
-                    <p>{{ order.statut }} · {{ order.createdAt|date('d/m/Y à H:i') }}{% if order.dateVisite %} · Visite le {{ order.dateVisite|date('d/m/Y') }}{% endif %}</p>
+                    <p>{{ order.statut == 'Payée (Simulée)' ? 'Enregistrée — sans débit' : order.statut }} · {{ order.createdAt|date('d/m/Y à H:i') }}{% if order.dateVisite %} · Visite le {{ order.dateVisite|date('d/m/Y') }}{% endif %}</p>
                     <ul class="checkout-lines">{% for item in order.orderItems %}<li><span>{{ item.quantite }} × {{ item.product.nom }}</span><strong>{{ (item.quantite * item.prixUnitaire)|number_format(2, ',', ' ') }} €</strong></li>{% endfor %}</ul>
                     <p class="checkout-total">Total <strong>{{ order.total|number_format(2, ',', ' ') }} €</strong></p>
                 </article>

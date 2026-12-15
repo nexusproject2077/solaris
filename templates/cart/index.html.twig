@@ -15,7 +15,7 @@
             </ul>
         </section>
         <aside class="checkout-card checkout-summary"><h2>Récapitulatif</h2><p class="checkout-total">Total <strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
-            <a class="checkout-button" href="{{ path('app_cart_payment') }}">{{ app.user ? 'Continuer vers le paiement' : 'Se connecter et continuer' }} →</a>
+            <a class="checkout-button" href="{{ path('app_cart_payment') }}">{{ app.user ? 'Continuer vers le récapitulatif' : 'Se connecter et continuer' }} →</a>
             <a class="checkout-button checkout-secondary" href="{{ path('app_tickets') }}">Continuer mes achats</a>
         </aside>
     </div>

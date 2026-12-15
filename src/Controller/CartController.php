@@ -67,7 +67,7 @@ final class CartController extends AbstractController
             return $this->redirectToRoute('app_cart');
         }
 
-        return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif et paiement') + $data + [
+        return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif de votre réservation') + $data + [
             'source' => 'cart',
             'visit' => [],
             'completed' => false,

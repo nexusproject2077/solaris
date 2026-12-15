@@ -27,7 +27,7 @@
             {% for entry in history %}
                 <div class="solaris-history-line"><div><strong>{{ entry.order.reference }}</strong> · {{ (entry.order.dateVisite ?? entry.order.createdAt)|date('d/m/Y') }}<p>{% for item in entry.order.orderItems %}{{ item.quantite }} × {{ item.product.nom }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div><strong>+{{ entry.points }} soleils</strong></div>
             {% else %}<p>Aucune commande enregistrée. Votre première aventure vous attend !</p><a class="solaris-auth-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} →</a>{% endfor %}
-            <p class="solaris-info">Les visites sont préparées avec un adulte.</p>
+            {% if child %}<p class="solaris-info">Les visites sont préparées avec un adulte.</p>{% endif %}
         </article>
     </div>
 </section>
