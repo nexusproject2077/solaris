@@ -164,21 +164,18 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             align-items: start;
-            gap: clamp(24px, 5.1vw, 95px);
-            margin: clamp(36px, 4vw, 75px) clamp(0px, 1.15vw, 22px) 0;
+            gap: clamp(16px, 1.3vw, 28px);
+            margin: clamp(26px, 2.5vw, 48px) 0 0;
         }
         .arche-card {
             min-width: 0;
             margin-top: 0;
         }
 
-        @media (min-width: 769px) {
-            .arche-card:nth-child(even) { margin-top: -24px; }
-        }
         .arche-frame {
             position: relative;
             width: 100%;
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 306 / 412;
             margin-bottom: .35rem;
             border: clamp(3px, .35vw, 6px) solid var(--terre);
             border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;

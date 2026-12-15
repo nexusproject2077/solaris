@@ -57,7 +57,7 @@ final class HomeController extends AbstractController
 
         return $this->render('home/index.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
-            'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
+            'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
             'moments' => self::MOMENTS,
         ]);
     }
@@ -84,7 +84,7 @@ final class HomeController extends AbstractController
 
         return $this->render('public/park.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
-            'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
+            'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
             'attractions' => $attractionRepository->findAll(),
             'moments' => self::MOMENTS,
         ]);
