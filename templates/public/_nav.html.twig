@@ -2,7 +2,7 @@
 {% import '_icons.html.twig' as icons %}
         <nav class="top-nav" aria-label="Navigation principale">
             <a class="brand-logo" href="{{ path('app_home') }}" aria-label="Solaris : accueil">
-                {{ solaris.logo() }}
+                {{ solaris.logo(mode == 'explorateur') }}
             </a>
             <div class="nav-links">
                 {% for entry in [

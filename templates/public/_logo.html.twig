@@ -1,4 +1,7 @@
-{% macro logo() %}
+{% macro logo(child = false) %}
+    {% if child %}
+        <img class="solaris-logo solaris-logo-child" src="{{ asset('images/enfant/logo-solaris.webp') }}" width="174" height="57" alt="" decoding="async" aria-hidden="true">
+    {% else %}
     <svg class="solaris-logo" viewBox="35 12 705 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <g fill="#FFB511">
             <path d="M154 16 144 54 164 54ZM115 37 117 62 132 55ZM74 49 91 82 109 68ZM61 90 83 92 77 109ZM43 129 78 120 78 139ZM62 169 78 151 87 169ZM74 211 93 178 108 194ZM115 221 118 198 133 205ZM154 241 144 205 164 205ZM193 219 177 204 190 195ZM230 211 205 184 197 198ZM245 169 224 153 218 169ZM264 129 228 119 228 140ZM245 91 221 91 228 109ZM234 49 201 69 217 82ZM193 37 177 54 192 63Z"/>
@@ -15,4 +18,5 @@
             <path d="M719 117 656 138 656 146 697 185 666 195 674 215 734 191 732 183 694 148 727 139Z"/>
         </g>
     </svg>
+    {% endif %}
 {% endmacro %}
