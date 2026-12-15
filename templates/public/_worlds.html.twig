@@ -11,7 +11,8 @@
                 },
                 {
                     nom: 'Le Mont Olympe',
-                    description: 'Attractions à sensations fortes, ne convient pas aux petits enfants.'
+                    description: 'Attractions à sensations fortes, ne convient pas aux petits enfants.',
+                    artwork: 'olympe-adulte.webp'
                 },
                 {
                     nom: 'Le Forum des Légendes',
@@ -32,9 +33,12 @@
                             {% set imageMonde = zone.image %}
                         {% endif %}
                     {% endfor %}
+                    {% set hasExport = monde.artwork is defined and monde.artwork in adult_world_artworks|default([]) %}
                     <article class="arche-card">
-                        <div class="arche-frame">
-                            {% if imageMonde %}
+                        <div class="arche-frame{{ hasExport ? ' arche-frame-export' : '' }}">
+                            {% if hasExport %}
+                                <img src="{{ asset('images/' ~ monde.artwork) }}" alt="" loading="lazy" decoding="async">
+                            {% elseif imageMonde %}
                                 <img src="{{ asset(imageMonde) }}" alt="" loading="lazy">
                             {% endif %}
                         </div>

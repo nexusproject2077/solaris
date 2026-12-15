@@ -1634,4 +1634,22 @@
         @keyframes solaris-quest-confetti { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: 1; } 70% { opacity: 1; transform: translate(var(--quest-x),var(--quest-y)) rotate(var(--quest-spin)); } 100% { opacity: 0; transform: translate(var(--quest-x),calc(var(--quest-y) + 35px)) rotate(var(--quest-spin)) scale(.7); } }
         @media (prefers-reduced-motion: reduce) { .solaris-quest[open], .solaris-quest--child[open] { animation: none; } .solaris-quest-button { transition: none; } }
         .public-footer .solaris-logo-child { background: transparent; padding: 0; border-radius: 0; }
+        main .section-mondes .arche-frame.arche-frame-export {
+            border: 0;
+            border-radius: 0;
+            aspect-ratio: 306 / 412;
+            overflow: visible;
+            background: transparent;
+        }
+        main .section-mondes .arche-frame.arche-frame-export img {
+            object-fit: contain;
+            transform: none;
+            filter: none;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            main .section-mondes .arche-card:hover .arche-frame.arche-frame-export {
+                box-shadow: none;
+                filter: drop-shadow(0 10px 12px rgba(150, 73, 39, .18));
+            }
+        }
     </style>
