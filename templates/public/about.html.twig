@@ -4,6 +4,12 @@
 {% block auth_intro %}Les informations sur le projet et les données personnelles.{% endblock %}
 {% block auth_form %}
     <p>Solaris est un projet universitaire de la SAE 301 imaginant un parc mythologique à Armissan, près de Narbonne. Les tarifs, horaires et réservations sont des exemples. Aucun paiement réel ni billet utilisable à l’entrée n’est proposé.</p>
+    <section class="solaris-contact-faq" id="conditions">
+        <h2>Conditions d’utilisation et de réservation</h2>
+        <p>Les adultes sélectionnent les billets, quantités et dates. Le total présenté correspond au catalogue de Solaris, sans transaction bancaire. Les confirmations et références enregistrées ne constituent pas des titres d’accès au parc. Les seuils de taille et les horaires sont indicatifs ; les conditions non renseignées restent à confirmer.</p>
+        <p>Le mode enfant permet de découvrir les attractions, jouer et transmettre des envies sur le même navigateur. Il ne permet pas de réserver ou d’acheter. L’adulte reste responsable de la préparation de la visite.</p>
+        <p>Pour une question sur un compte, une sélection ou une demande relative aux données, utilisez le <a href="{{ path('app_contact') }}">formulaire de contact</a> lorsqu’il est disponible.</p>
+    </section>
     <section class="solaris-contact-faq" id="confidentialite">
         <h2>Données et cookies</h2>
         <p>Le site utilise une session pour conserver le mode de visite, le panier et la connexion. Les comptes enregistrent le prénom, le nom, l’adresse e-mail et un mot de passe haché. Les sélections et commandes enregistrées par les adultes sont conservées dans la base de données, avec le programme choisi (titres des attractions et conditions à vérifier, sans surnoms ni tailles des enfants). Le mode enfant ne permet ni achat ni réservation. Le carnet familial conserve dans la session du navigateur les surnoms, tailles facultatives, envies et badges de jeu ; il peut être effacé depuis le carnet. N’utilisez pas les noms complets des enfants.</p>

@@ -23,6 +23,7 @@
             </nav>
             <nav class="footer-column" aria-label="Préparer votre visite">
                 <h2>Votre visite</h2>
+                <a href="{{ path('app_family') }}">{{ child ? 'Mon carnet de héros' : 'Carnet familial' }}</a>
                 {% if child %}
                     <a href="{{ ticketsUrl }}">Préparer ma visite</a>
                     <a href="{{ path('app_park') }}#jeux-enfant">Les mini-jeux</a>

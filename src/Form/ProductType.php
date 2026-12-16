@@ -18,7 +18,11 @@ class ProductType extends AbstractType
             ->add('categorie')
             ->add('cible')
             ->add('stock')
-            ->add('image')
+            ->add('image', null, ['required'=>false, 'label'=>'Chemin de l’image existante'])
+            ->add('imageFile', \Symfony\Component\Form\Extension\Core\Type\FileType::class, [
+                'mapped'=>false, 'required'=>false, 'label'=>'Nouvelle image',
+                'constraints'=>[new \Symfony\Component\Validator\Constraints\Image(maxSize:'5M', mimeTypes:['image/jpeg','image/png','image/webp'])],
+            ])
         ;
     }
 

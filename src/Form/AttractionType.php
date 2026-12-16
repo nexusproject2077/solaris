@@ -22,7 +22,11 @@ class AttractionType extends AbstractType
                 'choices' => ['Familial'=>'Familial','Découverte'=>'Découverte','Modéré'=>'Modéré','Sensations fortes'=>'Sensations fortes','Aquatique'=>'Aquatique','Spectacle'=>'Spectacle'],
             ])
             ->add('tempsAttente')
-            ->add('image')
+            ->add('image', null, ['required'=>false, 'label'=>'Chemin de l’image existante'])
+            ->add('imageFile', \Symfony\Component\Form\Extension\Core\Type\FileType::class, [
+                'mapped'=>false, 'required'=>false, 'label'=>'Nouvelle image',
+                'constraints'=>[new \Symfony\Component\Validator\Constraints\Image(maxSize:'5M', mimeTypes:['image/jpeg','image/png','image/webp'])],
+            ])
             ->add('zone', EntityType::class, [
                 'class' => Zone::class,
                 'choice_label' => 'nom',

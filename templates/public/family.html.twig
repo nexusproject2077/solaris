@@ -68,7 +68,7 @@
             </section>
             <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('clear') }}<button class="family-text-button">Effacer le carnet de cet appareil</button></form>
         {% endif %}
-        <p class="family-note">Le carnet est conservé dans la session de ce navigateur. Utilisez des surnoms, sans données personnelles inutiles. Les badges n’ont aucune valeur commerciale.</p>
+        <p class="family-note">Le carnet est conservé dans la session de ce navigateur ; il peut disparaître à la fermeture de session et n’est pas synchronisé entre appareils. Utilisez des surnoms, sans données personnelles inutiles. Les badges n’ont aucune valeur commerciale.</p>
     </div>
 </section>
 {% endblock %}

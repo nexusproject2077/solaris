@@ -33,3 +33,5 @@ php bin/console cache:clear --env=prod
 php tests/family_notebook_check.php
 ```
 Le catalogue initial ajoute les quatre zones et leurs attractions sans effacer les anciens enregistrements. Les anciennes zones restent administrables, mais seules les quatre zones publiques sont affichées. Ne pas recharger les fixtures sur la base de production. Les seuils non documentés sont affichés comme conditions à confirmer. Les profils et badges sont conservés dans la session ; le programme de réservation est conservé dans la base sans noms ni tailles des enfants.
+
+Si aucun compte administrateur n’existe, créer un compte neuf avec `php bin/console solaris:admin:create --env=prod` (saisie masquée du mot de passe). Pour les images du back-office, créer le dossier `public/uploads` accessible en écriture à www-data si nécessaire. Vérifier les créneaux futurs dans l’administration avant l’oral.

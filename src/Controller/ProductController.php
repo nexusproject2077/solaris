@@ -36,9 +36,9 @@ final class ProductController extends AbstractController
             /** @var UploadedFile|null $imageFile */
             $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
-                $newFilename = uniqid('prod_') . '.' . $imageFile->guessExtension();
+                $newFilename = 'prod_'.bin2hex(random_bytes(12)).'.'.$imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);
-                $product->setImage($newFilename);
+                $product->setImage('uploads/'.$newFilename);
             }
 
             $entityManager->persist($product);
@@ -71,9 +71,9 @@ final class ProductController extends AbstractController
             /** @var UploadedFile|null $imageFile */
             $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
-                $newFilename = uniqid('prod_') . '.' . $imageFile->guessExtension();
+                $newFilename = 'prod_'.bin2hex(random_bytes(12)).'.'.$imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);
-                $product->setImage($newFilename);
+                $product->setImage('uploads/'.$newFilename);
             }
 
             $entityManager->flush();

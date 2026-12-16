@@ -16,7 +16,11 @@
                 {% endfor %}
             </div>
             <div class="nav-icons">
-                {% if app.user %}
+                {% if mode == 'explorateur' %}
+                    <a class="icon-circle-user" href="{{ path('app_family') }}" aria-label="Mon carnet de héros">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 9h5m-5 4h5"/></svg>
+                    </a>
+                {% elseif app.user %}
                     <a class="icon-circle-user" href="{{ path('app_profile') }}" aria-label="Mon compte">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 23a9 9 0 0 1 18 0"/></svg>
                     </a>

@@ -10,6 +10,7 @@
             <input type="hidden" name="_token" value="{{ csrf_token('cart_payment') }}">
             <div class="checkout-field"><label for="checkout-date">Date de visite</label><input id="checkout-date" type="date" name="date_visite" min="{{ 'now'|date('Y-m-d', 'Europe/Paris') }}" required></div>
             <p class="checkout-note">Aucune coordonnée bancaire n’est nécessaire. Votre sélection sera enregistrée dans votre espace Solaris.</p>
+            <p class="checkout-note">En continuant, vous enregistrez une réservation interne au projet, sans achat réel. <a href="{{ path('app_legal') }}#conditions">Conditions d’utilisation</a>.</p>
             <button class="checkout-button" type="submit">Enregistrer ma réservation →</button>
         </form>
     </section>

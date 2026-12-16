@@ -151,16 +151,20 @@
             <p class="kid-eyebrow">Tes attractions</p>
             <h2>Que peux-tu faire ?</h2>
             <p>Indique ta taille pour comparer les attractions dont le seuil est renseigné.</p>
-            <div class="kp-size-controls">
+            <form class="kp-size-controls" method="post" action="{{ path('app_family_action') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="height"><input type="hidden" name="profile" value="{{ family.active|default('') }}"><input type="hidden" name="back" value="height">
                 <button class="kp-chip" type="button" data-kp-step="-5">− 5 cm</button>
-                <label for="kp-height">Ma taille <input id="kp-height" type="number" min="50" max="220" step="1" value="{{ family.active and family.profiles[family.active] is defined ? family.profiles[family.active].height|default(120) : 120 }}" inputmode="numeric"> cm</label>
+                <label for="kp-height">Ma taille <input id="kp-height" name="height" type="number" min="50" max="220" step="1" value="{{ family.active and family.profiles[family.active] is defined ? family.profiles[family.active].height|default(120) : 120 }}" inputmode="numeric"> cm</label>
                 <button class="kid-button" type="button" data-kp-step="5">+ 5 cm</button>
-            </div>
+                {% if family.active %}<button class="family-favorite" type="submit">Enregistrer ma taille</button>{% else %}<a class="family-favorite" href="{{ path('app_family') }}">Créer mon carnet</a>{% endif %}
+            </form>
             <div class="kp-filter-controls" aria-label="Filtrer les résultats">
                 <button class="kp-chip" type="button" data-kp-filter="all" aria-pressed="true">Toutes</button>
                 <button class="kp-chip" type="button" data-kp-filter="ok" aria-pressed="false">Taille atteinte</button>
                 <button class="kp-chip" type="button" data-kp-filter="check" aria-pressed="false">À vérifier</button>
             </div>
+            {% for message in app.flashes('family_success') %}<p class="family-notice" role="status">{{ message }}</p>{% endfor %}
+            {% for message in app.flashes('family_error') %}<p class="family-notice family-error" role="alert">{{ message }}</p>{% endfor %}
             <p id="kp-size-status" role="status" aria-live="polite"></p>
             <div class="kp-results">
                 {% for world in worlds %}{% for item in world.items %}

@@ -36,9 +36,9 @@ final class AttractionController extends AbstractController
             /** @var UploadedFile|null $imageFile */
             $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
-                $newFilename = uniqid('attr_') . '.' . $imageFile->guessExtension();
+                $newFilename = 'attr_'.bin2hex(random_bytes(12)).'.'.$imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);
-                $attraction->setImage($newFilename);
+                $attraction->setImage('uploads/'.$newFilename);
             }
 
             $entityManager->persist($attraction);
@@ -71,9 +71,9 @@ final class AttractionController extends AbstractController
             /** @var UploadedFile|null $imageFile */
             $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
-                $newFilename = uniqid('attr_') . '.' . $imageFile->guessExtension();
+                $newFilename = 'attr_'.bin2hex(random_bytes(12)).'.'.$imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);
-                $attraction->setImage($newFilename);
+                $attraction->setImage('uploads/'.$newFilename);
             }
 
             $entityManager->flush();

@@ -64,6 +64,15 @@ final class FamilyController extends AbstractController
             }
         } elseif ($action === 'select' && isset($state['profiles'][$request->request->getString('profile')])) {
             $state['active'] = $request->request->getString('profile');
+        } elseif ($action === 'height' && $child && $request->request->getString('profile') === $active && isset($state['profiles'][$active])) {
+            $height = filter_var($request->request->getString('height'), FILTER_VALIDATE_INT, ['options'=>['min_range'=>50,'max_range'=>220]]);
+            if ($height === false) {
+                $error = 'Indique une taille entre 50 et 220 cm.';
+            } else {
+                $state['profiles'][$active]['height'] = $height;
+                $state['plan'] = [];
+                $state['planSaved'] = false;
+            }
         } elseif ($action === 'toggle' && $child && $request->request->getString('profile') === $active && isset($state['profiles'][$active], $items[$item])) {
             $favorites = $state['profiles'][$active]['favorites'];
             $state['profiles'][$active]['favorites'] = in_array($item, $favorites, true)
@@ -101,6 +110,7 @@ final class FamilyController extends AbstractController
             return $response;
         }
         $this->addFlash($error ? 'family_error' : 'family_success', $error ?? 'Carnet mis à jour.');
+        if ($back === 'height' && $child) return $this->redirect($this->generateUrl('app_park').'#taille-enfant', 303);
         if ($back === 'park' && $child && isset($items[$item])) return $this->redirect($this->generateUrl('app_park').'#attraction-'.$item, 303);
         return $this->redirectToRoute('app_family', [], 303);
     }
