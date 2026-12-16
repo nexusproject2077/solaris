@@ -43,7 +43,7 @@
                 </div>
                 <p class="kp-hero-challenge">4 mondes à explorer · 3 mini-jeux à réussir</p>
             </div>
-            <div class="kid-picture kp-world-picture kp-hero-illustration"><img src="{{ asset('images/enfant/pegase.webp') }}" alt="Un jeune héros sur Pégase" fetchpriority="high"></div>
+            <div class="kid-picture kp-world-picture kp-hero-illustration"><img src="{{ asset('images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')) }}?v=2" alt="{{ park_panorama ? 'Panorama illustré des quatre mondes de Solaris' : 'Un jeune héros sur Pégase' }}" fetchpriority="high"></div>
         </div>
     </section>
     <nav class="kp-quick-nav" aria-label="Explorer le parc">
@@ -79,7 +79,7 @@
                         <h2>{{ world.title }}</h2>
                         <p>{{ world.text }}</p>
                     </div>
-                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}" alt="" loading="lazy" decoding="async"></div>
+                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}?v=2" alt="" loading="lazy" decoding="async"></div>
                 </div>
                 <div class="kp-attraction-grid">
                     {% for item in world.items %}
@@ -127,7 +127,7 @@
 
     <section class="kid-band kp-show" id="spectacle-enfant">
         <div class="kid-wrap kp-intro-grid">
-            <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}" alt="" loading="lazy"></div>
+            <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=2" alt="" loading="lazy"></div>
             <div>
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Place au spectacle !</p>
                 <h2>Les Légendes de l’Olympe</h2>

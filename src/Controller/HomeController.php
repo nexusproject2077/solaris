@@ -102,6 +102,7 @@ final class HomeController extends AbstractController
                 'worlds' => $catalog->worlds(),
                 'family' => $notebook->get($request->getSession()),
                 'attraction_artworks' => $artworks,
+                'park_panorama' => is_file(dirname($artworkDirectory).'/panorama-parc.webp'),
                 'world_artworks' => array_values(array_filter(['olympe', 'poseidon', 'hades', 'apollon'], fn (string $id): bool => is_file(dirname($artworkDirectory).'/'.$id.'-parc.webp'))),
             ]);
         }
