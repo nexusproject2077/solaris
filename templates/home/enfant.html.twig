@@ -77,6 +77,7 @@
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>
                             <strong class="kid-height">{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}Conditions à confirmer{% endif %}</strong>
+                            <span class="kid-feature-action" aria-hidden="true">Découvrir <span>→</span></span>
                         </a>
                     {% endfor %}
                 </div>
@@ -96,6 +97,7 @@
                                 <span class="kid-number">0{{ loop.index }}</span>
                                 <h3>{{ category.title }}</h3>
                                 <p>{{ category.text }}</p>
+                                <span class="kid-category-action" aria-hidden="true"><span class="kid-category-open">Voir les activités +</span><span class="kid-category-close">Refermer −</span></span>
                             </summary>
                             <ul class="kid-attraction-list">
                                 {% for link in category.links %}

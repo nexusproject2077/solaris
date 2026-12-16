@@ -1,0 +1,184 @@
+
+/* Child-only: recognizable, high-contrast, touch-friendly actions. */
+:root {
+    --kid-action-ink: #25183F;
+    --kid-action-yellow: #FFDA50;
+    --kid-action-mint: #A7E5DF;
+    --kid-action-purple: #D7C8FF;
+    --kid-action-cream: #FFF3DC;
+}
+.kid-site :is(.kid-button,.kid-go,.kp-chip,.family-favorite),
+.family-child :is(.family-button,.family-text-button),
+.solaris-auth--child .solaris-auth-button,
+.solaris-confirmation.is-child .solaris-auth-button,
+.solaris-quest--child .solaris-quest-button,
+.solaris-checkout--child .checkout-button,
+.public-tools .solaris-mode-tools a,
+.top-nav .nav-links a,
+.top-nav .kid-nav-carnet,
+.kid-site :is(.kid-feature-action,.kid-category-action) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    min-height: 52px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: .7em 1.15em;
+    border: 2px solid var(--kid-action-ink);
+    border-radius: 12px;
+    background: var(--kid-action-yellow);
+    color: var(--kid-action-ink);
+    box-shadow: 0 4px 0 var(--kid-action-ink);
+    font: 700 clamp(15px,1.05vw,19px)/1.25 Poppins,sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .22s cubic-bezier(.2,.8,.25,1.35), box-shadow .22s ease, background-color .18s ease;
+    touch-action: manipulation;
+}
+.kid-site .kid-button-white,
+.family-child .family-button.family-secondary,
+.solaris-auth--child .solaris-auth-button.solaris-auth-secondary,
+.solaris-confirmation.is-child .solaris-auth-secondary,
+.solaris-quest--child .solaris-quest-button:not(.solaris-quest-primary),
+.kid-site .kp-chip,
+.public-tools .solaris-mode-tools a {
+    background: #FFFFFF;
+    box-shadow: 0 4px 0 var(--kid-action-ink);
+}
+.kid-site .kid-hero .kid-actions > .kid-button:first-child,
+.kid-site .kid-categories .kid-category-action {
+    background: var(--kid-action-ink);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #7556A9;
+}
+.kid-site .kid-world .kid-go,
+.kid-site .kt-plan .kid-go,
+.kid-site .kid-map-caption .kid-go,
+.kid-site .kp-game-card .kid-button,
+.kid-site .kid-feature-action {
+    background: var(--kid-action-yellow);
+    color: var(--kid-action-ink);
+}
+.kid-site .kid-world--olympe .kid-go,
+.kid-site .kt-plan.is-selected .kid-go {
+    background: var(--kid-action-ink);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #7556A9;
+}
+.kid-site .kid-world .kid-go { margin-top: .5rem; }
+.kid-site .kid-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.kid-site .kid-feature .kid-picture { width: 100%; }
+.kid-site .kid-feature .kid-height { margin-bottom: 1rem; }
+.kid-site .kid-feature-action { margin-top: auto; align-self: stretch; justify-content: space-between; }
+.kid-site .kid-feature-action > span { font-size: 1.3em; line-height: 1; }
+.kid-site .kid-category summary::after { content: none; }
+.kid-site .kid-category-action { display: flex; margin-top: 1rem; width: 100%; padding-inline: .5em; }
+.kid-category-close,.kid-category[open] .kid-category-open { display: none; }
+.kid-category[open] .kid-category-close { display: inline; }
+.kid-site .kid-attraction-list { list-style: none; padding: 0; }
+.kid-site .kid-attraction-list a {
+    display: flex; align-items: center; min-height: 48px; margin-block: 8px; padding: .65em .8em;
+    border: 2px solid var(--kid-action-ink); border-radius: 10px;
+    background: var(--kid-action-mint); color: var(--kid-action-ink); font-size: 15px; font-weight: 700;
+    text-decoration: none;
+}
+.kid-site .family-favorite { background: var(--kid-action-yellow); }
+.kid-site .family-favorite[aria-pressed="true"] { background: var(--kid-action-mint); }
+.kid-site .family-favorite span:first-child { font-size: 1.45em; }
+.kid-site .kp-chip[aria-pressed="true"] {
+    background: var(--kid-action-ink); color: #FFFFFF; box-shadow: 0 4px 0 #7556A9;
+}
+.kid-site .kp-quick-nav a[href="#olympe"] { background: #FFDA50; }
+.kid-site .kp-quick-nav a[href="#poseidon"] { background: #A7E5DF; }
+.kid-site .kp-quick-nav a[href="#hades"] { background: #FFC0AE; }
+.kid-site .kp-quick-nav a[href="#apollon"] { background: #C4E3A8; }
+.kid-site .kp-quick-nav a[href="#jeux-enfant"] { background: #D7C8FF; }
+.kid-site .kp-quick-nav a[href="#taille-enfant"] { background: #C9E6FA; }
+.kid-site .kp-size-controls input { min-height: 52px; font-size: 18px; border: 2px solid var(--kid-action-ink); }
+.kid-site .kp-answer-list .kp-chip { justify-content: flex-start; text-align: left; }
+.solaris-quest--child .solaris-quest-actions { align-items: stretch; }
+.solaris-quest--child .solaris-quest-button { width: 100%; text-align: left; }
+.family-child .family-text-button { background: #FFFFFF; font-weight: 600; }
+.family-child .family-button:disabled { background: var(--kid-action-mint); opacity: 1; box-shadow: none; cursor: default; }
+.family-child .family-button:disabled:hover { transform: none; }
+.public-tools .solaris-mode-tools a[data-solaris-mode="monument"] { background: var(--kid-action-purple); }
+.public-tools .solaris-mode-tools a[href*="carnet-familial"] { background: var(--kid-action-yellow); }
+.top-nav .nav-links { gap: clamp(8px,1vw,20px); }
+.top-nav .nav-links a {
+    min-height: 46px; padding: .5em .9em;
+    background: #FFFFFF; font-size: clamp(14px,1vw,18px); box-shadow: 0 3px 0 var(--kid-action-ink);
+}
+.top-nav .nav-links a.active-pill { background: var(--kid-action-yellow); color: var(--kid-action-ink); padding: .5em .9em; }
+.top-nav .kid-nav-carnet {
+    width: auto; min-height: 46px; aspect-ratio: auto;
+    background: var(--kid-action-mint); padding: .5em .75em; border-radius: 12px;
+    font-size: clamp(14px,1vw,18px); white-space: nowrap;
+}
+.top-nav .kid-nav-carnet svg { width: 23px; height: 23px; flex-shrink: 0; }
+.top-nav .kid-nav-carnet[aria-current="page"] { background: var(--kid-action-yellow); }
+.kid-site :is(.kp-faq,.kt-faq) summary { min-height: 48px; padding: .65rem .8rem; cursor: pointer; border: 2px solid var(--kid-action-ink); border-radius: 10px; background: var(--kid-action-purple); font-size: 16px; }
+.kid-site :is(.kp-faq,.kt-faq) details[open] summary { background: var(--kid-action-mint); }
+.kid-site .kp-world-picker a { min-height: 52px; border: 2px solid var(--kid-action-ink); box-shadow: 0 3px 0 var(--kid-action-ink); }
+.kid-site .kp-result { min-height: 52px; }
+.kid-site :is(a,button,summary):focus-visible,
+.family-child :is(a,button):focus-visible,
+.top-nav a:focus-visible,
+.public-tools a:focus-visible,
+.solaris-auth--child :is(a,button):focus-visible,
+.solaris-confirmation.is-child a:focus-visible,
+.solaris-quest--child button:focus-visible {
+    outline: 3px solid #25183F;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #FFFFFF;
+}
+@media (hover:hover) and (pointer:fine) {
+    .kid-site :is(.kid-button,.kid-go,.kp-chip,.family-favorite):hover,
+    .family-child :is(.family-button,.family-text-button):not(:disabled):hover,
+    .solaris-auth--child .solaris-auth-button:hover,
+    .solaris-confirmation.is-child .solaris-auth-button:hover,
+    .solaris-quest--child .solaris-quest-button:hover,
+    .top-nav :is(.nav-links a,.kid-nav-carnet):hover,
+    .public-tools .solaris-mode-tools a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 0 var(--kid-action-ink);
+        text-decoration: none;
+    }
+    .kid-site .kid-feature:hover .kid-feature-action { transform: translateY(-2px); }
+}
+.kid-site :is(.kid-button,.kid-go,.kp-chip,.family-favorite):active,
+.family-child :is(.family-button,.family-text-button):not(:disabled):active,
+.solaris-auth--child .solaris-auth-button:active,
+.solaris-confirmation.is-child .solaris-auth-button:active,
+.solaris-quest--child .solaris-quest-button:active,
+.top-nav :is(.nav-links a,.kid-nav-carnet):active,
+.public-tools .solaris-mode-tools a:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--kid-action-ink);
+}
+@media(max-width: 1100px) {
+    .top-nav { flex-wrap: wrap; padding-block: 10px; gap: 12px; }
+    .top-nav .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+}
+@media(max-width: 600px) {
+    .top-nav .nav-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .top-nav .nav-links a { width: 100%; min-height: 48px; white-space: normal; }
+    .top-nav .kid-nav-carnet { min-height: 48px; }
+    .kid-site .kid-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+    .kid-site .kid-actions .kid-button, .kid-site .kid-world .kid-go,
+    .kid-site .kt-plan .kid-go, .kid-site .kp-game-card .kid-button,
+    .kid-site .kp-attraction .family-favorite { width: 100%; }
+    .kid-site .kp-filter-controls, .kid-site .kp-quick-nav .kid-wrap { gap: 10px; }
+    .kid-site .kp-quick-nav .kp-chip { flex: 1 1 110px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .kid-site :is(.kid-button,.kid-go,.kp-chip,.family-favorite,.kid-feature-action,.kid-category-action),
+    .family-child :is(.family-button,.family-text-button), .top-nav a,
+    .public-tools a, .solaris-auth--child .solaris-auth-button,
+    .solaris-confirmation.is-child .solaris-auth-button, .solaris-quest--child .solaris-quest-button { transition: none; }
+}

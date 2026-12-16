@@ -4,6 +4,7 @@
 
 {% block body %}
     {% include 'public/_styles.html.twig' %}
+    {% if mode == 'explorateur' %}<link rel="stylesheet" href="{{ asset('css/enfant-boutons.css') }}?v=1">{% endif %}
     <header class="hero-wrapper" id="solaris-top">
         {% include 'public/_nav.html.twig' %}
         {% block public_hero %}{% endblock %}

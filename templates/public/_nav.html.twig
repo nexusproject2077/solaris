@@ -17,8 +17,9 @@
             </div>
             <div class="nav-icons">
                 {% if mode == 'explorateur' %}
-                    <a class="icon-circle-user" href="{{ path('app_family') }}" aria-label="Mon carnet de héros">
+                    <a class="icon-circle-user kid-nav-carnet" href="{{ path('app_family') }}" aria-label="Mon carnet de héros"{% if page_section == 'family' %} aria-current="page"{% endif %}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 9h5m-5 4h5"/></svg>
+                        <span>Mon carnet</span>
                     </a>
                 {% elseif app.user %}
                     <a class="icon-circle-user" href="{{ path('app_profile') }}" aria-label="Mon compte">
