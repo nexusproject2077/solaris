@@ -107,11 +107,37 @@ final class HomeController extends AbstractController
             ]);
         }
 
+        $publicDirectory = $this->getParameter('kernel.project_dir').'/public/';
+        $parkWorlds = $catalog->worlds();
+        $availableImage = static function (?string $image) use ($publicDirectory): ?string {
+            if (!$image) return null;
+            $image = ltrim($image, '/');
+            if (str_contains($image, '..') || !preg_match('~^(images|uploads)/[a-zA-Z0-9_./-]+\\.(webp|png|jpe?g)$~i', $image)) return null;
+            return is_file($publicDirectory.$image) ? $image : null;
+        };
+        $existing = [
+            'vol-pegase' => 'images/hero-solaris.png',
+            'odyssee-nil' => 'images/odyssee-nil.webp',
+            'bouees-neptune' => 'images/bouees-neptune.webp',
+        ];
+        foreach ($parkWorlds as &$world) {
+            $world['artwork'] = $availableImage('images/adulte/parc/'.$world['id'].'-monde.webp')
+                ?? $availableImage('images/'.$world['id'].'-adulte.webp');
+            foreach ($world['items'] as &$item) {
+                $item['parkPhoto'] = $availableImage('images/adulte/parc/'.$item['id'].'.webp')
+                    ?? $availableImage($item['photo'] ?? null)
+                    ?? $availableImage($existing[$item['id']] ?? null);
+            }
+            unset($item);
+        }
+        unset($world);
+
         return $this->render('public/park.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
             'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
             'attractions' => $attractionRepository->findAll(),
-            'worlds' => $catalog->worlds(),
+            'worlds' => $parkWorlds,
+            'park_hero' => $availableImage('images/adulte/parc/panorama.webp') ?? 'images/hero-solaris.png',
             'moments' => self::MOMENTS,
         ]);
     }

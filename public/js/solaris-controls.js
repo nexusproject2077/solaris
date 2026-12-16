@@ -13,7 +13,7 @@
         return b;
     }
     const emit = field => {field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));};
-    main.querySelectorAll('input[type=number]:not(#kp-height)').forEach(field => {
+    main.querySelectorAll('input[type=number]:not(#kp-height):not([data-ap-height])').forEach(field => {
         if(field.disabled || field.readOnly || field.closest('.sc-stepper')) return;
         const label=field.labels?.[0]?.textContent.trim() || 'la quantité';
         const wrap=document.createElement('div');wrap.className='sc-stepper';field.before(wrap);

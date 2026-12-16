@@ -1,68 +1,110 @@
 {% extends 'public/layout.html.twig' %}
 {% import '_icons.html.twig' as icons %}
-
+{% set types = {'fort':'Sensations fortes','famille':'Familial','eau':'Aquatique','spectacle':'Spectacle'} %}
+{% set descriptions = {olympe:'Des temples monumentaux, des statues et des attractions qui défient le ciel.',poseidon:'Cascades, bassins et temples engloutis composent ce royaume aquatique.',hades:'Franchissez les grottes et les roches d’un royaume mystérieux.',apollon:'Jardins, statues et colonnades : une promenade dédiée au dieu des arts et de la lumière.'} %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/adulte-parc.css') }}?v=1">{% endblock %}
+{% block public_hero %}
+<section class="ap-hero" aria-labelledby="ap-title">
+    <img class="ap-hero-image" src="{{ asset(park_hero) }}" alt="" fetchpriority="high">
+    <div class="ap-wrap ap-hero-copy">
+        <p class="ap-kicker">Solaris / Le parc</p>
+        <h1 id="ap-title">Là où les mythes<br>prennent vie</h1>
+        <p>Au cœur de quatre royaumes inspirés des légendes grecques, vivez une aventure entre temples antiques, attractions, spectacles et expériences aquatiques.</p>
+        <a class="ap-button" href="#mondes">Découvrir le parc →</a>
+        <a class="ap-button ap-button-outline" href="{{ path('app_tickets') }}">Préparer votre visite</a>
+    </div>
+</section>
+{% endblock %}
 {% block page_content %}
-    <section class="public-page-heading park-heading">
-        <div class="park-heading-copy">
-            <p class="eyebrow">Explorez Solaris</p>
-            <h1>Le parc</h1>
-            {% if mode == 'explorateur' %}
-                <p>Pars à l’aventure dans les mondes de Solaris ! Explore les temples, découvre les créatures des légendes et choisis les attractions qui te ressemblent.</p>
-            {% else %}
-                <p>À Armissan, près de Narbonne et du littoral méditerranéen, Solaris imagine un parc d’aventure réunissant quatre royaumes inspirés des légendes grecques, autour d’un même symbole : le soleil.</p>
-            {% endif %}
-            <div class="experience-links">
-                <a class="btn-cart" href="#attractions">{{ mode == 'explorateur' ? 'Choisir mes attractions' : 'Consulter les attractions' }}</a>
-                <a class="btn-cart" href="{{ path('app_family') }}">Préparer une visite familiale</a>
-                <a class="btn-cart" href="#mondes">{{ mode == 'explorateur' ? 'Découvrir les mondes' : 'Découvrir les univers' }}</a>
-            </div>
-        </div>
-        <figure class="park-heading-location" id="localisation">
-            {% include 'public/_map.html.twig' %}
-        </figure>
-    </section>
-    {% include 'public/_worlds.html.twig' %}
-    <div class="frise-grecque" aria-hidden="true"></div>
-    <div class="container public-content">
-            <section id="attractions">
-                <h2>
-                    {{ icons.coaster(22) }}
-                    {{ mode == 'explorateur' ? 'Tes épreuves héroïques' : 'Nos attractions' }}
-                </h2>
-                {% if mode != 'explorateur' %}
-                    <div id="filtres-sensations">
-                        <button class="filter-pill active" type="button" data-filtre="tous" aria-pressed="true">Toutes</button>
-                        <button class="filter-pill" type="button" data-filtre="familial" aria-pressed="false">Familial</button>
-                        <button class="filter-pill" type="button" data-filtre="modere" aria-pressed="false">Aquatique</button>
-                        <button class="filter-pill" type="button" data-filtre="spectacle" aria-pressed="false">Spectacles</button>
-                        <button class="filter-pill" type="button" data-filtre="fort" aria-pressed="false">Sensations fortes</button>
-                    </div>
-                {% endif %}
-
-
+<div class="ap-site" data-adult-park>
+    <div class="ap-wrap">
+        <nav class="ap-quick" aria-label="Explorer le parc">
+            {% for world in worlds %}<a href="#monde-{{ world.id }}">{{ {olympe:'Olympe',poseidon:'Poséidon',hades:'Hadès',apollon:'Apollon'}[world.id]|default(world.title) }}</a>{% endfor %}
+            <a href="#spectacles-adulte">Spectacles</a><a href="#jeux-adulte">Mini-jeux</a><a href="#taille-adulte">Ma taille</a><a href="#localisation">Plan</a>
+        </nav>
+        <section id="mondes" class="ap-worlds">
+            <p class="ap-kicker">Explorez Solaris</p>
+            <h2>Quatre mondes et leurs attractions</h2>
+            <p>De la foudre de Zeus aux jardins d’Apollon, quatre façons de vivre les légendes grecques.</p>
+            <div id="attractions">
                 {% for world in worlds %}
-                    <h3 id="attractions-{{ world.id }}">{{ world.title }}</h3>
-                    <div class="grid">
+                    <section class="ap-world ap-world-{{ world.id }}" id="monde-{{ world.id }}">
+                        <div class="ap-world-heading" id="attractions-{{ world.id }}" data-ap-reveal>
+                            {% if world.artwork %}<div class="ap-world-art"><img src="{{ asset(world.artwork) }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
+                            <div class="ap-world-copy"><h3>{{ world.title }}</h3><p>{{ descriptions[world.id]|default(world.text) }}</p><span>{{ world.items|length }} attractions et expériences</span><i aria-hidden="true"></i></div>
+                        </div>
+                        <div class="ap-banners">
                         {% for item in world.items %}
-                            <article class="card attraction-item" data-sensations="{{ {'fort':'fort','famille':'familial','eau':'modere','spectacle':'spectacle'}[item.type] }}">
-                                {% if item.photo|default(null) %}<div class="card-media"><img class="card-img" src="{{ asset(item.photo) }}" alt="" loading="lazy"></div>{% endif %}
-                                <span class="badge">{{ {'fort':'Sensations fortes','famille':'Familial','eau':'Aquatique','spectacle':'Spectacle'}[item.type] }}</span>
-                                <h3>{{ item.title }}</h3><p>{{ item.adultText|default(item.text) }}</p>
-                                <p class="meta">{{ icons.taille() }} {% if item.height is defined %}Seuil indicatif : {{ item.height }} cm{% else %}Conditions d’accès à confirmer{% endif %}{% if item.wait|default(null) is not null %} · {{ item.wait }} min d’attente indicative{% endif %}</p>
+                            <article id="attraction-{{ item.id }}" class="ap-ride {{ loop.index is odd ? 'ap-ride-right' : 'ap-ride-left' }}" data-ap-reveal>
+                                <div class="ap-ride-visual">
+                                    {% if item.parkPhoto %}<img src="{{ asset(item.parkPhoto) }}" alt="" loading="lazy" decoding="async">{% elseif world.artwork %}<img class="ap-ambient" src="{{ asset(world.artwork) }}" alt="" loading="lazy" decoding="async">{% endif %}
+                                </div>
+                                <div class="ap-ride-copy">
+                                    <h3>{{ item.title }}</h3><p>{{ item.adultText|default(item.text) }}</p>
+                                    <span class="ap-ride-type">{{ types[item.type] }}</span>
+                                    <p class="ap-meta">{{ icons.taille() }} {% if item.height is defined %}À partir de {{ item.height }} cm{% else %}Conditions d’accès à confirmer{% endif %}</p>
+                                    {% if item.wait|default(null) is not null %}<p class="ap-meta">Attente indicative : {{ item.wait }} min</p>{% endif %}
+                                    {% if not item.parkPhoto and world.artwork %}<small class="ap-illustration">Illustration du royaume</small>{% endif %}
+                                </div>
                             </article>
                         {% endfor %}
-                    </div>
+                        </div>
+                    </section>
                 {% endfor %}
-            </section>
-            <section id="jeux-adulte" class="solaris-quest-section" aria-labelledby="solaris-quest-section-title">
-                <p class="eyebrow">Les défis de Solaris</p>
-                <h2 id="solaris-quest-section-title">À vous de jouer</h2>
-                <div class="adult-game-grid">
-                    {% for game in [{id:'maze',title:'Le Labyrinthe du Minotaure',text:'Retrouvez la sortie en suivant le fil d’Ariane.'},{id:'gods',title:'Les Dieux de l’Olympe',text:'Associez les dieux grecs à leurs symboles.'},{id:'animals',title:'Les Animaux mythologiques',text:'Identifiez les créatures des légendes grecques.'}] %}
-                    <article class="card solaris-quest-card"><span class="badge">Défi 0{{ loop.index }}</span><h3>{{ game.title }}</h3><p>{{ game.text }}</p><a class="btn-cart" href="{{ path('app_game', {game:game.id}) }}">Relever le défi →</a></article>
-                    {% endfor %}
+            </div>
+        </section>
+        <section id="spectacles-adulte" class="ap-section ap-show">
+            {% set show = null %}
+            {% for world in worlds %}{% for item in world.items %}{% if item.id == 'legendes' %}{% set show = item %}{% endif %}{% endfor %}{% endfor %}
+            {% if show %}
+                <div class="ap-show-art" data-ap-reveal>
+                    {% if show.parkPhoto %}<img src="{{ asset(show.parkPhoto) }}" alt="Illustration du spectacle Les Légendes de l’Olympe" loading="lazy">{% else %}<div class="ap-show-placeholder">{{ icons.soleil(64) }}<span>Les Légendes de l’Olympe</span></div>{% endif %}
                 </div>
-            </section>
+                <div><p class="ap-kicker">Le spectacle</p><h2>{{ show.title }}</h2><p>{{ show.adultText|default(show.text) }}</p><a class="ap-button" href="{{ path('app_creneaux_list') }}">Voir les spectacles →</a></div>
+            {% endif %}
+        </section>
+        <section id="jeux-adulte" class="ap-section">
+            <h2>Mini-jeux mythologiques</h2><p>Prolongez votre aventure en relevant les défis de Solaris.</p>
+            <div class="ap-games">
+                {% for game in [{id:'maze',title:'Le Labyrinthe du Minotaure',text:'Retrouvez la sortie en suivant le fil d’Ariane.'},{id:'gods',title:'Les Dieux de l’Olympe',text:'Associez les dieux grecs à leurs symboles.'},{id:'animals',title:'Les Animaux mythologiques',text:'Identifiez les créatures des légendes grecques.'}] %}
+                    <article class="ap-card" data-ap-reveal><span class="ap-kicker">Défi 0{{ loop.index }}</span><h3>{{ game.title }}</h3><p>{{ game.text }}</p><a class="ap-button" href="{{ path('app_game',{game:game.id}) }}">Jouer →</a></article>
+                {% endfor %}
+            </div>
+        </section>
+        <section id="taille-adulte" class="ap-section">
+            <h2>Filtrer les attractions par taille</h2><p>Consultez les tailles minimales connues et vérifiez les conditions d’accès avant votre visite.</p>
+            <div class="ap-height-controls">
+                <label for="ap-height">Votre taille (cm)</label>
+                <div class="ap-stepper"><button type="button" data-ap-step="-5" aria-label="Diminuer la taille de 5 cm">−</button><input id="ap-height" type="number" min="60" max="220" step="1" value="120" inputmode="numeric" data-ap-height><button type="button" data-ap-step="5" aria-label="Augmenter la taille de 5 cm">+</button></div>
+            </div>
+            <div class="ap-filters" role="group" aria-label="Filtrer par type">
+                <button type="button" data-ap-filter="all" aria-pressed="true">Toutes</button>{% for key,name in types %}<button type="button" data-ap-filter="{{ key }}" aria-pressed="false">{{ name }}</button>{% endfor %}
+            </div>
+            <p class="ap-result" data-ap-result role="status" aria-live="polite"></p>
+            <div class="ap-height-grid">
+            {% for world in worlds %}{% for item in world.items %}
+                <a class="ap-height-item" href="#attraction-{{ item.id }}" data-ap-type="{{ item.type }}" data-ap-min="{{ item.height|default('') }}"><div><strong>{{ item.title }}</strong><small>{{ world.title }}</small></div><span class="ap-height-status">{% if item.height is defined %}{{ item.height }} cm min.{% else %}À vérifier{% endif %}</span></a>
+            {% endfor %}{% endfor %}
+            </div>
+            <p class="ap-note">Les seuils sont indicatifs. Une taille suffisante ne garantit pas l’accès à une attraction.</p>
+        </section>
+        <section id="localisation" class="ap-section ap-location">
+            <div><h2>Préparer votre visite</h2><p>Près de Narbonne et de la mer Méditerranée.</p><p><strong>Saison :</strong> printemps et été<br><strong>Horaires indicatifs :</strong> 10 h – 18 h au printemps ; 10 h – 20 h en été.<br><strong>Accès :</strong> Armissan (11110), Occitanie.</p><a class="ap-button" href="{{ path('app_tickets') }}#calendrier-visite">Préparer ma visite →</a> <a class="ap-text-link" href="{{ path('app_family') }}">Carnet familial</a></div>
+            <div class="ap-map">{% include 'public/_map.html.twig' %}</div>
+        </section>
+        <section class="ap-section ap-faq" id="faq-adulte">
+            <h2>Questions fréquentes</h2>
+            {% for item in [
+                {q:'Quels sont les mondes du parc ?',a:'L’Olympe, le Royaume de Poséidon, les Enfers d’Hadès et les Jardins d’Apollon.'},
+                {q:'Quelles sont les conditions d’accès aux attractions ?',a:'Les conditions varient selon les attractions. Consultez le filtre de taille et les informations de chaque expérience.'},
+                {q:'Le parc propose-t-il des attractions familiales ?',a:'Oui, des attractions et des spectacles sont prévus pour toute la famille.'},
+                {q:'Y a-t-il des attractions aquatiques ?',a:'Découvrez les bassins, toboggans et parcours en bouée du Royaume de Poséidon.'},
+                {q:'Puis-je jouer avant ma visite ?',a:'Les trois mini-jeux mythologiques sont accessibles directement sur cette page.'},
+                {q:'Où se trouve Solaris ?',a:'L’emplacement envisagé est à Armissan, près de Narbonne, en Occitanie.'},
+                {q:'Comment préparer ma visite ?',a:'Consultez la billetterie, choisissez une date souhaitée et préparez votre carnet familial.'}
+            ] %}<details><summary>{{ item.q }}<span aria-hidden="true"></span></summary><p>{{ item.a }}</p></details>{% endfor %}
+        </section>
     </div>
-    <style>.adult-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.adult-game-grid .solaris-quest-card{max-width:none;display:flex;flex-direction:column;align-items:flex-start}.adult-game-grid .btn-cart{margin-top:auto}@media(max-width:800px){.adult-game-grid{grid-template-columns:1fr}}</style>
+</div>
+<script src="{{ asset('js/adulte-parc.js') }}?v=1" defer></script>
 {% endblock %}
