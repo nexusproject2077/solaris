@@ -62,7 +62,19 @@ final class HomeController extends AbstractController
                 }
             }
             unset($world);
-            return $this->render('home/enfant.html.twig', $page + ['worlds'=>$worlds, 'featured'=>$featured]);
+            $imageDirectory = $this->getParameter('kernel.project_dir').'/public/images/enfant/';
+            $homeArtworks = [];
+            foreach (['pegase', 'olympe', 'poseidon'] as $name) {
+                if (is_file($imageDirectory.$name.'-accueil.webp')) {
+                    $homeArtworks[$name] = $name.'-accueil.webp';
+                }
+            }
+
+            return $this->render('home/enfant.html.twig', $page + [
+                'worlds' => $worlds,
+                'featured' => $featured,
+                'home_artworks' => $homeArtworks,
+            ]);
         }
 
         return $this->render('home/index.html.twig', $page + [
