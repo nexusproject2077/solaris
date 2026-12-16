@@ -19,7 +19,7 @@
             <article class="solaris-auth-card solaris-profile-card">
                 <h2>{{ (app.user.prenom ~ ' ' ~ app.user.nom)|trim ?: 'Mon compte' }}</h2>
                 <p>{{ app.user.email }}</p>
-                <div class="solaris-auth-actions">{% if not child %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_my_orders') }}">Mes commandes</a>{% endif %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a></div>
+                <div class="solaris-auth-actions"><a class="solaris-auth-button" href="{{ path('app_family') }}">{{ child ? 'Mon carnet de héros' : 'Carnet familial' }}</a>{% if not child %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_my_orders') }}">Mes commandes</a>{% endif %}<a class="solaris-auth-button solaris-auth-secondary" href="{{ path('app_logout') }}">Me déconnecter</a></div>
             </article>
         </div>
         <article class="solaris-auth-card solaris-profile-history">

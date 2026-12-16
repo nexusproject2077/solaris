@@ -66,6 +66,7 @@
         dialog.setAttribute('aria-labelledby', winTitle.id);
         winTitle.focus();
         celebrate();
+        if (child) document.dispatchEvent(new CustomEvent('solaris:badge', {detail:'maze'}));
     });
 
     dialog.querySelectorAll('[data-quest-close]').forEach(button => button.addEventListener('click', () => dialog.close()));

@@ -1,0 +1,74 @@
+{% extends 'public/layout.html.twig' %}
+{% set child = mode == 'explorateur' %}
+{% set active = family.profiles[family.active]|default(null) %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/famille.css') }}">{% endblock %}
+{% macro hidden(action) %}<input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="{{ action }}">{% endmacro %}
+{% import _self as form %}
+{% block page_content %}
+<section class="family-page {{ child ? 'family-child' : 'family-adult' }}">
+    <div class="family-wrap">
+        <p class="family-kicker">{{ child ? '✦ Le carnet des petits héros' : 'Votre prochaine aventure' }}</p>
+        <h1>{{ child ? 'Mon carnet de héros' : 'Votre carnet familial' }}</h1>
+        <p>{{ child ? 'Garde tes envies, gagne des badges et montre tes choix à un adulte !' : 'Retrouvez les envies de chaque enfant et préparez une journée que toute la famille pourra partager.' }}</p>
+        {% for message in app.flashes('family_error') %}<p class="family-notice family-error" role="alert">{{ message }}</p>{% endfor %}
+        {% for message in app.flashes('family_success') %}<p class="family-notice" role="status">{{ message }}</p>{% endfor %}
+        <div class="family-grid">
+            <section class="family-card">
+                <h2>{{ child ? 'Qui part à l’aventure ?' : 'Les profils des enfants' }}</h2>
+                {% for id, profile in family.profiles %}
+                    <div class="family-profile-row">
+                        <div><strong>{{ profile.name }}</strong><br><small>{{ profile.height ? profile.height ~ ' cm' : 'Taille non renseignée' }} · {{ profile.favorites|length }} envie(s)</small></div>
+                        <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('select') }}<input type="hidden" name="profile" value="{{ id }}"><button class="family-button family-secondary" {% if id == family.active %}disabled{% endif %}>{{ id == family.active ? 'Profil actif' : 'Choisir' }}</button></form>
+                    </div>
+                {% else %}<p>Créez un premier profil avec un surnom, sans adresse e-mail ni date de naissance.</p>{% endfor %}
+                {% if family.profiles|length < 8 %}
+                    <form class="family-form" method="post" action="{{ path('app_family_action') }}">{{ form.hidden('create') }}
+                        <label for="family-name">Surnom</label><input id="family-name" name="name" maxlength="24" placeholder="Ex. Petit Zeus" required>
+                        <label for="family-height">Taille en cm (facultative)</label><input id="family-height" name="height" type="number" min="50" max="220" inputmode="numeric">
+                        <button class="family-button" type="submit">Ajouter un héros +</button>
+                    </form>
+                {% endif %}
+            </section>
+            {% if active %}
+                <section class="family-card family-highlight">
+                    <p class="family-kicker">{{ child ? 'Ton profil actif' : 'Profil sélectionné' }}</p><h2>{{ active.name }}</h2>
+                    <p><strong>{{ active.favorites|length }}</strong> envie(s) · <strong>{{ active.badges|length }}/3</strong> badges</p>
+                    <progress value="{{ active.badges|length }}" max="3" aria-label="Badges obtenus"></progress>
+                    <form class="family-form" method="post" action="{{ path('app_family_action') }}">{{ form.hidden('edit') }}<input type="hidden" name="profile" value="{{ family.active }}">
+                        <label for="family-edit-name">Surnom</label><input id="family-edit-name" name="name" maxlength="24" value="{{ active.name }}" required>
+                        <label for="family-edit-height">Taille en cm (facultative)</label><input id="family-edit-height" name="height" type="number" min="50" max="220" value="{{ active.height }}">
+                        <button class="family-button family-secondary">Enregistrer le profil</button>
+                    </form>
+                    {% if not child %}<form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('delete') }}<input type="hidden" name="profile" value="{{ family.active }}"><button class="family-text-button">Supprimer ce profil</button></form>{% endif %}
+                </section>
+            {% endif %}
+        </div>
+        {% if child and active %}
+            <section class="family-card"><h2>Mes envies</h2><div class="family-list">
+                {% for id in active.favorites %}{% if items[id] is defined %}<div class="family-profile-row"><div><strong>{{ items[id].title }}</strong><br><small>{{ items[id].world }}</small></div><form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('toggle') }}<input type="hidden" name="item" value="{{ id }}"><button class="family-button family-secondary">Retirer</button></form></div>{% endif %}{% else %}<p>Ton carnet n’attend que tes premières envies.</p>{% endfor %}
+            </div><a class="family-button" href="{{ path('app_park') }}#attractions-enfant">Choisir mes attractions →</a></section>
+            <section class="family-card"><h2>Mes badges de héros</h2><div class="family-badge-grid">{% for id, label in badges %}<div class="family-badge {{ id in active.badges ? 'earned' : '' }}"><span aria-hidden="true">{{ id in active.badges ? '★' : '☆' }}</span><strong>{{ label }}</strong><small>{{ id in active.badges ? 'Débloqué !' : 'À gagner' }}</small></div>{% endfor %}</div><a class="family-button" href="{{ path('app_park') }}#jeux-enfant">Commencer un jeu →</a></section>
+            <section class="family-card family-highlight"><h2>Montre tes envies à un adulte !</h2><p>Il pourra retrouver tes choix et ceux des autres enfants sur cet appareil.</p><a class="family-button" href="{{ path('app_switch_mode',{mode:'monument',retour:'app_family'}) }}" data-solaris-mode="monument">Passer en mode adulte →</a></section>
+        {% elseif not child %}
+            <section class="family-card"><h2>Les envies de chaque enfant</h2>
+                {% for profile in family.profiles %}<h3>{{ profile.name }}</h3><p>{% for id in profile.favorites %}{% if items[id] is defined %}{{ items[id].title }}{% if not loop.last %} · {% endif %}{% endif %}{% else %}Aucune envie pour le moment.{% endfor %}</p>{% else %}<p>Aucun profil pour le moment.</p>{% endfor %}
+                <a class="family-button family-secondary" href="{{ path('app_switch_mode',{mode:'explorateur',retour:'app_family'}) }}" data-solaris-mode="explorateur">Laisser les enfants choisir →</a>
+            </section>
+            <section class="family-card"><h2>Construire votre visite commune</h2><p>Les envies partagées sont prioritaires. Les seuils de taille sont indicatifs et ne garantissent pas l’accès.</p>
+                <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('plan') }}
+                    {% for id, item in summary %}<div class="family-plan-row">
+                        <input type="checkbox" id="plan-{{ id }}" name="choices[]" value="{{ id }}" {% if item.status == 'blocked' %}disabled{% elseif id in family.plan or (not family.plan and item.common and item.status == 'ok') %}checked{% endif %}>
+                        <div><label for="plan-{{ id }}"><strong>{{ item.title }}</strong></label><p>{{ item.world }} · {{ item.common ? 'Envie partagée par tous' : 'Envie de ' ~ item.wanted|join(', ') }}</p>
+                        {% if item.status == 'blocked' %}<p class="family-warning">Seuil non atteint : {{ item.blocked|join(', ') }}. Prévoir une autre activité commune ou des groupes accompagnés.</p>{% elseif item.status == 'unknown' %}<p class="family-warning">Conditions à vérifier pour {{ item.unknown|join(', ') }}.</p>{% else %}<p class="family-ok">Seuil indicatif atteint par tous.</p>{% endif %}</div>
+                    </div>{% else %}<p>Les envies des enfants apparaîtront ici.</p>{% endfor %}
+                    {% if summary %}<button class="family-button">Enregistrer notre programme →</button>{% endif %}
+                </form>
+                {% if family.plan %}<h3>Programme retenu par zone</h3>{% for world in ['olympe','poseidon','hades','apollon'] %}{% for id in family.plan %}{% if items[id] is defined and items[id].worldId == world %}<p>{{ items[id].world }} · {{ items[id].title }}</p>{% endif %}{% endfor %}{% endfor %}<p>Ordre conseillé par zone, sans horaires ni garantie d’accès.</p>{% endif %}
+                <a class="family-button" href="{{ path('app_tickets') }}">Réserver mes billets →</a> <a class="family-button family-secondary" href="{{ path('app_creneaux_list') }}">Voir les spectacles</a>
+            </section>
+            <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('clear') }}<button class="family-text-button">Effacer le carnet de cet appareil</button></form>
+        {% endif %}
+        <p class="family-note">Le carnet est conservé dans la session de ce navigateur. Utilisez des surnoms, sans données personnelles inutiles. Les badges n’ont aucune valeur commerciale.</p>
+    </div>
+</section>
+{% endblock %}

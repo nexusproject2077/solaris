@@ -1,0 +1,58 @@
+<?php
+namespace App\Service;
+
+use App\Repository\AttractionRepository;
+
+final class ParkCatalog
+{
+    private const WORLDS = [
+        ['id' => 'olympe', 'numero' => '01', 'label' => 'Royaume des dieux', 'title' => 'L’Olympe', 'text' => 'Défie les nuages et découvre les temples des dieux !', 'image' => 'olympe.webp', 'items' => [['id' => 'foudre', 'title' => 'La Foudre de Zeus', 'type' => 'fort', 'icon' => 'bolt', 'height' => 140, 'text' => 'Un grand coaster lancé à travers les temples, entre virages serrés et descentes vertigineuses.'], ['id' => 'hermes', 'title' => 'Les Ailes d’Hermès', 'type' => 'famille', 'icon' => 'wing', 'text' => 'Envole-toi sur des chaises volantes autour du pilier du dieu messager.'], ['id' => 'legendes', 'title' => 'Les Légendes de l’Olympe', 'type' => 'spectacle', 'icon' => 'sun', 'text' => 'Retrouve les dieux grecs dans un spectacle vivant de costumes, de lumières et d’effets scéniques.']]],
+        ['id' => 'poseidon', 'numero' => '02', 'label' => 'Océans et monde marin', 'title' => 'Le Royaume de Poséidon', 'text' => 'Plonge dans un monde de vagues, de cascades et d’aventures aquatiques.', 'image' => 'poseidon.webp', 'items' => [['id' => 'colere', 'title' => 'La Colère de Poséidon', 'type' => 'eau', 'icon' => 'trident', 'height' => 120, 'text' => 'Dévale de grands toboggans aquatiques et découvre leurs virages et bassins.'], ['id' => 'cascades', 'title' => 'Les Cascades de l’Olympe', 'type' => 'eau', 'icon' => 'waves', 'text' => 'Suis une rivière sauvage à travers les rapides et les cascades.'], ['id' => 'amphitrite', 'title' => 'Le Bassin d’Amphitrite', 'type' => 'eau', 'icon' => 'pool', 'text' => 'Rafraîchis-toi en famille dans un bassin inspiré de la déesse de la mer.'], ['id' => 'nymphes', 'title' => 'Le Voyage des Nymphes', 'type' => 'eau', 'icon' => 'ring', 'text' => 'Traverse les grottes et les cascades à bord d’une bouée.']]],
+        ['id' => 'hades', 'numero' => '03', 'label' => 'Monde souterrain', 'title' => 'Les Enfers d’Hadès', 'text' => 'Oseras-tu explorer les grottes du royaume souterrain ?', 'image' => 'hades.webp', 'items' => [['id' => 'jugement', 'title' => 'Le Jugement d’Hadès', 'type' => 'fort', 'icon' => 'tower', 'height' => 130, 'text' => 'Monte très haut avant de redescendre dans les profondeurs des Enfers.'], ['id' => 'minotaure', 'title' => 'Le Labyrinthe du Minotaure', 'type' => 'famille', 'icon' => 'maze', 'text' => 'Trouve ton chemin dans un labyrinthe rempli de pièges et de surprises.'], ['id' => 'odyssee', 'title' => 'L’Odyssée des Dieux', 'type' => 'famille', 'icon' => 'star', 'text' => 'Vis une aventure mythologique en 4D, entre projections, mouvements et effets de vent.']]],
+        ['id' => 'apollon', 'numero' => '04', 'label' => 'Beauté et harmonie', 'title' => 'Les Jardins d’Apollon', 'text' => 'Suis le soleil et partage des aventures en famille.', 'image' => 'apollon.webp', 'items' => [['id' => 'express', 'title' => 'L’Express de l’Olympe', 'type' => 'famille', 'icon' => 'train', 'text' => 'Embarque dans un petit train qui traverse les paysages du parc.'], ['id' => 'helios', 'title' => 'Le Char d’Hélios', 'type' => 'famille', 'icon' => 'sun', 'text' => 'Admire les quatre mondes depuis la grande roue solaire.'], ['id' => 'centaures', 'title' => 'Les Apprentis Centaures', 'type' => 'famille', 'icon' => 'wing', 'text' => 'Découvre de petites montagnes russes à travers une forêt mythologique.'], ['id' => 'carrousel', 'title' => 'Le Carrousel de Pégase', 'type' => 'famille', 'icon' => 'pegasus', 'text' => 'Choisis ton cheval ailé et envole-toi dans les légendes grecques.']]],
+    ];
+    public const TYPES = ['fort' => 'Sensations fortes', 'famille' => 'Familial', 'eau' => 'Aquatique', 'spectacle' => 'Spectacle'];
+
+    public function __construct(private AttractionRepository $attractions) {}
+
+    public function worlds(): array
+    {
+        $worlds = self::WORLDS;
+        $records = [];
+        foreach ($this->attractions->findAll() as $record) {
+            $records[$this->normalize($record->getNom() ?? '')] = $record;
+        }
+        foreach ($worlds as &$world) {
+            foreach ($world['items'] as &$item) {
+                $record = $records[$this->normalize($item['title'])] ?? null;
+                if ($record && $this->normalize($record->getZone()?->getNom() ?? '') === $this->normalize($world['title'])) {
+                    $item['text'] = $record->getDescriptionEnfant() ?: $item['text'];
+                    $item['adultText'] = $record->getDescriptionAdulte() ?: $item['text'];
+                    if ($record->getTailleMin() > 0) $item['height'] = $record->getTailleMin();
+                    else unset($item['height']);
+                    $item['wait'] = $record->getTempsAttente();
+                    $item['photo'] = $record->getImage();
+                }
+            }
+            unset($item);
+        }
+        unset($world);
+        return $worlds;
+    }
+
+    public function items(): array
+    {
+        $items = [];
+        foreach ($this->worlds() as $world) {
+            foreach ($world['items'] as $item) {
+                $items[$item['id']] = $item + ['world' => $world['title'], 'worldId' => $world['id']];
+            }
+        }
+        return $items;
+    }
+
+    private function normalize(string $name): string
+    {
+        return mb_strtolower(str_replace('’', "'", trim($name)));
+    }
+}

@@ -9,6 +9,7 @@
             <a href="{{ path('app_switch_mode', {mode: 'explorateur', retour: returnRoute}|merge(returnParams)) }}" data-solaris-mode="explorateur">{{ icons.lune(15) }} Passer en mode enfant</a>
         {% endif %}
         <a href="{{ mode == 'explorateur' ? path('app_park') ~ '#spectacle-enfant' : path('app_creneaux_list') }}">Spectacles</a>
+        <a href="{{ path('app_family') }}">{{ mode == 'explorateur' ? 'Mon carnet de héros' : 'Carnet familial' }}</a>
         {% if app.user %}
             <a href="{{ path('app_profile') }}">Mon compte</a>
             {% if mode != 'explorateur' %}<a href="{{ path('app_my_orders') }}">Mes commandes</a>{% endif %}

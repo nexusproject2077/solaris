@@ -1,35 +1,12 @@
 {% extends 'public/layout.html.twig' %}
 {% import _self as art %}
-{% set worlds = [
-    {id: 'olympe', numero: '01', label: 'Royaume des dieux', title: 'L’Olympe', text: 'Défie les nuages et découvre les temples des dieux !', image: 'olympe.webp', items: [
-        {id: 'foudre', title: 'La Foudre de Zeus', type: 'fort', icon: 'bolt', height: 140, text: 'Un grand coaster lancé à travers les temples, entre virages serrés et descentes vertigineuses.'},
-        {id: 'hermes', title: 'Les Ailes d’Hermès', type: 'famille', icon: 'wing', text: 'Envole-toi sur des chaises volantes autour du pilier du dieu messager.'},
-        {id: 'legendes', title: 'Les Légendes de l’Olympe', type: 'spectacle', icon: 'sun', text: 'Retrouve les dieux grecs dans un spectacle vivant de costumes, de lumières et d’effets scéniques.'}
-    ]},
-    {id: 'poseidon', numero: '02', label: 'Océans et monde marin', title: 'Le Royaume de Poséidon', text: 'Plonge dans un monde de vagues, de cascades et d’aventures aquatiques.', image: 'poseidon.webp', items: [
-        {id: 'colere', title: 'La Colère de Poséidon', type: 'eau', icon: 'trident', height: 120, text: 'Dévale de grands toboggans aquatiques et découvre leurs virages et bassins.'},
-        {id: 'cascades', title: 'Les Cascades de l’Olympe', type: 'eau', icon: 'waves', text: 'Suis une rivière sauvage à travers les rapides et les cascades.'},
-        {id: 'amphitrite', title: 'Le Bassin d’Amphitrite', type: 'eau', icon: 'pool', text: 'Rafraîchis-toi en famille dans un bassin inspiré de la déesse de la mer.'},
-        {id: 'nymphes', title: 'Le Voyage des Nymphes', type: 'eau', icon: 'ring', text: 'Traverse les grottes et les cascades à bord d’une bouée.'}
-    ]},
-    {id: 'hades', numero: '03', label: 'Monde souterrain', title: 'Les Enfers d’Hadès', text: 'Oseras-tu explorer les grottes du royaume souterrain ?', image: 'hades.webp', items: [
-        {id: 'jugement', title: 'Le Jugement d’Hadès', type: 'fort', icon: 'tower', height: 130, text: 'Monte très haut avant de redescendre dans les profondeurs des Enfers.'},
-        {id: 'minotaure', title: 'Le Labyrinthe du Minotaure', type: 'famille', icon: 'maze', text: 'Trouve ton chemin dans un labyrinthe rempli de pièges et de surprises.'},
-        {id: 'odyssee', title: 'L’Odyssée des Dieux', type: 'famille', icon: 'star', text: 'Vis une aventure mythologique en 4D, entre projections, mouvements et effets de vent.'}
-    ]},
-    {id: 'apollon', numero: '04', label: 'Beauté et harmonie', title: 'Les Jardins d’Apollon', text: 'Suis le soleil et partage des aventures en famille.', image: 'apollon.webp', items: [
-        {id: 'express', title: 'L’Express de l’Olympe', type: 'famille', icon: 'train', text: 'Embarque dans un petit train qui traverse les paysages du parc.'},
-        {id: 'helios', title: 'Le Char d’Hélios', type: 'famille', icon: 'sun', text: 'Admire les quatre mondes depuis la grande roue solaire.'},
-        {id: 'centaures', title: 'Les Apprentis Centaures', type: 'famille', icon: 'wing', text: 'Découvre de petites montagnes russes à travers une forêt mythologique.'},
-        {id: 'carrousel', title: 'Le Carrousel de Pégase', type: 'famille', icon: 'pegasus', text: 'Choisis ton cheval ailé et envole-toi dans les légendes grecques.'}
-    ]}
-] %}
 {% set types = {'fort': 'Sensations fortes', 'famille': 'Familial', 'eau': 'Aquatique', 'spectacle': 'Spectacle'} %}
 
 {% block title %}Le parc | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
     <link rel="stylesheet" href="{{ asset('css/enfant-parc.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/famille.css') }}">
 {% endblock %}
 {% macro symbol(icon) %}
 <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -62,11 +39,17 @@
     <nav class="kp-quick-nav" aria-label="Explorer le parc">
         <div class="kid-wrap">
             {% for world in worlds %}<a class="kp-chip" href="#{{ world.id }}">{{ {'olympe':'Olympe','poseidon':'Poséidon','hades':'Hadès','apollon':'Apollon'}[world.id] }}</a>{% endfor %}
+            <a class="kp-chip" href="{{ path('app_family') }}">Mon carnet</a>
             <a class="kp-chip" href="#jeux-enfant">Jeux</a>
             <a class="kp-chip" href="#taille-enfant">Ma taille</a>
             <a class="kp-chip" href="#faq-enfant">FAQ</a>
         </div>
     </nav>
+    <section class="kid-band" id="carnet-choix"><div class="kid-wrap family-park-strip" data-family-active="{{ family.active|default('') }}" data-badge-url="{{ path('app_family_action') }}" data-badge-token="{{ csrf_token('family_notebook') }}">
+        <div><h2>Mon carnet de héros</h2>{% if family.active and family.profiles[family.active] is defined %}<p>{{ family.profiles[family.active].name }} · <span data-family-count>{{ family.profiles[family.active].favorites|length }}</span> envie(s) enregistrée(s)</p>{% else %}<p>Choisis ton profil pour garder tes attractions préférées !</p>{% endif %}</div>
+        <a class="kid-button" href="{{ path('app_family') }}">{{ family.active ? 'Ouvrir mon carnet' : 'Créer mon carnet' }} →</a>
+        <p data-family-status role="status" aria-live="polite"></p>
+    </div></section>
     <div id="attractions-enfant">
         {% for world in worlds %}
         <section class="kid-band kp-world kp-world--{{ world.id }}" id="{{ world.id }}">
@@ -106,6 +89,13 @@
                         <h3>{{ item.title }}</h3>
                         <p>{{ item.text }}</p>
                         <p class="kp-restriction">{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}Conditions d’accès à confirmer{% endif %}</p>
+                        {% if family.active and family.profiles[family.active] is defined %}
+                            {% set saved = item.id in family.profiles[family.active].favorites %}
+                            <form method="post" action="{{ path('app_family_action') }}" data-family-favorite>
+                                <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="item" value="{{ item.id }}"><input type="hidden" name="back" value="park">
+                                <button class="family-favorite" aria-pressed="{{ saved ? 'true' : 'false' }}" type="submit"><span aria-hidden="true">{{ saved ? '♥' : '♡' }}</span> <span data-favorite-label>{{ saved ? 'Dans mon carnet' : 'Ajouter à mon carnet' }}</span></button>
+                            </form>
+                        {% else %}<a class="family-favorite" href="{{ path('app_family') }}">♡ Ajouter à mon carnet</a>{% endif %}
                     </article>
                     {% endfor %}
                 </div>
@@ -142,7 +132,7 @@
                 <article class="kid-card kp-game-card">
                     <span class="kid-tag">{{ game.label }}</span>
                     <h3>{{ game.title }}</h3><p>{{ game.text }}</p>
-                    <button class="kid-button" type="button" {% if game.id == 'maze' %}data-solaris-quest{% else %}data-kp-game="{{ game.id }}"{% endif %}>Jouer →</button>
+                    <button class="kid-button" type="button" {% if game.id == 'maze' %}data-solaris-quest{% else %}data-kp-game="{{ game.id }}"{% endif %}>Commencer le jeu →</button>
                 </article>
                 {% endfor %}
             </div>
@@ -163,7 +153,7 @@
             <p>Indique ta taille pour comparer les attractions dont le seuil est renseigné.</p>
             <div class="kp-size-controls">
                 <button class="kp-chip" type="button" data-kp-step="-5">− 5 cm</button>
-                <label for="kp-height">Ma taille <input id="kp-height" type="number" min="50" max="220" step="1" value="120" inputmode="numeric"> cm</label>
+                <label for="kp-height">Ma taille <input id="kp-height" type="number" min="50" max="220" step="1" value="{{ family.active and family.profiles[family.active] is defined ? family.profiles[family.active].height|default(120) : 120 }}" inputmode="numeric"> cm</label>
                 <button class="kid-button" type="button" data-kp-step="5">+ 5 cm</button>
             </div>
             <div class="kp-filter-controls" aria-label="Filtrer les résultats">
@@ -229,4 +219,5 @@
 {% endblock %}
 {% block javascripts %}
 <script src="{{ asset('js/enfant-parc.js') }}" defer></script>
+<script src="{{ asset('js/famille.js') }}" defer></script>
 {% endblock %}

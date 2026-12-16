@@ -63,6 +63,7 @@
             body.replaceChildren();
             if (index >= game.questions.length) {
                 status.textContent = 'Bravo ! Ton score : ' + score + ' / ' + game.questions.length + '.';
+                if (score === game.questions.length) document.dispatchEvent(new CustomEvent('solaris:badge', {detail:id}));
                 body.append(button('Rejouer', () => quiz(id), 'kid-button'));
                 return;
             }

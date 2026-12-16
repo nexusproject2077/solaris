@@ -63,7 +63,7 @@ final class HomeController extends AbstractController
     }
 
     #[Route('/le-parc', name: 'app_park', methods: ['GET'])]
-    public function park(Request $request, ZoneRepository $zoneRepository, AttractionRepository $attractionRepository): Response
+    public function park(Request $request, ZoneRepository $zoneRepository, AttractionRepository $attractionRepository, \App\Service\ParkCatalog $catalog, \App\Service\FamilyNotebook $notebook): Response
     {
         $page = $this->page($request, 'park', 'Le parc');
 
@@ -77,6 +77,8 @@ final class HomeController extends AbstractController
             }
 
             return $this->render('public/park_enfant.html.twig', $page + [
+                'worlds' => $catalog->worlds(),
+                'family' => $notebook->get($request->getSession()),
                 'attraction_artworks' => $artworks,
                 'world_artworks' => array_values(array_filter(['olympe', 'poseidon', 'hades', 'apollon'], fn (string $id): bool => is_file(dirname($artworkDirectory).'/'.$id.'-parc.webp'))),
             ]);
@@ -86,6 +88,7 @@ final class HomeController extends AbstractController
             'zones' => $zoneRepository->findAll(),
             'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
             'attractions' => $attractionRepository->findAll(),
+            'worlds' => $catalog->worlds(),
             'moments' => self::MOMENTS,
         ]);
     }
@@ -220,7 +223,7 @@ final class HomeController extends AbstractController
             }
         }
 
-        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register', 'app_cart', 'app_cart_payment', 'app_visit_payment', 'app_my_orders', 'app_profile', 'app_login_success', 'app_register_success', 'app_contact_success', 'app_legal', 'app_payment_success', 'app_reservation_confirmation', 'app_visit_payment_success', 'app_visit_confirmation'], true)) {
+        if (!in_array($route, ['app_home', 'app_park', 'app_tickets', 'app_contact', 'app_about', 'app_login', 'app_register', 'app_cart', 'app_cart_payment', 'app_visit_payment', 'app_my_orders', 'app_profile', 'app_login_success', 'app_register_success', 'app_contact_success', 'app_legal', 'app_payment_success', 'app_reservation_confirmation', 'app_visit_payment_success', 'app_visit_confirmation', 'app_family'], true)) {
             $route = 'app_home';
         }
 
