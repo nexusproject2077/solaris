@@ -1,0 +1,44 @@
+
+.svc{--svc-ink:#542b20;--svc-bg:#fffaf0;--svc-line:#cdb997;--svc-accent:#ffb511;--svc-soft:#f4e5c5;--svc-radius:16px;--svc-shadow:none;box-sizing:border-box;margin:24px 0 34px;padding:clamp(16px,2.4vw,36px);background:var(--svc-bg);color:var(--svc-ink);border:1px solid var(--svc-line);border-radius:var(--svc-radius);box-shadow:var(--svc-shadow);scroll-margin-top:30px}
+.svc-child{--svc-ink:#25183f;--svc-bg:#fff;--svc-line:#25183f;--svc-accent:#ffda50;--svc-soft:#eee7fb;--svc-shadow:4px 5px 0 #25183f;border-width:2px}
+.svc *{box-sizing:border-box}
+.svc [hidden]{display:none!important}
+.svc-title{display:flex;align-items:center;gap:14px}
+.svc-icon{display:grid;place-items:center;flex:none;width:62px;height:62px;border:1px solid var(--svc-line);border-radius:14px;background:var(--svc-accent);color:var(--svc-ink)}
+.svc-child .svc-icon{border-width:2px;box-shadow:0 3px 0 var(--svc-ink)}
+.svc-icon svg{width:36px;height:36px}
+.svc .svc-kicker{display:block;font:700 12px/1.4 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--svc-ink)}
+.svc .svc-title h2{margin:0;color:var(--svc-ink);font:400 clamp(25px,3vw,42px)/1.15 'Lilita One',sans-serif}
+.svc p{color:var(--svc-ink);margin:12px 0}
+.svc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:20px;align-items:start}
+.svc-picker{min-width:0}
+.svc-calendar{padding:14px;background:var(--svc-soft);border:1px solid var(--svc-line);border-radius:14px}
+.svc-child .svc-calendar{border-width:2px}
+.svc-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:7px;margin-bottom:12px;text-align:center}
+.svc-nav strong{text-transform:capitalize;font-size:clamp(14px,1.4vw,20px)}
+.svc button{font:700 15px/1.3 Poppins,sans-serif;cursor:pointer;color:var(--svc-ink);touch-action:manipulation}
+.svc-nav button,.svc-day{border:1px solid var(--svc-line);border-radius:9px;background:var(--svc-bg);min-height:44px;padding:0}
+.svc-nav button{background:var(--svc-accent);font-size:23px}
+.svc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.svc-weekday{font-size:11px;font-weight:700;padding:5px 0}
+.svc-day{min-width:0;min-height:44px;aspect-ratio:1.15;font-size:clamp(12px,1.3vw,17px)!important}
+.svc-child .svc-day,.svc-child .svc-nav button{border-width:2px}
+.svc-day[aria-current=date]{outline:1px dashed var(--svc-ink);outline-offset:-4px}
+.svc-day[aria-pressed=true]{background:var(--svc-accent);box-shadow:0 3px 0 var(--svc-ink);transform:translateY(-2px)}
+.svc button:disabled{opacity:.35;cursor:not-allowed;background:transparent;box-shadow:none}
+.svc button:focus-visible{outline:3px solid var(--svc-ink);outline-offset:3px}
+.svc-summary{padding:clamp(15px,2vw,24px);background:var(--svc-soft);border:1px solid var(--svc-line);border-radius:14px}
+.svc-child .svc-summary{border-width:2px;background:#fff3dc}
+.svc-date-label{display:block;font:400 clamp(24px,2.5vw,36px)/1.2 'Lilita One',sans-serif;text-transform:none;overflow-wrap:anywhere}
+.svc .svc-note{font-size:13px;line-height:1.6}
+.svc-save,.svc-clear{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;border:1px solid var(--svc-line);border-radius:999px;background:var(--svc-accent);padding:10px 12px;margin-top:12px}
+.svc-child .svc-save,.svc-child .svc-clear{border:2px solid var(--svc-line);border-radius:10px;box-shadow:0 3px 0 var(--svc-ink)}
+.svc-clear{background:var(--svc-bg)}
+.svc-feedback{padding:12px;border-radius:10px;font-weight:600}
+.svc-success{background:#c9ead3}.svc-error{background:#ffe0d2}
+.svc-child .svc-day.is-pop,.svc-child .svc-feedback.svc-success{animation:svc-pop .46s cubic-bezier(.2,.8,.25,1.3)}
+@keyframes svc-pop{0%{scale:.88}65%{scale:1.08}100%{scale:1}}
+@media(hover:hover) and (pointer:fine){.svc button:not(:disabled):hover{background:var(--svc-accent);transform:translateY(-2px)}}
+@media(max-width:720px){.svc-grid{grid-template-columns:1fr}}
+@media(max-width:400px){.svc-calendar{padding:8px}.svc-days{gap:3px}.svc-day{min-height:36px}.svc-icon{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.svc *{animation:none!important;transition:none!important}}

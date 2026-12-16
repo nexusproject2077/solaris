@@ -1,0 +1,33 @@
+{% set today = 'now'|date('Y-m-d', 'Europe/Paris') %}
+{% set saved_date = app.session.get('solaris_visit_wish', '') %}
+{% if saved_date < today %}{% set saved_date = '' %}{% endif %}
+<link rel="stylesheet" href="{{ asset('css/solaris-visit-calendar.css') }}?v=1">
+<section id="calendrier-visite" class="svc {{ calendar_child ? 'svc-child' : 'svc-adult' }}" data-svc>
+    <div class="svc-title"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="23" rx="4"/><path d="M10 3v7m12-7v7M4 13h24m-12 5 1.4 3.2 3.6.4-2.7 2.4.8 3.4-3.1-1.8-3.1 1.8.8-3.4-2.7-2.4 3.6-.4Z"/></svg></span><div><p class="svc-kicker">{{ calendar_child ? 'Mission : choisir le jour' : 'Préparer votre séjour' }}</p><h2>{{ calendar_child ? 'Quand part-on à l’aventure ?' : 'Choisissez votre date de visite' }}</h2></div></div>
+    <p>{{ calendar_child ? 'Choisis un jour qui te ferait plaisir, puis parle-en à ta famille.' : 'Enregistrez une date souhaitée pour préparer votre visite familiale et votre réservation.' }}</p>
+    {% for message in app.flashes('visit_date_success') %}<p class="svc-feedback svc-success" role="status">{{ message }}</p>{% endfor %}
+    {% for message in app.flashes('visit_date_error') %}<p class="svc-feedback svc-error" role="alert">{{ message }}</p>{% endfor %}
+    <form method="post" action="{{ path('app_visit_wish') }}" class="svc-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('solaris_visit_wish') }}">
+        <div class="svc-grid">
+            <div class="svc-picker">
+                <label class="svc-fallback" for="svc-date">Date souhaitée</label>
+                <input id="svc-date" type="date" name="visit_date" min="{{ today }}" value="{{ saved_date }}" required>
+                <div class="svc-calendar" hidden>
+                    <div class="svc-nav"><button type="button" data-svc-prev aria-label="Mois précédent">←</button><strong data-svc-month aria-live="polite"></strong><button type="button" data-svc-next aria-label="Mois suivant">→</button></div>
+                    <div class="svc-days" data-svc-days></div>
+                </div>
+            </div>
+            <div class="svc-summary">
+                <span class="svc-kicker">{{ calendar_child ? 'Mon jour préféré' : 'Votre date souhaitée' }}</span>
+                <strong class="svc-date-label" data-svc-label>{{ saved_date ? saved_date|date('d/m/Y', 'Europe/Paris') : 'Aucune date choisie' }}</strong>
+                <p>{{ calendar_child ? 'Au printemps : 10 h – 18 h. En été : 10 h – 20 h.' : 'Horaires indicatifs : printemps 10 h – 18 h ; été 10 h – 20 h.' }}</p>
+                <p class="svc-note">Le calendrier permet de choisir une date souhaitée, sans confirmer l’ouverture ni la disponibilité.</p>
+                <button class="svc-save" type="submit">{{ calendar_child ? 'Garder ma date !' : 'Enregistrer la date' }} →</button>
+                {% if saved_date %}<button class="svc-clear" type="submit" name="clear" value="1" formnovalidate>{{ calendar_child ? 'Effacer mon choix' : 'Effacer la date' }}</button>{% endif %}
+                {% if calendar_child %}<p class="svc-note">Aucun billet n’est acheté. Un adulte s’occupe de la réservation.</p>{% endif %}
+            </div>
+        </div>
+    </form>
+</section>
+<script src="{{ asset('js/solaris-visit-calendar.js') }}?v=1" defer></script>

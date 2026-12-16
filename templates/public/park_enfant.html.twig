@@ -53,6 +53,7 @@
                 {% for world in worlds %}<a class="kp-chip kp-world-link" href="#{{ world.id }}">{{ art.symbol({'olympe':'bolt','poseidon':'trident','hades':'maze','apollon':'sun'}[world.id]) }}<span>{{ {'olympe':'Olympe','poseidon':'Poséidon','hades':'Hadès','apollon':'Apollon'}[world.id] }}</span></a>{% endfor %}
                 <a class="kp-chip" href="#jeux-enfant">{{ art.symbol('game') }}<span>Jeux</span></a>
                 <a class="kp-chip" href="#taille-enfant">{{ art.symbol('ruler') }}<span>Ma taille</span></a>
+                <a class="kp-chip" href="{{ path('app_tickets') }}#calendrier-visite">{{ art.symbol('sun') }}<span>Ma date</span></a>
                 <a class="kp-chip" href="#acces-enfant">{{ art.symbol('pin') }}<span>Carte</span></a>
                 <a class="kp-chip" href="#faq-enfant">{{ art.symbol('question') }}<span>Questions</span></a>
             </div>
@@ -86,7 +87,7 @@
                     <article class="kid-card kp-attraction" id="attraction-{{ item.id }}">
                         {% if item.id in attraction_artworks %}
                             <div class="kp-attraction-export">
-                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}?v=3" alt="" loading="lazy" decoding="async">
                             </div>
                         {% else %}
                         <div class="kp-attraction-art" aria-hidden="true">
@@ -127,7 +128,7 @@
 
     <section class="kid-band kp-show" id="spectacle-enfant">
         <div class="kid-wrap kp-intro-grid">
-            <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=2" alt="" loading="lazy"></div>
+            <div class="kid-picture kp-world-picture"><img src="{{ 'legendes' in attraction_artworks ? asset('images/enfant/attractions/legendes.webp') : asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=3" alt="Illustration du spectacle des Légendes de l’Olympe" loading="lazy"></div>
             <div>
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Place au spectacle !</p>
                 <h2>Les Légendes de l’Olympe</h2>

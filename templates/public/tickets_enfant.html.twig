@@ -90,6 +90,7 @@
             <p class="kid-eyebrow">02 / Prépare ta visite</p>
             <h2>On prépare la sortie ensemble ?</h2>
             <p class="kt-section-intro">Trois petites étapes pour préparer tes envies avant de partir avec ta famille.</p>
+            {% include 'public/_visit_calendar.html.twig' with {calendar_child: true} %}
             <div class="kt-booking-grid">
                 <article class="kid-card kt-fields" data-kt-reveal>
                     <div class="kt-check-heading"><h3>Mes missions</h3><span class="kid-tag">{{ completed }}/3 prêtes</span></div>

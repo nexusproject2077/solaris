@@ -13,6 +13,7 @@
         </div>
     </section>
     <div class="container public-content">
+        {% include 'public/_visit_calendar.html.twig' with {calendar_child: false} %}
         <section id="billetterie">
             <h2>{{ icons.billet(22) }} Billetterie</h2>
             {% include 'public/_products.html.twig' with {products: billets} %}
