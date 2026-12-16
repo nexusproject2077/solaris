@@ -246,6 +246,7 @@ final class HomeController extends AbstractController
             'mode' => $request->getSession()->get('parcours_mode', 'monument'),
             'page_section' => $section,
             'page_title' => $title,
+            'google_maps_browser_key' => (string) ($_ENV['GOOGLE_MAPS_BROWSER_KEY'] ?? $_SERVER['GOOGLE_MAPS_BROWSER_KEY'] ?? ''),
         ];
     }
 }
