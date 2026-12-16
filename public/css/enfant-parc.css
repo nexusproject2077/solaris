@@ -130,9 +130,8 @@
 .kid-park .kp-attraction-grid { gap:clamp(18px,2vw,34px); align-items:stretch; }
 .kid-park .kp-attraction { display:flex; flex-direction:column; align-items:stretch; border-radius:16px; padding:clamp(13px,1.6vw,24px); box-shadow:var(--kp-shadow); background:#fff; transition:box-shadow .22s ease, transform .22s ease; }
 .kp-attraction-art,.kp-attraction-export { flex-shrink:0; }
-.kp-attraction-export { border-radius:10px; aspect-ratio:3.6/1; display:flex; }
-.kp-attraction-export img { height:100%; object-fit:cover; object-position:center; }
-.kp-attraction:last-child:nth-child(odd) .kp-attraction-export { aspect-ratio:7.2/1; }
+.kp-attraction-export { border-radius:10px; }
+.kp-attraction-export img { display:block; width:100%; height:auto; }
 .kp-attraction-copy { flex:1; }
 .kid-park .kp-attraction-copy .kid-tag { font-size:13px; padding:5px 9px; border-radius:6px; }
 .kid-park .kp-attraction h3 { font-size:clamp(23px,2vw,34px); }
@@ -200,7 +199,6 @@
     .kid-park .kp-notebook-card,.kp-last-card { grid-template-columns:auto minmax(0,1fr); }
     .kp-notebook-card > .kid-button,.kp-last-card > .kid-button { grid-column:1/-1; width:100%; }
     .kp-world-head { gap:22px; }
-    .kp-attraction:last-child:nth-child(odd) .kp-attraction-export { aspect-ratio:3.6/1; }
     .kp-world-bottom .kp-chip { width:100%; }
     .kid-park .kp-nav-grid .kp-chip { min-height:76px; }
 }
