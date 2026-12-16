@@ -120,11 +120,35 @@ final class HomeController extends AbstractController
             'odyssee-nil' => 'images/odyssee-nil.webp',
             'bouees-neptune' => 'images/bouees-neptune.webp',
         ];
+        $importedWorlds = [
+            'olympe' => '19_olympe_vue.webp',
+            'poseidon' => '14_royaume_poseidon_vue.webp',
+            'apollon' => '06_jardins_apollon_vue.webp',
+        ];
+        $importedRides = [
+            'hermes' => '15_ailes_hermes.webp',
+            'legendes' => '01_legendes_olympe_show.webp',
+            'colere' => '13_colere_poseidon.webp',
+            'cascades' => '12_odyssee_du_nil.webp',
+            'amphitrite' => '11_bassin_amphitrite.webp',
+            'nymphes' => '10_bouees_neptune.webp',
+            'odyssee-nil' => '12_odyssee_du_nil.webp',
+            'bouees-neptune' => '10_bouees_neptune.webp',
+            'jugement' => '09_jugement_hades.webp',
+            'minotaure' => '08_labyrinthe_minotaure.webp',
+            'odyssee' => '07_odyssee_des_dieux.webp',
+            'express' => '05_express_olympe.webp',
+            'helios' => '04_grande_roue.webp',
+            'centaures' => '03_petits_chevaux.webp',
+            'carrousel' => '02_carrousel_pegase.webp',
+        ];
         foreach ($parkWorlds as &$world) {
             $world['artwork'] = $availableImage('images/adulte/parc/'.$world['id'].'-monde.webp')
+                ?? (isset($importedWorlds[$world['id']]) ? $availableImage('images/adulte/parc/'.$importedWorlds[$world['id']]) : null)
                 ?? $availableImage('images/'.$world['id'].'-adulte.webp');
             foreach ($world['items'] as &$item) {
                 $item['parkPhoto'] = $availableImage('images/adulte/parc/'.$item['id'].'.webp')
+                    ?? (isset($importedRides[$item['id']]) ? $availableImage('images/adulte/parc/'.$importedRides[$item['id']]) : null)
                     ?? $availableImage($item['photo'] ?? null)
                     ?? $availableImage($existing[$item['id']] ?? null);
             }
