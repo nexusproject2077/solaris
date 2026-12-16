@@ -12,7 +12,7 @@
                     {key: 'contact', route: 'app_contact', label: 'Contact'}
                 ] %}
                     {% set destination = path(entry.route) %}
-                    <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% endif %}>{{ mode == 'explorateur' and entry.key == 'tickets' ? 'Ma visite' : entry.label }}</a>
+                    <a href="{{ destination }}"{% if page_section == entry.key %} class="active-pill"{% if app.request.attributes.get('_route') == entry.route %} aria-current="page"{% endif %}{% elseif mode == 'monument' and entry.key == 'tickets' %} class="nav-reserve"{% endif %}>{{ mode == 'explorateur' and entry.key == 'tickets' ? 'Ma visite' : (entry.key == 'tickets' ? 'Réserver' : entry.label) }}</a>
                 {% endfor %}
             </div>
             <div class="nav-icons">

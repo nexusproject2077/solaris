@@ -20,25 +20,25 @@
         </div>
 
         <div style="background: #F4EBD1; padding: 1.5rem; border-radius: 12px; border-left: 5px solid #165E9E;">
-            <p style="margin: 0; font-size: 0.9rem;">Billets & Articles boutique</p>
+            <p style="margin: 0; font-size: 0.9rem;">Billets et pass</p>
             <h2 style="margin: 0.5rem 0; font-size: 2rem;">{{ productsCount }}</h2>
             <a href="{{ path('app_product_index') }}" style="color: #165E9E; font-weight: bold;">Gérer le catalogue →</a>
         </div>
 
         <div style="background: #F4EBD1; padding: 1.5rem; border-radius: 12px; border-left: 5px solid #BE5A38;">
             <p style="margin: 0; font-size: 0.9rem;">Spectacles & Créneaux</p>
-            <h2 style="margin: 0.5rem 0; font-size: 2rem;">3</h2>
+            <h2 style="margin: 0.5rem 0; font-size: 2rem;">{{ creneauxCount }}</h2>
             <a href="{{ path('app_creneau_index') }}" style="color: #BE5A38; font-weight: bold;">Gérer les créneaux →</a>
         </div>
 
         <div style="background: #1E1D3A; color: white; padding: 1.5rem; border-radius: 12px; border-left: 5px solid #D49C3A;">
-            <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Chiffre d'affaires simulé</p>
+            <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Montant des sélections enregistrées</p>
             <h2 style="margin: 0.5rem 0; font-size: 2rem; color: #D49C3A;">{{ chiffreAffaires|number_format(2, ',', ' ') }} €</h2>
             <span>{{ orders|length }} commande(s) enregistrée(s)</span>
         </div>
     </div>
 
-    <h2>{{ icons.billet(22) }} Dernières réservations et ventes</h2>
+    <h2>{{ icons.billet(22) }} Dernières réservations enregistrées</h2>
     {% if orders is empty %}
         <p>Aucune commande enregistrée pour le moment.</p>
     {% else %}
@@ -59,9 +59,9 @@
                         <td style="padding: 0.8rem;"><strong>{{ order.reference }}</strong></td>
                         <td>{{ order.user.prenom }} {{ order.user.nom }}</td>
                         <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
-                        <td>{{ order.dateVisite ? order.dateVisite|date('d/m/Y') : 'Boutique seule' }}</td>
+                        <td>{{ order.dateVisite ? order.dateVisite|date('d/m/Y') : 'Date non renseignée' }}</td>
                         <td><strong>{{ order.total|number_format(2, ',', ' ') }} €</strong></td>
-                        <td><span style="background: #D49C3A; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">{{ order.statut }}</span></td>
+                        <td><span style="background: #D49C3A; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">{{ order.statut == 'Payée (Simulée)' ? 'Enregistrée' : order.statut }}</span></td>
                     </tr>
                 {% endfor %}
             </tbody>

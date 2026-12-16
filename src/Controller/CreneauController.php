@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/creneau')]
+#[\Symfony\Component\Security\Http\Attribute\IsGranted('ROLE_ADMIN')]
 final class CreneauController extends AbstractController
 {
     #[Route(name: 'app_creneau_index', methods: ['GET'])]

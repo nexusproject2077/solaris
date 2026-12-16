@@ -1,9 +1,9 @@
-{% extends 'base.html.twig' %}
+{% extends 'public/layout.html.twig' %}
 {% import '_icons.html.twig' as icons %}
 
 {% block title %}Réserver : {{ creneau.titre }} | Solaris{% endblock %}
 
-{% block body %}
+{% block page_content %}
 <div style="max-width: 650px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
     <a href="{{ path('app_creneaux_list') }}" style="text-decoration: none; font-weight: bold; color: #1E1D3A;">← Retour aux créneaux</a>
     <h1>{{ icons.billet(24) }} Réserver un créneau</h1>
@@ -24,6 +24,8 @@
     {% endif %}
 
     <form method="post" style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #ddd;">
+        <input type="hidden" name="_token" value="{{ csrf_token('reserve_show' ~ creneau.id) }}">
+        <p>Aucun montant ne sera débité.</p>
         <div style="margin-bottom: 1rem;">
             <label for="nb_adultes"><strong>Nombre d'adultes ({{ creneau.prixAdulte }} €) :</strong></label><br>
             <input type="number" id="nb_adultes" name="nb_adultes" value="1" min="1" max="{{ creneau.placesRestantes }}" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;">

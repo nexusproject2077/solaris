@@ -18,7 +18,9 @@ final class AdminController extends AbstractController
     public function index(
         AttractionRepository $attractionRepo,
         ProductRepository $productRepo,
-        OrderRepository $orderRepo
+        OrderRepository $orderRepo,
+        \App\Repository\CreneauRepository $creneaux,
+        \App\Service\ParkCatalog $catalog
     ): Response {
         $orders = $orderRepo->findBy([], ['createdAt' => 'DESC']);
         $chiffreAffaires = 0;
@@ -27,8 +29,9 @@ final class AdminController extends AbstractController
         }
 
         return $this->render('admin/index.html.twig', [
-            'attractionsCount' => count($attractionRepo->findAll()),
-            'productsCount' => count($productRepo->findAll()),
+            'attractionsCount' => count($catalog->items()),
+            'productsCount' => $productRepo->count(['categorie' => ['billet', 'pass']]),
+            'creneauxCount' => $creneaux->count([]),
             'orders' => $orders,
             'chiffreAffaires' => $chiffreAffaires,
         ]);

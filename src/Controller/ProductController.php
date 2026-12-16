@@ -34,7 +34,7 @@ final class ProductController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UploadedFile|null $imageFile */
-            $imageFile = $form->get('imageFile')->getData();
+            $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
                 $newFilename = uniqid('prod_') . '.' . $imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);
@@ -69,7 +69,7 @@ final class ProductController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UploadedFile|null $imageFile */
-            $imageFile = $form->get('imageFile')->getData();
+            $imageFile = $form->has('imageFile') ? $form->get('imageFile')->getData() : null;
             if ($imageFile) {
                 $newFilename = uniqid('prod_') . '.' . $imageFile->guessExtension();
                 $imageFile->move($this->getParameter('kernel.project_dir') . '/public/uploads', $newFilename);

@@ -1,9 +1,9 @@
-{% extends 'base.html.twig' %}
+{% extends 'public/layout.html.twig' %}
 {% import '_icons.html.twig' as icons %}
 
 {% block title %}Spectacles & Ateliers | Solaris{% endblock %}
 
-{% block body %}
+{% block page_content %}
 <div style="max-width: 1000px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
     <a href="{{ path('app_home') }}" style="text-decoration: none; font-weight: bold; color: #1E1D3A;">← Retour au parc</a>
     <h1>{{ icons.temple(24) }} Spectacles et Ateliers sur créneaux</h1>
@@ -15,7 +15,7 @@
         </div>
     {% endfor %}
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
         {% for creneau in creneaux %}
             <div style="background: white; border-radius: 12px; padding: 1.5rem; border-top: 4px solid #D49C3A; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
                 <span style="background: #165E9E; color: white; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: bold;">
@@ -40,7 +40,7 @@
                     </a>
                 {% endif %}
             </div>
-        {% endfor %}
+        {% else %}<p>Aucun créneau à venir pour le moment.</p>{% endfor %}
     </div>
 </div>
 {% endblock %}

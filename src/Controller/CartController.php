@@ -161,43 +161,42 @@ final class CartController extends AbstractController
 
         $dateVisite = $request->request->getString('date_visite');
         $timezone = new \DateTimeZone('Europe/Paris');
-        $date = null;
-        if ($dateVisite !== '') {
-            $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $dateVisite, $timezone);
-            if (!$date || $date->format('Y-m-d') !== $dateVisite || $date < new \DateTimeImmutable('today', $timezone)) {
-                $this->addFlash('payment_error', 'Choisissez une date de visite valide et non passée.');
-                return $this->redirectToRoute('app_cart_payment', [], Response::HTTP_SEE_OTHER);
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $dateVisite, $timezone);
+        if (!$date || $date->format('Y-m-d') !== $dateVisite || $date < new \DateTimeImmutable('today', $timezone)) {
+            $this->addFlash('payment_error', 'Choisissez une date de visite valide et non passée.');
+            return $this->redirectToRoute('app_cart_payment', [], Response::HTTP_SEE_OTHER);
+        }
+
+        $plan = $notebook->snapshot($session, $catalog->items());
+        $order = $em->wrapInTransaction(function () use ($em, $data, $date, $plan): ?Order {
+            $entries = $data['items'];
+            usort($entries, static fn($a,$b) => $a['product']->getId() <=> $b['product']->getId());
+            foreach ($entries as $entry) {
+                $product = $entry['product'];
+                $em->refresh($product, \Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE);
+                if (!in_array($product->getCategorie(), ['billet','pass'], true) || $entry['quantite'] < 1 || $entry['quantite'] > 20 || $product->getPrix() < 0 || ($product->getStock() !== null && $entry['quantite'] > $product->getStock())) return null;
             }
-        }
-
-        $order = new Order();
-        $order->setUser($this->getUser());
-        $order->setReference('SOL-' . strtoupper(bin2hex(random_bytes(8))));
-        $order->setCreatedAt(new \DateTimeImmutable());
-        $order->setStatut('Enregistrée');
-        $order->setFamilyPlan($notebook->snapshot($session, $catalog->items()));
-        $order->setDateVisite($date);
-
-        $total = $data['total'];
-        foreach ($data['items'] as $entry) {
-            $product = $entry['product'];
-            if (!in_array($product->getCategorie(), ['billet', 'pass'], true) || $entry['quantite'] > 20 || ($product->getStock() !== null && $entry['quantite'] > $product->getStock())) {
-                $this->addFlash('payment_error', 'Un billet n’est plus disponible dans cette quantité. Modifiez votre panier.');
-                return $this->redirectToRoute('app_cart');
+            $order = (new Order())->setUser($this->getUser())
+                ->setReference('SOL-'.strtoupper(bin2hex(random_bytes(8))))
+                ->setCreatedAt(new \DateTimeImmutable())->setStatut('Enregistrée')->setDateVisite($date)->setFamilyPlan($plan);
+            $total = 0;
+            foreach ($entries as $entry) {
+                $product = $entry['product'];
+                $quantity = $entry['quantite'];
+                $item = (new OrderItem())->setProduct($product)->setQuantite($quantity)->setPrixUnitaire($product->getPrix());
+                $order->addOrderItem($item);
+                $total += $quantity * $product->getPrix();
+                if ($product->getStock() !== null) $product->setStock($product->getStock() - $quantity);
+                $em->persist($item);
             }
+            $order->setTotal(round($total, 2));
+            $em->persist($order);
+            return $order;
+        });
+        if (!$order) {
+            $this->addFlash('payment_error', 'Un billet n’est plus disponible dans cette quantité. Modifiez votre panier.');
+            return $this->redirectToRoute('app_cart');
         }
-        foreach ($data['items'] as $entry) {
-            $item = new OrderItem();
-            $item->setCommande($order);
-            $item->setProduct($entry['product']);
-            $item->setQuantite($entry['quantite']);
-            $item->setPrixUnitaire($entry['product']->getPrix());
-            $em->persist($item);
-        }
-
-        $order->setTotal($total);
-        $em->persist($order);
-        $em->flush();
 
         $session->remove('panier');
 

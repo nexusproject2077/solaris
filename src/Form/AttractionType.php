@@ -17,8 +17,10 @@ class AttractionType extends AbstractType
             ->add('nom')
             ->add('descriptionEnfant')
             ->add('descriptionAdulte')
-            ->add('tailleMin')
-            ->add('niveauSensations')
+            ->add('tailleMin', null, ['label' => 'Taille minimale (cm)', 'help' => '0 = seuil non renseigné', 'attr' => ['min' => 0]])
+            ->add('niveauSensations', \Symfony\Component\Form\Extension\Core\Type\ChoiceType::class, [
+                'choices' => ['Familial'=>'Familial','Découverte'=>'Découverte','Modéré'=>'Modéré','Sensations fortes'=>'Sensations fortes','Aquatique'=>'Aquatique','Spectacle'=>'Spectacle'],
+            ])
             ->add('tempsAttente')
             ->add('image')
             ->add('zone', EntityType::class, [

@@ -8,7 +8,7 @@
         <h2>Finaliser votre sélection</h2>
         <form method="post" action="{{ path('app_cart_checkout') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('cart_payment') }}">
-            <div class="checkout-field"><label for="checkout-date">Date de visite (facultative)</label><input id="checkout-date" type="date" name="date_visite" min="{{ 'now'|date('Y-m-d', 'Europe/Paris') }}"></div>
+            <div class="checkout-field"><label for="checkout-date">Date de visite</label><input id="checkout-date" type="date" name="date_visite" min="{{ 'now'|date('Y-m-d', 'Europe/Paris') }}" required></div>
             <p class="checkout-note">Aucune coordonnée bancaire n’est nécessaire. Votre sélection sera enregistrée dans votre espace Solaris.</p>
             <button class="checkout-button" type="submit">Enregistrer ma réservation →</button>
         </form>
