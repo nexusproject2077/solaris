@@ -18,11 +18,11 @@
                 !valid ? 'Seuil indicatif : ' + min + ' cm' :
                 state === 'ok' ? 'Seuil indicatif atteint (' + min + ' cm)' : 'Seuil indicatif non atteint (' + min + ' cm)';
             if (state === 'ok') reached++;
-            if (state === 'unknown') pending++;
-            row.hidden = !(filter === 'all' || filter === 'ok' && state === 'ok' || filter === 'check' && state === 'unknown');
+            if (state !== 'ok') pending++;
+            row.hidden = !(filter === 'all' || filter === 'ok' && state === 'ok' || filter === 'check' && state !== 'ok');
             if (!row.hidden) visible++;
         });
-        result.textContent = !valid ? 'Entre une taille entre 50 et 220 cm.' : reached + ' seuil(s) indicatif(s) atteint(s) · ' + pending + ' à confirmer' + (visible ? '' : ' · Aucun résultat pour ce filtre.');
+        result.textContent = !valid ? 'Indique ta taille entre 50 et 220 cm pour découvrir les résultats.' : reached + ' attraction(s) à ta taille · ' + pending + ' à vérifier avec un adulte' + (visible ? '' : ' · Aucun résultat pour ce filtre.');
     }
     height.addEventListener('input', refresh);
     document.querySelectorAll('[data-kp-step]').forEach(button => button.addEventListener('click', () => {
