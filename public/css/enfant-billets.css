@@ -56,3 +56,25 @@
 .kt-faq p { font-size: .9em; }
 @media (max-width: 850px) { .kt-plan-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .kt-plan:last-child:nth-child(3n + 1) { grid-column: auto; } .kt-plan:last-child:nth-child(odd) { grid-column: 1/-1; } .kt-booking-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .kt-plan-grid, .kt-hero-grid { grid-template-columns: 1fr; } .kt-ticket-art { width: min(85%,350px); justify-self: center; } .kt-plan:last-child:nth-child(odd) { grid-column: auto; } }
+
+.kid-tickets .kt-plan-grid{margin-top:24px;align-items:stretch}
+.kid-tickets .kt-plan{min-height:220px;padding:clamp(18px,2vw,30px);border-radius:16px}
+.kid-tickets .kt-plan .kid-go{width:100%;margin-top:auto;min-height:52px;background:#fff}
+.kid-tickets .kt-plan.is-selected .kid-go{background:var(--kid-ink);color:#fff}
+.kid-tickets .kt-plan p{flex:1}
+.kid-tickets .kt-fields,.kid-tickets .kt-summary{border-radius:16px}
+.kid-tickets .kt-fields>h3{margin:12px 0}
+.kt-visit-step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #DCD1ED}
+.kt-visit-step:last-child{border:0}
+.kt-visit-step>span{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--kid-ink);border-radius:10px;background:var(--kid-yellow);font:400 23px/1 var(--kid-title)}
+.kt-visit-step h4{margin:0;font-size:17px}
+.kt-visit-step p{font-size:14px}
+.kt-visit-step .kid-go{min-height:48px}
+.kt-visit-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.kt-visit-stats>div{display:grid;gap:4px;padding:16px;background:var(--kid-lavender);border:2px solid var(--kid-ink);border-radius:12px}
+.kt-visit-stats>div:nth-child(2){background:var(--kid-mint)}
+.kt-visit-stats strong{font:400 32px/1 var(--kid-title)}
+.kt-visit-stats span{font-weight:600}
+.kid-tickets .kt-faq details{border:2px solid var(--kid-ink);box-shadow:0 3px 0 var(--kid-ink)}
+.kid-tickets .kt-summary .kid-button{width:100%}
+@media(max-width:560px){.kid-tickets .kt-plan{min-height:0}.kt-visit-step{grid-template-columns:34px minmax(0,1fr)}.kt-visit-step>span{width:34px;height:34px}.kt-visit-step .kid-go{width:100%}}

@@ -114,12 +114,12 @@ final class HomeController extends AbstractController
     }
 
     #[Route('/billets', name: 'app_tickets', methods: ['GET'])]
-    public function tickets(Request $request, ProductRepository $productRepository): Response
+    public function tickets(Request $request, ProductRepository $productRepository, \App\Service\FamilyNotebook $notebook): Response
     {
         $page = $this->page($request, 'tickets', 'Billets');
 
         if ($page['mode'] === 'explorateur') {
-            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite']));
+            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite', 'family' => $notebook->get($request->getSession())]));
         }
 
         return $this->render('public/tickets.html.twig', $page + [

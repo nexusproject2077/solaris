@@ -2,7 +2,7 @@
 {% block title %}Ma visite | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
 <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
-<link rel="stylesheet" href="{{ asset('css/enfant-billets.css') }}">
+<link rel="stylesheet" href="{{ asset('css/enfant-billets.css') }}?v=2">
 {% endblock %}
 {% block page_content %}
 <div class="kid-site kid-tickets">
@@ -12,8 +12,7 @@
                 <p class="kid-eyebrow">Solaris / Ma visite</p>
                 <h1>Prépare ton aventure !</h1>
                 <p>Choisis les mondes que tu aimerais explorer et prépare ta journée avec ta famille. Les adultes s’occupent des billets.</p>
-                <a class="kid-button" href="{{ path('app_family') }}">Ouvrir mon carnet →</a>
-                <a class="kid-go" href="#preparer-visite">Découvrir les étapes ↓</a>
+                <div class="kid-actions"><a class="kid-button" href="#preparer-visite">Préparer mon aventure ↓</a><a class="kid-button kid-button-white" href="{{ path('app_family') }}">Mon carnet →</a></div>
             </div>
             <svg class="kt-ticket-art" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M8 16H343V51C322 51 322 80 343 80V144H8Z" fill="#FFDA50" stroke="#25183F" stroke-width="3"/>
@@ -31,7 +30,7 @@
         <div class="kid-wrap">
             <p class="kid-kicker">✦ Départ du voyage</p>
             <p class="kid-eyebrow">01 / Ton aventure</p>
-            <h2>Ton passeport pour Solaris</h2>
+            <h2>Ton passeport pour Solaris</h2><p>Choisis tes prochaines aventures. Un adulte s’occupera ensuite des billets.</p>
             <div class="kt-plan-grid">
                 {% for item in [
                     {tag:'01 / Explorer', title:'Quatre mondes à découvrir', text:'Des temples, des créatures et des paysages extraordinaires t’attendent.', anchor:'mondes-enfant', button:'Explorer les mondes'},
@@ -55,10 +54,24 @@
         <div class="kid-wrap">
             <p class="kid-kicker">✦ En famille</p>
             <h2>On prépare la sortie ensemble ?</h2>
-            <div class="kid-card">
-                <h3>Les billets, c’est pour les grands !</h3>
-                <p>Parle de ta prochaine aventure à un adulte. Il pourra consulter les tarifs et les conditions de visite dans son espace.</p>
-                <a class="kid-button" href="{{ path('app_park') }}">Retour aux aventures →</a>
+            <div class="kt-booking-grid">
+                <article class="kid-card kt-fields">
+                    <span class="kid-tag">01 / Préparer</span><h3>Mes étapes avant le départ</h3>
+                    <div class="kt-visit-step"><span>1</span><div><h4>Choisis tes attractions</h4><p>Ajoute tes envies dans ton carnet de héros.</p><a class="kid-go" href="{{ path('app_park') }}#attractions-enfant">Explorer les attractions →</a></div></div>
+                    <div class="kt-visit-step"><span>2</span><div><h4>Vérifie ta taille</h4><p>Découvre les attractions à préparer avec un adulte.</p><a class="kid-go" href="{{ path('app_park') }}#taille-enfant">Me mesurer →</a></div></div>
+                    <div class="kt-visit-step"><span>3</span><div><h4>Montre ton carnet à ta famille</h4><p>Les adultes s’occupent de choisir la date et les billets.</p><a class="kid-go" href="{{ path('app_family') }}">Ouvrir mon carnet →</a></div></div>
+                </article>
+                <article class="kid-card kt-summary">
+                    <span class="kid-tag">02 / Mon carnet</span><h3>Ma prochaine visite</h3>
+                    {% set active = family.active ? family.profiles[family.active]|default(null) : null %}
+                    {% if active %}
+                    <p>Salut {{ active.name }} ! Tes envies sont prêtes à être partagées.</p>
+                    <div class="kt-visit-stats"><div><strong>{{ active.favorites|length }}</strong><span>Envies</span></div><div><strong>{{ active.badges|length }}/3</strong><span>Badges</span></div></div>
+                    {% else %}<p>Crée ton carnet pour retrouver tes envies et tes badges.</p>{% endif %}
+                    <p><strong>Destination :</strong> Solaris, Armissan</p>
+                    <a class="kid-button" href="{{ path('app_family') }}">{{ active ? 'Voir mon carnet' : 'Créer mon carnet' }} →</a>
+                    <p class="kt-disclosure">Les billets et les réservations sont réservés aux adultes.</p>
+                </article>
             </div>
         </div>
     </section>
