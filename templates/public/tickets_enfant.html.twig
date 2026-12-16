@@ -1,20 +1,53 @@
 {% extends 'public/layout.html.twig' %}
 {% block title %}Ma visite | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
+{{ parent() }}
 <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
-<link rel="stylesheet" href="{{ asset('css/enfant-billets.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/enfant-billets.css') }}?v=3">
 {% endblock %}
+{% macro icon(name) %}
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name == 'world' %}<circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M5 11h22M5 21h22"/>
+{% elseif name == 'heart' %}<path d="M16 27 5 16C-3 7 9 0 16 10c7-10 19-3 11 6Z"/>
+{% elseif name == 'game' %}<path d="M10 9h12c5 0 9 11 6 14-2 2-5-3-8-3h-8c-3 0-6 5-8 3-3-3 1-14 6-14Z"/><path d="M10 12v7m-3-3.5h6m9-1h.01m3 4h.01"/>
+{% elseif name == 'show' %}<path d="M5 5h22v22H5zM5 5q8 11 2 22M27 5q-8 11-2 22M12 27v-3m8 3v-3"/><path d="m16 9 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/>
+{% elseif name == 'pin' %}<path d="M27 13c0 8-11 16-11 16S5 21 5 13a11 11 0 1 1 22 0Z"/><circle cx="16" cy="13" r="4"/>
+{% elseif name == 'question' %}<circle cx="16" cy="16" r="13"/><path d="M11 12a5 5 0 1 1 8 4c-3 2-3 3-3 4m0 4h.01"/>
+{% elseif name == 'book' %}<rect x="7" y="4" width="21" height="24" rx="3"/><path d="M12 4v24M16 11h7m-7 6h7M3 10h5m-5 8h5"/>
+{% elseif name == 'ruler' %}<rect x="3" y="10" width="26" height="12" rx="2"/><path d="M8 10v6m5-6v4m5-4v6m5-6v4"/>
+{% elseif name == 'sun' %}<circle cx="16" cy="16" r="7"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>
+{% elseif name == 'check' %}<path d="m7 16 6 6L26 9"/>
+{% else %}<path d="M5 16h22m-8-8 8 8-8 8"/>{% endif %}
+</svg>
+{% endmacro %}
+{% import _self as art %}
 {% block page_content %}
-<div class="kid-site kid-tickets">
+{% set active = family.active ? family.profiles[family.active]|default(null) : null %}
+{% set has_profile = active is not null %}
+{% set has_favorites = has_profile and active.favorites|length > 0 %}
+{% set has_height = has_profile and active.height is not empty %}
+{% set completed = (has_profile ? 1 : 0) + (has_favorites ? 1 : 0) + (has_height ? 1 : 0) %}
+{% set adventures = [
+    {icon:'world',color:'yellow',tag:'01 / Explorer',title:'Quatre mondes à découvrir',text:'Des temples, des créatures et des paysages extraordinaires t’attendent.',anchor:'mondes-enfant',button:'Explorer les mondes'},
+    {icon:'heart',color:'mint',tag:'02 / Choisir',title:'Mes attractions préférées',text:'Trouve tes attractions préférées et ajoute-les à ton carnet.',anchor:'attractions-enfant',button:'Choisir mes attractions'},
+    {icon:'game',color:'purple',tag:'03 / Jouer',title:'Les défis des héros',text:'Relève les défis, résous les énigmes et collectionne les badges.',anchor:'jeux-enfant',button:'À moi de jouer !'},
+    {icon:'show',color:'peach',tag:'04 / Découvrir',title:'Les spectacles',text:'Rencontre les personnages et les légendes du parc.',anchor:'spectacle-enfant',button:'Voir les spectacles'},
+    {icon:'pin',color:'blue',tag:'05 / Voyager',title:'On se retrouve où ?',text:'Retrouve Solaris à Armissan et prépare ton trajet avec ta famille.',anchor:'acces-enfant',button:'Voir la carte'},
+    {icon:'question',color:'green',tag:'06 / S’informer',title:'Toutes mes questions',text:'Découvre les réponses avant de partir à l’aventure.',anchor:'faq-enfant',button:'Voir les réponses'}
+] %}
+<div class="kid-site kid-tickets" data-kt-page>
     <section class="kid-band kt-hero">
         <div class="kid-wrap kt-hero-grid">
-            <div>
-                <p class="kid-eyebrow">Solaris / Ma visite</p>
+            <div class="kt-hero-copy">
+                <p class="kt-sticker">{{ art.icon('sun') }} Solaris / Ma visite</p>
                 <h1>Prépare ton aventure !</h1>
-                <p>Choisis les mondes que tu aimerais explorer et prépare ta journée avec ta famille. Les adultes s’occupent des billets.</p>
-                <div class="kid-actions"><a class="kid-button" href="#preparer-visite">Préparer mon aventure ↓</a><a class="kid-button kid-button-white" href="{{ path('app_family') }}">Mon carnet →</a></div>
+                <p>Choisis ce que tu rêves de découvrir à Solaris. Ton carnet aide ta famille à préparer une journée pleine de surprises !</p>
+                <div class="kid-actions"><a class="kid-button kt-primary" href="#preparer-visite">C’est parti ! {{ art.icon('arrow') }}</a><a class="kid-button kid-button-white" href="{{ path('app_family') }}">{{ art.icon('book') }} Mon carnet</a></div>
+                <span class="kt-parent-note">Les billets et les réservations, c’est pour les grands !</span>
             </div>
-            <svg class="kt-ticket-art" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <div class="kt-hero-art" aria-hidden="true">
+                <span class="kt-spark kt-spark-one">✦</span><span class="kt-spark kt-spark-two">✧</span><span class="kt-spark kt-spark-three">✦</span>
+                <svg class="kt-ticket-art" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M8 16H343V51C322 51 322 80 343 80V144H8Z" fill="#FFDA50" stroke="#25183F" stroke-width="3"/>
                 <path d="M250 16V144" stroke="#25183F" stroke-width="2" stroke-dasharray="6 6"/>
                 <path d="M22 30h130M22 48h92M22 61h72M22 124h210" stroke="#25183F" stroke-width="2.5"/>
@@ -24,53 +57,69 @@
                 <rect x="274" y="39" width="30" height="30" stroke="#25183F" stroke-width="2"/><rect x="280" y="45" width="18" height="18" stroke="#25183F" stroke-width="2"/>
                 <rect x="274" y="88" width="30" height="30" stroke="#25183F" stroke-width="2"/><rect x="280" y="94" width="18" height="18" stroke="#25183F" stroke-width="2"/>
             </svg>
+                <span class="kt-art-caption">Ton passeport pour l’aventure</span>
+            </div>
         </div>
     </section>
     <section class="kid-band kid-featured" id="preparer-visite">
         <div class="kid-wrap">
             <p class="kid-kicker">✦ Départ du voyage</p>
-            <p class="kid-eyebrow">01 / Ton aventure</p>
-            <h2>Ton passeport pour Solaris</h2><p>Choisis tes prochaines aventures. Un adulte s’occupera ensuite des billets.</p>
+            <p class="kid-eyebrow">01 / Tes missions</p>
+            <h2>Ton passeport pour Solaris</h2>
+            <p class="kt-section-intro">Choisis ta prochaine mission : explore, joue, découvre et prépare ton aventure.</p>
             <div class="kt-plan-grid">
-                {% for item in [
-                    {tag:'01 / Explorer', title:'Quatre mondes à découvrir', text:'Des temples, des créatures et des paysages extraordinaires t’attendent.', anchor:'mondes-enfant', button:'Explorer les mondes'},
-                    {tag:'02 / Se mesurer', title:'Tes attractions préférées', text:'Compare ta taille avec les conditions d’accès des attractions.', anchor:'taille-enfant', button:'Voir les attractions'},
-                    {tag:'03 / Jouer', title:'Les défis des héros', text:'Teste tes connaissances et retrouve le fil d’Ariane.', anchor:'jeux-enfant', button:'À toi de jouer'},
-                    {tag:'04 / Découvrir', title:'Les spectacles', text:'Découvre les légendes et les personnages du parc.', anchor:'spectacle-enfant', button:'Voir les spectacles'},
-                    {tag:'05 / Voyager', title:'On se retrouve où ?', text:'Retrouve Solaris à Armissan et prépare ton trajet avec ta famille.', anchor:'acces-enfant', button:'Préparer le trajet'},
-                    {tag:'06 / S’informer', title:'Toutes tes questions', text:'Retrouve les réponses pour bien préparer ton aventure.', anchor:'faq-enfant', button:'Voir les questions'}
-                ] %}
-                <article class="kid-card kt-plan{% if loop.first %} is-selected{% endif %}">
-                    <span class="kid-tag">{{ item.tag }}</span>
-                    <h3>{{ item.title }}</h3>
-                    <p>{{ item.text }}</p>
-                    <a class="kid-go" href="{{ path('app_park') }}#{{ item.anchor }}">{{ item.button }} →</a>
-                </article>
+                {% for item in adventures %}
+                    <article class="kid-card kt-plan kt-color-{{ item.color }}" data-kt-reveal>
+                        <div class="kt-plan-top"><span class="kt-plan-icon">{{ art.icon(item.icon) }}</span><span class="kid-tag">{{ item.tag }}</span></div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                        <a class="kid-go" href="{{ path('app_park') }}#{{ item.anchor }}"><span>{{ item.button }}</span>{{ art.icon('arrow') }}</a>
+                    </article>
                 {% endfor %}
+                <article class="kid-card kt-plan kt-family-plan kt-color-purple" data-kt-reveal>
+                    <span class="kt-plan-icon">{{ art.icon('book') }}</span>
+                    <div><span class="kid-tag">07 / En famille</span><h3>Mon carnet de héros</h3><p>Retrouve tes envies et tes badges, puis montre-les à un adulte.</p></div>
+                    <a class="kid-go" href="{{ path('app_family') }}"><span>Ouvrir mon carnet</span>{{ art.icon('arrow') }}</a>
+                </article>
             </div>
         </div>
     </section>
     <section class="kid-band kt-booking" id="reservation-enfant">
         <div class="kid-wrap">
-            <p class="kid-kicker">✦ En famille</p>
+            <p class="kid-kicker">✦ Ton prochain chapitre</p>
+            <p class="kid-eyebrow">02 / Prépare ta visite</p>
             <h2>On prépare la sortie ensemble ?</h2>
+            <p class="kt-section-intro">Trois petites étapes pour préparer tes envies avant de partir avec ta famille.</p>
             <div class="kt-booking-grid">
-                <article class="kid-card kt-fields">
-                    <span class="kid-tag">01 / Préparer</span><h3>Mes étapes avant le départ</h3>
-                    <div class="kt-visit-step"><span>1</span><div><h4>Choisis tes attractions</h4><p>Ajoute tes envies dans ton carnet de héros.</p><a class="kid-go" href="{{ path('app_park') }}#attractions-enfant">Explorer les attractions →</a></div></div>
-                    <div class="kt-visit-step"><span>2</span><div><h4>Vérifie ta taille</h4><p>Découvre les attractions à préparer avec un adulte.</p><a class="kid-go" href="{{ path('app_park') }}#taille-enfant">Me mesurer →</a></div></div>
-                    <div class="kt-visit-step"><span>3</span><div><h4>Montre ton carnet à ta famille</h4><p>Les adultes s’occupent de choisir la date et les billets.</p><a class="kid-go" href="{{ path('app_family') }}">Ouvrir mon carnet →</a></div></div>
+                <article class="kid-card kt-fields" data-kt-reveal>
+                    <div class="kt-check-heading"><h3>Mes missions</h3><span class="kid-tag">{{ completed }}/3 prêtes</span></div>
+                    {% set steps = [
+                        {done:has_profile,icon:'book',title:'Crée ton carnet',text:'Choisis ton surnom de héros pour retrouver tes aventures.',url:path('app_family'),button:has_profile ? 'Voir mon profil' : 'Créer mon carnet'},
+                        {done:has_favorites,icon:'heart',title:'Choisis tes attractions',text:'Ajoute au moins une attraction qui te fait rêver.',url:path('app_park') ~ '#attractions-enfant',button:'Explorer les attractions'},
+                        {done:has_height,icon:'ruler',title:'Vérifie ta taille',text:'Renseigne ta taille avec l’aide d’un adulte.',url:path('app_park') ~ '#taille-enfant',button:'Me mesurer'}
+                    ] %}
+                    {% for step in steps %}
+                        <div class="kt-visit-step{{ step.done ? ' is-done' : '' }}">
+                            <span class="kt-step-number" aria-hidden="true">{% if step.done %}{{ art.icon('check') }}{% else %}{{ loop.index }}{% endif %}</span>
+                            <div><div class="kt-step-title"><h4>{{ step.title }}</h4>{% if step.done %}<span class="kt-done-label">Bravo !</span>{% endif %}</div><p>{{ step.text }}</p><a class="kid-go" href="{{ step.url }}">{{ art.icon(step.icon) }}<span>{{ step.button }}</span>{{ art.icon('arrow') }}</a></div>
+                        </div>
+                    {% endfor %}
                 </article>
-                <article class="kid-card kt-summary">
-                    <span class="kid-tag">02 / Mon carnet</span><h3>Ma prochaine visite</h3>
-                    {% set active = family.active ? family.profiles[family.active]|default(null) : null %}
-                    {% if active %}
-                    <p>Salut {{ active.name }} ! Tes envies sont prêtes à être partagées.</p>
-                    <div class="kt-visit-stats"><div><strong>{{ active.favorites|length }}</strong><span>Envies</span></div><div><strong>{{ active.badges|length }}/3</strong><span>Badges</span></div></div>
-                    {% else %}<p>Crée ton carnet pour retrouver tes envies et tes badges.</p>{% endif %}
-                    <p><strong>Destination :</strong> Solaris, Armissan</p>
-                    <a class="kid-button" href="{{ path('app_family') }}">{{ active ? 'Voir mon carnet' : 'Créer mon carnet' }} →</a>
-                    <p class="kt-disclosure">Les billets et les réservations sont réservés aux adultes.</p>
+                <article class="kid-card kt-summary" data-kt-reveal>
+                    <span class="kid-tag">03 / Mon récapitulatif</span>
+                    <h3>{{ active ? 'Salut, ' ~ active.name ~ ' !' : 'Ma prochaine aventure' }}</h3>
+                    <p>{{ completed == 3 ? 'Tes trois missions sont prêtes ! Montre maintenant ton carnet à ta famille.' : 'Prépare ton carnet et avance à ton rythme, une mission après l’autre.' }}</p>
+                    <div class="kt-progress-heading"><strong>Mon aventure avance</strong><span>{{ completed }} sur 3</span></div>
+                    <div class="kt-progress" role="progressbar" aria-label="Missions de préparation terminées" aria-valuenow="{{ completed }}" aria-valuemin="0" aria-valuemax="3">
+                        {% for n in 1..3 %}<span class="{{ n <= completed ? 'is-filled' : '' }}"></span>{% endfor %}
+                    </div>
+                    <div class="kt-visit-stats">
+                        <div>{{ art.icon('heart') }}<strong>{{ active ? active.favorites|length : 0 }}</strong><span>Envies</span></div>
+                        <div>{{ art.icon('sun') }}<strong>{{ active ? active.badges|length : 0 }}/3</strong><span>Badges</span></div>
+                    </div>
+                    <div class="kt-destination">{{ art.icon('pin') }}<div><strong>Destination : Solaris</strong><br><span>Armissan, près de Narbonne</span></div></div>
+                    <a class="kid-button kt-primary" href="{{ path('app_family') }}">{{ art.icon('book') }} {{ active ? 'Voir mon carnet' : 'Créer mon carnet' }} {{ art.icon('arrow') }}</a>
+                    <div class="kt-adult-note"><strong>À partager avec un adulte</strong><p>Montre-lui ton carnet. Il pourra retrouver tes envies et préparer les billets de toute la famille.</p><a class="kid-go" href="{{ path('app_switch_mode',{mode:'monument',retour:'app_family'}) }}" data-solaris-mode="monument">Avec un adulte {{ art.icon('arrow') }}</a></div>
                 </article>
             </div>
         </div>
@@ -80,11 +129,18 @@
             <p class="kid-eyebrow">Questions fréquentes</p>
             <h2>Tu te poses une question ?</h2>
             <div class="kt-faq">
-                <details open><summary>Qui s’occupe de mes billets ?</summary><p>Un adulte prépare les billets et les réservations pour ta famille.</p></details>
-                <details open><summary>Comment choisir mes attractions ?</summary><p>Découvre les quatre mondes et utilise le sélecteur de taille sur la page du parc.</p></details>
-                <details open><summary>Où se trouve Solaris ?</summary><p>À Armissan, près de Narbonne et de la mer Méditerranée. Prépare le trajet avec un adulte.</p></details>
+                {% for item in [
+                    {q:'Qui s’occupe de mes billets ?',a:'Un adulte prépare les billets et les réservations pour ta famille.'},
+                    {q:'Comment choisir mes attractions ?',a:'Explore les quatre mondes et ajoute les attractions qui te plaisent à ton carnet.'},
+                    {q:'Comment savoir si je peux faire une attraction ?',a:'Utilise le sélecteur de taille sur la page du parc. Vérifie toujours les conditions d’accès avec un adulte.'},
+                    {q:'Comment gagner des badges ?',a:'Relève les trois défis mythologiques pour enrichir ton carnet de héros.'},
+                    {q:'Où se trouve Solaris ?',a:'À Armissan, près de Narbonne et de la mer Méditerranée. Prépare le trajet avec un adulte.'}
+                ] %}
+                <details data-kt-reveal><summary><span class="kt-question-icon">{{ art.icon('question') }}</span><span>{{ item.q }}</span><span class="kt-faq-toggle" aria-hidden="true"></span></summary><div class="kt-faq-answer"><p>{{ item.a }}</p></div></details>
+                {% endfor %}
             </div>
         </div>
     </section>
 </div>
+<script src="{{ asset('js/enfant-billets.js') }}?v=1" defer></script>
 {% endblock %}

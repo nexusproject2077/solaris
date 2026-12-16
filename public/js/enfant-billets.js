@@ -1,50 +1,49 @@
+
 (() => {
     'use strict';
-    const form = document.getElementById('kt-form');
-    if (!form) return;
-    const plans = {day:['Billet journée',39],season:['Pass saison',99],family:['Pass famille',119],group:['Pass groupe',31],fast:['Fast Pass + billet journée',19],stay:['Pass séjour',65],night:['Pass nocturne',25]};
-    const extras = {parking:['Parking',8],fast:['Fast Pass',19],meal:['Restauration',16],vip:['Expérience VIP',59]};
-    const plan = document.getElementById('kt-plan');
-    const adults = document.getElementById('kt-adults');
-    const children = document.getElementById('kt-children');
-    const choices = [...form.querySelectorAll('input[name="options[]"]')];
-    const euros = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
-    const set = (id,v) => { document.getElementById(id).textContent = v; };
-    function update() {
-        const a = Number(adults.value), c = Number(children.value), count = a + c, p = plan.value;
-        const date = form.querySelector('input[name="visit_date"]:checked');
-        const valid = adults.checkValidity() && children.checkValidity() && Number.isInteger(a) && Number.isInteger(c);
-        const error = !valid ? 'Vérifie les quantités (1 à 30 adultes et 0 à 30 enfants).' :
-            p === 'family' && (a !== 2 || c !== 2) ? 'Le pass famille nécessite exactement 2 adultes et 2 enfants.' :
-            p === 'group' && count < 10 ? 'Le pass groupe nécessite au moins 10 visiteurs.' : !date ? 'Choisis une date.' : '';
-        const totalBase = p === 'day' ? a*39+c*29 : p === 'family' ? 119 : p === 'fast' ? a*39+c*29+count*19 : count*plans[p][1];
-        let total = totalBase;
-        const list = document.getElementById('kt-summary-options');
-        list.replaceChildren();
-        choices.forEach(input => {
-            if (input.value === 'fast') { input.disabled = p === 'fast'; if (input.disabled) input.checked = false; }
-            if (!input.checked || input.disabled) return;
-            const [label, price] = extras[input.value], amount = price*(input.value === 'parking' ? 1 : count);
-            total += amount;
-            const li = document.createElement('li'); li.textContent = label+' · '+euros(amount); list.append(li);
-        });
-        document.querySelectorAll('[data-kt-card]').forEach(card => card.classList.toggle('is-selected',card.dataset.ktCard===p));
-        document.querySelectorAll('[data-kt-select]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.ktSelect===p)));
-        set('kt-summary-plan',plans[p][0]); set('kt-summary-adults',adults.value); set('kt-summary-children',children.value);
-        if(date) set('kt-summary-date',new Intl.DateTimeFormat('fr-FR',{dateStyle:'full',timeZone:'UTC'}).format(new Date(date.value+'T12:00:00Z')));
-        set('kt-total',error ? '—' : euros(total)); set('kt-validation',error);
-        document.getElementById('kt-submit').disabled = !!error;
+    const page=document.querySelector('[data-kt-page]');
+    if(!page)return;
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if('IntersectionObserver' in window && typeof Element.prototype.animate==='function'){
+        const observer=new IntersectionObserver(entries=>{
+            for(const entry of entries){
+                if(!entry.isIntersecting)continue;
+                observer.unobserve(entry.target);
+                if(motion.matches)continue;
+                const isCard=entry.target.classList.contains('kt-plan');
+                entry.target.animate([
+                    {transform:isCard?'translateY(24px) scale(.96)':'translateY(14px)',opacity:.78},
+                    {transform:isCard?'translateY(-5px) scale(1.012)':'translateY(-2px)',opacity:1,offset:.7},
+                    {transform:'none',opacity:1}
+                ],{duration:isCard?610:420,delay:isCard?(Array.from(entry.target.parentElement.children).indexOf(entry.target)%3)*75:0,easing:'cubic-bezier(.2,.7,.25,1)'});
+            }
+        },{threshold:.12});
+        page.querySelectorAll('[data-kt-reveal]').forEach(el=>observer.observe(el));
     }
-    function choose(id) {
-        plan.value = id;
-        if(id==='family'){adults.value=2;children.value=2;}
-        if(id==='group' && Number(adults.value)+Number(children.value)<10){adults.value=Math.max(1,10-Number(children.value));}
-        update();
+    const colors=['#FFDA50','#A7E5DF','#B6A0F4','#FFC0AE','#C4E3A8'];
+    function pop(target){
+        if(motion.matches)return;
+        const rect=target.getBoundingClientRect();
+        for(let i=0;i<12;i++){
+            const angle=2*Math.PI*i/12;
+            const distance=28+(i%3)*15;
+            const p=document.createElement('span');
+            p.className='kt-particle';
+            p.setAttribute('aria-hidden','true');
+            p.style.left=(rect.left+rect.width/2)+'px';
+            p.style.top=(rect.top+rect.height/2)+'px';
+            p.style.background=colors[i%colors.length];
+            p.style.borderRadius=i%2?'50%':'2px';
+            p.style.setProperty('--kt-x',Math.cos(angle)*distance+'px');
+            p.style.setProperty('--kt-y',Math.sin(angle)*distance+'px');
+            p.style.setProperty('--kt-r',(i*43)+'deg');
+            document.body.append(p);
+            setTimeout(()=>p.remove(),750);
+        }
     }
-    document.querySelectorAll('[data-kt-select]').forEach(button=>button.addEventListener('click',()=>{choose(button.dataset.ktSelect);document.getElementById('reservation-enfant').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
-    document.querySelectorAll('[data-kt-count]').forEach(button=>button.addEventListener('click',()=>{const input=document.getElementById('kt-'+button.dataset.ktCount);input.value=Math.max(Number(input.min),Math.min(Number(input.max),(Number(input.value)||0)+Number(button.dataset.step)));update();}));
-    plan.addEventListener('change',()=>choose(plan.value));
-    form.addEventListener('input',update);form.addEventListener('change',update);
-    update();
-    if(document.querySelector('.kt-message')) document.getElementById('reservation-enfant').scrollIntoView();
+    page.querySelectorAll('.kt-faq details').forEach(detail=>{
+        detail.addEventListener('toggle',()=>{if(detail.open)pop(detail.querySelector('.kt-faq-toggle'));});
+    });
+    const hero=page.querySelector('a[href="#preparer-visite"]');
+    hero?.addEventListener('click',()=>pop(hero));
 })();
