@@ -77,10 +77,8 @@
 .sg-footer .sg-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px}
 .sg-footer .solaris-logo{width:130px}
 .sg-footer strong{margin-left:auto;letter-spacing:.12em;font-size:12px}
-.sg-confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
-.sg-confetti i{position:absolute;top:44%;left:50%;width:10px;height:15px;animation:sg-fly 1.15s ease-out both}
-@keyframes sg-fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.sg-celebration{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647;display:block}
 @media(hover:hover) and (pointer:fine){.sg-answer:not(:disabled):hover,.sg-button:not(:disabled):hover{transform:translateY(-2px);box-shadow:var(--sg-shadow)}}
 @media(max-width:850px){.sg-main{grid-template-columns:1fr}.sg-aside{grid-template-columns:1fr 1fr}.sg-sun{width:62px;height:62px}.sg-header .sg-wrap{min-height:64px}}
 @media(max-width:540px){.sg-wrap{width:92%}.sg-hero{padding:24px 0}.sg-hero h1{font-size:32px}.sg-hero .sg-sun{display:none}.sg-main{gap:16px;padding-block:20px}.sg-aside{grid-template-columns:1fr}.sg-answers{grid-template-columns:1fr}.sg-answer{min-height:76px;flex-direction:row;justify-content:flex-start;padding:12px;gap:12px;text-align:left}.sg-answer-icon{width:46px;height:46px}.sg-answer-key{margin-left:auto}.sg-question-icon{width:48px;height:48px}.sg-question{padding:12px;gap:10px}.sg-board-head{flex-wrap:wrap}.sg-footer strong{margin-left:0}.sg-back{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.sg-site *{transition:none!important}.sg-confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.sg-site *{transition:none!important}.sg-celebration{display:none}}

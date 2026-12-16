@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/solaris-games.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/solaris-games.css') }}?v=2">
 {% endblock %}
 {% block body %}
 <div class="sg-site {{ child ? 'sg-child' : 'sg-adult' }} sg-{{ game }}" data-sg-game="{{ game }}" data-sg-child="{{ child ? '1' : '0' }}" data-family-active="{{ child ? family.active|default('') : '' }}" data-badge-url="{{ path('app_family_action') }}" data-badge-token="{{ child ? csrf_token('family_notebook') : '' }}">
@@ -39,5 +39,5 @@
     </main>
     <footer class="sg-footer"><div class="sg-wrap"><a href="{{ path('app_home') }}" aria-label="Solaris, accueil">{{ brand.logo(child,true) }}</a><span>{{ child ? 'Les défis de Solaris · Carnet des petits héros' : 'Solaris · Les légendes au soleil' }}</span><strong>DÉFI 0{{ {maze:1,gods:2,animals:3}[game] }} / 03</strong></div></footer>
 </div>
-<script src="{{ asset('js/solaris-games.js') }}?v=1" defer></script>
+<script src="{{ asset('js/solaris-games.js') }}?v=2" defer></script>
 {% endblock %}
