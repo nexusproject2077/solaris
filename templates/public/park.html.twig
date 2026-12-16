@@ -68,14 +68,12 @@
             <section id="jeux-adulte" class="solaris-quest-section" aria-labelledby="solaris-quest-section-title">
                 <p class="eyebrow">Les défis de Solaris</p>
                 <h2 id="solaris-quest-section-title">À vous de jouer</h2>
-                <article class="card solaris-quest-card">
-                    <span class="badge">Quête 01</span>
-                    <h3>Le Labyrinthe du Minotaure</h3>
-                    <p>Retrouvez la sortie en suivant le fil d’Ariane.</p>
-                    <button class="btn-cart" type="button" data-solaris-quest>Relever le défi →</button>
-                </article>
-                <noscript><p>Activez JavaScript pour jouer au défi.</p></noscript>
+                <div class="adult-game-grid">
+                    {% for game in [{id:'maze',title:'Le Labyrinthe du Minotaure',text:'Retrouvez la sortie en suivant le fil d’Ariane.'},{id:'gods',title:'Les Dieux de l’Olympe',text:'Associez les dieux grecs à leurs symboles.'},{id:'animals',title:'Les Animaux mythologiques',text:'Identifiez les créatures des légendes grecques.'}] %}
+                    <article class="card solaris-quest-card"><span class="badge">Défi 0{{ loop.index }}</span><h3>{{ game.title }}</h3><p>{{ game.text }}</p><a class="btn-cart" href="{{ path('app_game', {game:game.id}) }}">Relever le défi →</a></article>
+                    {% endfor %}
+                </div>
             </section>
     </div>
-    {% include 'public/_quest_minotaure.html.twig' %}
+    <style>.adult-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.adult-game-grid .solaris-quest-card{max-width:none;display:flex;flex-direction:column;align-items:flex-start}.adult-game-grid .btn-cart{margin-top:auto}@media(max-width:800px){.adult-game-grid{grid-template-columns:1fr}}</style>
 {% endblock %}

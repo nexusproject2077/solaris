@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% import 'public/_logo.html.twig' as brand %}
+{% set titles = {maze:'Le Labyrinthe du Minotaure',gods:'Les Dieux de l’Olympe',animals:'Les Animaux mythologiques'} %}
+{% set intros = child ? {maze:'Aide Thésée à sortir ! Avance de case en case et garde un œil sur le fil doré.',gods:'Retrouve l’objet de chaque dieu. À toi de jouer !',animals:'Lis la devinette et retrouve la créature qui se cache derrière.'} : {maze:'Suivez le fil d’Ariane pour traverser les couloirs de Cnossos et atteindre la sortie.',gods:'Reliez chaque dieu grec à l’objet qui le représente.',animals:'Identifiez les créatures grecques à partir de leurs légendes.'} %}
+{% set back = path('app_park') ~ (child ? '#jeux-enfant' : '#jeux-adulte') %}
+{% block title %}{{ titles[game] }} | Solaris{% endblock %}
+{% block stylesheets %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/solaris-games.css') }}?v=1">
+{% endblock %}
+{% block body %}
+<div class="sg-site {{ child ? 'sg-child' : 'sg-adult' }} sg-{{ game }}" data-sg-game="{{ game }}" data-sg-child="{{ child ? '1' : '0' }}" data-family-active="{{ child ? family.active|default('') : '' }}" data-badge-url="{{ path('app_family_action') }}" data-badge-token="{{ child ? csrf_token('family_notebook') : '' }}">
+    <header class="sg-header"><div class="sg-wrap"><a href="{{ path('app_home') }}" aria-label="Solaris, accueil">{{ brand.logo(child) }}</a><a class="sg-back" href="{{ back }}">← {{ child ? 'Retour aux défis' : 'Retour aux mini-jeux' }}</a></div></header>
+    <section class="sg-hero"><div class="sg-wrap"><div><h1>{{ titles[game] }}</h1><p>{{ intros[game] }}</p></div><div class="sg-sun" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 2v8m0 44v8M2 32h8m44 0h8M11 11l6 6m30 30 6 6m0-42-6 6M17 47l-6 6M21 5l3 7m16 40 3 7M5 21l7 3m40 16 7 3M43 5l-3 7M24 52l-3 7M5 43l7-3m40-16 7-3"/><circle cx="32" cy="32" r="18" fill="currentColor"/><path d="M17 32q15-16 30 0-15 16-30 0Z" fill="#FFF3DC" stroke="none"/><circle cx="32" cy="32" r="6" fill="currentColor" stroke="none"/></g></svg></div></div></section>
+    {% if not child %}<div class="sg-frieze" aria-hidden="true"></div>{% endif %}
+    <main class="sg-wrap sg-main">
+        <section class="sg-card sg-board" aria-labelledby="sg-board-title">
+            <div class="sg-board-head"><h2 id="sg-board-title">{{ game == 'maze' ? (child ? 'Trouve la sortie !' : 'Le fil d’Ariane') : (game == 'gods' ? (child ? 'Le bon symbole' : 'Associez le dieu à son symbole') : (child ? 'Qui suis-je ?' : 'Reconnaissez la créature')) }}</h2><span class="sg-tag" id="sg-count">{{ game == 'maze' ? 'ENTRÉE → SORTIE' : 'QUESTION 1 / 3' }}</span></div>
+            {% if game == 'maze' %}
+                <div class="sg-maze-frame"><svg id="sg-maze" viewBox="0 0 650 390" role="img" aria-label="Labyrinthe, fil doré et sortie"></svg></div>
+                <div class="sg-legend"><span>● {{ child ? 'Toi' : 'Position actuelle' }}</span><span>··· {{ child ? 'Ton chemin' : 'Fil d’Ariane' }}</span><span>✓ {{ child ? 'La sortie' : 'Sortie' }}</span></div>
+            {% else %}
+                <div class="sg-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="sg-question"><span class="sg-question-icon" id="sg-question-icon"></span><div><p id="sg-topic" class="sg-topic"></p><h3 id="sg-question"></h3></div></div>
+                <div class="sg-answers" id="sg-answers" role="group" aria-label="Choix de réponse"></div>
+            {% endif %}
+            <p id="sg-status" class="sg-status" role="status" aria-live="polite"></p>
+            <div class="sg-win" id="sg-win" hidden><h2 tabindex="-1" id="sg-win-title"></h2><p id="sg-win-copy"></p><p id="sg-badge" role="status"></p><div class="sg-win-actions"><button type="button" class="sg-button" id="sg-replay">Rejouer</button><a class="sg-button sg-secondary" href="{{ back }}">Retour aux défis →</a>{% if child %}<a class="sg-button sg-secondary" href="{{ path('app_family') }}">Mon carnet</a>{% endif %}</div></div>
+            <noscript><p>Activez JavaScript pour jouer à ce défi.</p></noscript>
+        </section>
+        <aside class="sg-aside">
+            <section class="sg-card sg-help"><h2>{{ child ? 'Coup de pouce' : 'Comment jouer ?' }}</h2><p>{{ game == 'maze' ? (child ? 'Utilise les flèches pour avancer.' : 'Déplacez le pion d’une case avec les flèches.') : (child ? 'Choisis une carte, puis valide ta réponse.' : 'Sélectionnez une carte puis validez votre réponse.') }}</p>
+            {% if game == 'maze' %}<div class="sg-directions" role="group" aria-label="Déplacements"><button type="button" class="sg-button sg-up" data-move="up" aria-label="Monter">↑</button><button type="button" class="sg-button" data-move="left" aria-label="Aller à gauche">←</button><button type="button" class="sg-button" data-move="down" aria-label="Descendre">↓</button><button type="button" class="sg-button" data-move="right" aria-label="Aller à droite">→</button></div><button type="button" class="sg-button sg-secondary sg-wide" id="sg-reset">{{ child ? 'Repartir au début' : 'Recommencer' }}</button>
+            {% else %}<button type="button" class="sg-button sg-wide" id="sg-validate" disabled>Valider ma réponse</button>{% endif %}</section>
+            <section class="sg-card sg-hint"><h3>☀ {{ child ? 'Un petit indice' : 'Indice mythologique' }}</h3><p id="sg-hint">{{ game == 'maze' ? (child ? 'Un mur te bloque ? Recule d’une case et essaie un autre chemin !' : 'En cas d’impasse, revenez au dernier croisement. Le fil marque le chemin déjà parcouru.') : '' }}</p></section>
+        </aside>
+    </main>
+    <footer class="sg-footer"><div class="sg-wrap"><a href="{{ path('app_home') }}" aria-label="Solaris, accueil">{{ brand.logo(child,true) }}</a><span>{{ child ? 'Les défis de Solaris · Carnet des petits héros' : 'Solaris · Les légendes au soleil' }}</span><strong>DÉFI 0{{ {maze:1,gods:2,animals:3}[game] }} / 03</strong></div></footer>
+</div>
+<script src="{{ asset('js/solaris-games.js') }}?v=1" defer></script>
+{% endblock %}

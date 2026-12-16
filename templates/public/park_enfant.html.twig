@@ -155,16 +155,12 @@
                     <h3>{{ game.title }}</h3><p>{{ game.text }}</p>
                     {% set earned = family.active and family.profiles[family.active] is defined and game.id in family.profiles[family.active].badges %}
                     <p class="kp-game-badge{{ earned ? ' is-earned' : '' }}" data-kp-earned="{{ game.id }}">{{ earned ? '★ Badge gagné !' : '☆ Badge à gagner' }}</p>
-                    <button class="kid-button" type="button" {% if game.id == 'maze' %}data-solaris-quest{% else %}data-kp-game="{{ game.id }}"{% endif %}>{{ art.symbol('game') }} Jouer ! <span aria-hidden="true">→</span></button>
+                    <a class="kid-button" href="{{ path('app_game', {game:game.id}) }}">{{ art.symbol('game') }} Jouer ! <span aria-hidden="true">→</span></a>
                 </article>
                 {% endfor %}
             </div>
             <noscript><p>Active JavaScript pour jouer aux mini-jeux.</p></noscript>
-            <dialog class="kp-dialog" id="kp-game-dialog" aria-labelledby="kp-game-title">
-                <div class="kp-dialog-head"><h2 id="kp-game-title"></h2><form method="dialog"><button class="kp-chip" aria-label="Fermer le jeu">Fermer ×</button></form></div>
-                <div id="kp-game-body"></div>
-                <p id="kp-game-status" role="status" aria-live="polite"></p>
-            </dialog>
+
         </div>
     </section>
 
@@ -243,9 +239,9 @@
     </section>
     <section class="kid-band kp-last-stop"><div class="kid-wrap kp-last-card"><span class="kp-last-sun" aria-hidden="true">{{ art.symbol('sun') }}</span><div><h2>Prêt pour la suite, héros ?</h2><p>Retrouve tes envies et partage ton carnet avec ta famille.</p></div><a class="kid-button" href="{{ path('app_family') }}">Mon carnet →</a></div></section>
 </div>
-{% include 'public/_quest_minotaure.html.twig' %}
+
 {% endblock %}
 {% block javascripts %}
-<script src="{{ asset('js/enfant-parc.js') }}?v=2" defer></script>
+<script src="{{ asset('js/enfant-parc.js') }}?v=3" defer></script>
 <script src="{{ asset('js/famille.js') }}?v=2" defer></script>
 {% endblock %}
