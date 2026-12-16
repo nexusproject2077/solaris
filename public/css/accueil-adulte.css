@@ -27,7 +27,7 @@
     transition: transform .2s ease,background-color .2s ease;
 }
 .adult-home-hero .hero-cta-group .btn-jaune, .adult-home .adult-home-button { color: #382015; background: var(--or-vif); }
-.adult-home-hero .hero-cta-group .btn-terre { color: #FFF9EF; background: var(--terre); }
+.adult-home-hero .hero-cta-group .btn-terre { color: #FFFFFF; background: var(--terre-fonce); }
 .adult-home-hero .hero-cta-group .btn-terre:hover { background: var(--terre-fonce); }
 .adult-home .adult-home-button:hover { background: #ECA600; transform: translateY(-2px); }
 .adult-home { color: #4A2511; background: var(--sable); }

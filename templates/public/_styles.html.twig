@@ -1663,4 +1663,13 @@
         .nav-links a.nav-reserve:hover { color:#382015; background:#FFD46A; }
         .nav-links a:focus-visible, main :focus-visible { outline:3px solid #76503A; outline-offset:3px; }
         @media(max-width:420px) { .nav-links a { padding-inline:.35em; font-size:12px; } .nav-links a.active-pill { padding-inline:.65em; } }
+        {% if mode == 'monument' %}
+        .nav-links a:not(.active-pill):not(.nav-reserve) { color:#FFFFFF; }
+        .nav-links a:not(.active-pill):not(.nav-reserve):hover { color:#FFFFFF; text-decoration:underline; }
+        main .section-mondes h2, main .section-mondes .intro, main .section-mondes .arche-card h3, main .section-mondes .arche-card p,
+        main .section-moments h2, main .section-moments .intro, main .public-content h2, main .public-content .card .price, main .public-page-heading h1 { color:#A64C30; }
+        .public-footer { color:#FFFFFF; }
+        .moment-link { background:#A64C30; color:#FFFFFF; }
+        .moment-content h3, .moment-content p { text-shadow:0 1px 5px #000; }
+        {% endif %}
     </style>

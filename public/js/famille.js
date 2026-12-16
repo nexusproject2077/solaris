@@ -36,7 +36,7 @@
             note.textContent = message;
         };
         if (!strip.dataset.familyActive) { announce('Crée ton carnet pour collectionner tes badges !'); return; }
-        const data = new FormData(); data.set('_token',strip.dataset.badgeToken); data.set('action','badge'); data.set('item',event.detail);
+        const data = new FormData(); data.set('_token',strip.dataset.badgeToken); data.set('action','badge'); data.set('profile',strip.dataset.familyActive); data.set('item',event.detail);
         try { const result = await send(strip.dataset.badgeUrl,data); announce('★ Badge enregistré : '+result.badge+' !'); }
         catch { announce('Impossible d’enregistrer le badge. Réessaie plus tard.'); }
     });

@@ -13,7 +13,7 @@
             <p>{{ experience.description }}</p>
             <p>{{ experience.presentation }}</p>
             <div class="experience-links">
-                <a class="btn-cart" href="{{ path('app_tickets') }}">Découvrir les billets</a>
+                <a class="btn-cart" href="{{ path('app_tickets') }}">{{ mode == 'explorateur' ? 'Préparer ma visite' : 'Découvrir les billets' }}</a>
                 <a class="btn-cart" href="{{ path('app_park') }}">Toutes les attractions</a>
             </div>
         </section>

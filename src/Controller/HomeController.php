@@ -20,7 +20,7 @@ final class HomeController extends AbstractController
         'pegase' => [
             'titre' => 'Le vol de Pégase',
             'description' => 'Survolez les temples grecs à bord d’un char ailé.',
-            'zone' => 'Le Mont Olympe',
+            'zone' => 'L’Olympe',
             'type' => 'Attraction à sensations',
             'theme' => 'pegase',
             'image' => 'images/hero-solaris.png',
@@ -29,7 +29,7 @@ final class HomeController extends AbstractController
         'nil' => [
             'titre' => 'L’Odyssée du Nil',
             'description' => 'Embarquez sur le fleuve sacré et traversez les portes des temples de Râ.',
-            'zone' => 'La Vallée du Nil',
+            'zone' => 'Le Royaume de Poséidon',
             'type' => 'Attraction familiale',
             'theme' => 'nil',
             'image' => 'images/odyssee-nil.webp',
@@ -38,7 +38,7 @@ final class HomeController extends AbstractController
         'neptune' => [
             'titre' => 'Les Bouées de Neptune',
             'description' => 'Suivez le courant en bouées, entre cascades et vestiges romains.',
-            'zone' => 'Les Eaux de Neptune',
+            'zone' => 'Le Royaume de Poséidon',
             'type' => 'Attraction aquatique',
             'theme' => 'neptune',
             'image' => 'images/bouees-neptune.webp',
@@ -47,12 +47,22 @@ final class HomeController extends AbstractController
     ];
 
     #[Route('/', name: 'app_home', methods: ['GET'])]
-    public function index(Request $request, ZoneRepository $zoneRepository): Response
+    public function index(Request $request, ZoneRepository $zoneRepository, \App\Service\ParkCatalog $catalog): Response
     {
         $page = $this->page($request, 'home', 'Accueil');
 
         if ($page['mode'] === 'explorateur') {
-            return $this->render('home/enfant.html.twig', $page);
+            $worlds = $catalog->worlds();
+            $featured = [];
+            $ids = ['foudre','colere','jugement'];
+            foreach ($worlds as &$world) {
+                $world['attractions'] = array_column($world['items'], 'title');
+                foreach ($world['items'] as $item) {
+                    if (in_array($item['id'], $ids, true)) $featured[] = array_replace($item, ['id'=>$world['id'], 'image'=>$world['image'], 'type'=>\App\Service\ParkCatalog::TYPES[$item['type']]]);
+                }
+            }
+            unset($world);
+            return $this->render('home/enfant.html.twig', $page + ['worlds'=>$worlds, 'featured'=>$featured]);
         }
 
         return $this->render('home/index.html.twig', $page + [

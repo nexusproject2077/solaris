@@ -92,7 +92,7 @@
                         {% if family.active and family.profiles[family.active] is defined %}
                             {% set saved = item.id in family.profiles[family.active].favorites %}
                             <form method="post" action="{{ path('app_family_action') }}" data-family-favorite>
-                                <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="item" value="{{ item.id }}"><input type="hidden" name="back" value="park">
+                                <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="item" value="{{ item.id }}"><input type="hidden" name="profile" value="{{ family.active }}"><input type="hidden" name="back" value="park">
                                 <button class="family-favorite" aria-pressed="{{ saved ? 'true' : 'false' }}" type="submit"><span aria-hidden="true">{{ saved ? '♥' : '♡' }}</span> <span data-favorite-label>{{ saved ? 'Dans mon carnet' : 'Ajouter à mon carnet' }}</span></button>
                             </form>
                         {% else %}<a class="family-favorite" href="{{ path('app_family') }}">♡ Ajouter à mon carnet</a>{% endif %}

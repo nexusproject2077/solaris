@@ -1,17 +1,6 @@
 {% extends 'public/layout.html.twig' %}
 {% import 'public/_logo.html.twig' as solaris %}
 {% set tickets = path('app_tickets') %}
-{% set worlds = [
-    {id: 'olympe', numero: '01', label: 'Royaume des dieux', title: 'L’Olympe', text: 'Monte jusqu’aux temples de Zeus et défie les nuages !', image: 'olympe.webp', attractions: ['La Foudre de Zeus', 'Les Ailes d’Hermès', 'Les Légendes de l’Olympe']},
-    {id: 'poseidon', numero: '02', label: 'Océans et monde marin', title: 'Le Royaume de Poséidon', text: 'Prêt à faire des vagues ? Plonge au royaume du dieu des mers !', image: 'poseidon.webp', attractions: ['La Colère de Poséidon', 'Les Cascades de l’Olympe', 'Le Bassin d’Amphitrite', 'Le Voyage des Nymphes']},
-    {id: 'hades', numero: '03', label: 'Monde souterrain', title: 'Les Enfers d’Hadès', text: 'Oseras-tu traverser les grottes du royaume souterrain ?', image: 'hades.webp', attractions: ['Le Jugement d’Hadès', 'Le Labyrinthe du Minotaure', 'L’Odyssée des Dieux']},
-    {id: 'apollon', numero: '04', label: 'Beauté et harmonie', title: 'Les Jardins d’Apollon', text: 'Suis le soleil : train, grande roue et chevaux ailés t’attendent !', image: 'apollon.webp', attractions: ['L’Express de l’Olympe', 'Le Char d’Hélios', 'Les Apprentis Centaures', 'Le Carrousel de Pégase']}
-] %}
-{% set featured = [
-    {id: 'olympe', image: 'olympe.webp', type: 'Sensations fortes', title: 'La Foudre de Zeus', text: 'Un grand coaster lancé à travers les temples, entre virages serrés et descentes vertigineuses.', height: 140},
-    {id: 'poseidon', image: 'poseidon.webp', type: 'Aquatique', title: 'La Colère de Poséidon', text: 'De grands toboggans avec des descentes rapides, des virages et des bassins de réception.', height: 120},
-    {id: 'hades', image: 'hades.webp', type: 'Sensations fortes', title: 'Le Jugement d’Hadès', text: 'Une tour de chute qui vous propulse en hauteur avant de vous précipiter vers les Enfers.', height: 130}
-] %}
 {% set categories = [
     {title: 'Sensations fortes', text: 'Des montées, des chutes et des virages.', links: [{id: 'olympe', title: 'La Foudre de Zeus'}, {id: 'hades', title: 'Le Jugement d’Hadès'}]},
     {title: 'Attractions familiales', text: 'Des aventures à partager, même avec les plus petits.', links: [{id: 'apollon', title: 'Les Jardins d’Apollon'}, {id: 'olympe', title: 'Les Ailes d’Hermès'}]},
@@ -38,7 +27,7 @@
                         <p>Enfile tes sandales ! Zeus, Poséidon, Hadès et Apollon t’attendent pour une aventure pleine de défis.</p>
                         <div class="kid-actions">
                             <a class="kid-button" href="{{ path('app_park') }}#mondes-enfant">Explorer les mondes <span aria-hidden="true">→</span></a>
-                            <a class="kid-button kid-button-white" href="{{ tickets }}">Préparer ma visite</a>
+                            <a class="kid-button kid-button-white" href="{{ path('app_family') }}">Mon carnet de héros</a>
                         </div>
                     </div>
                     <div class="kid-picture kid-hero-picture">
@@ -87,7 +76,7 @@
                             <span class="kid-tag kid-tag--{{ item.id }}">{{ item.type }}</span>
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>
-                            <strong class="kid-height">À partir de {{ item.height }} cm*</strong>
+                            <strong class="kid-height">{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}Conditions à confirmer{% endif %}</strong>
                         </a>
                     {% endfor %}
                 </div>

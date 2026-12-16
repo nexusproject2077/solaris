@@ -64,13 +64,13 @@ final class FamilyController extends AbstractController
             }
         } elseif ($action === 'select' && isset($state['profiles'][$request->request->getString('profile')])) {
             $state['active'] = $request->request->getString('profile');
-        } elseif ($action === 'toggle' && $child && isset($state['profiles'][$active], $items[$item])) {
+        } elseif ($action === 'toggle' && $child && $request->request->getString('profile') === $active && isset($state['profiles'][$active], $items[$item])) {
             $favorites = $state['profiles'][$active]['favorites'];
             $state['profiles'][$active]['favorites'] = in_array($item, $favorites, true)
                 ? array_values(array_diff($favorites, [$item])) : [...$favorites, $item];
             $state['plan'] = [];
                 $state['planSaved'] = false;
-        } elseif ($action === 'badge' && $child && isset($state['profiles'][$active], FamilyNotebook::BADGES[$item])) {
+        } elseif ($action === 'badge' && $child && $request->request->getString('profile') === $active && isset($state['profiles'][$active], FamilyNotebook::BADGES[$item])) {
             $state['profiles'][$active]['badges'] = array_values(array_unique([...$state['profiles'][$active]['badges'], $item]));
         } elseif ($action === 'plan' && !$child) {
             $summary = FamilyNotebook::summarize($state, $items);
