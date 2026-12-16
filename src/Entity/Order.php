@@ -32,6 +32,9 @@ class Order
     #[ORM\Column(length: 50)]
     private ?string $statut = null;
 
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $familyPlan = null;
+
     #[ORM\ManyToOne(inversedBy: 'orders')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
@@ -109,6 +112,17 @@ class Order
     {
         $this->statut = $statut;
 
+        return $this;
+    }
+
+    public function getFamilyPlan(): ?array
+    {
+        return $this->familyPlan;
+    }
+
+    public function setFamilyPlan(?array $familyPlan): static
+    {
+        $this->familyPlan = $familyPlan;
         return $this;
     }
 

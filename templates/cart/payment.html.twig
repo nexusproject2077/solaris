@@ -20,6 +20,7 @@
                 <li><span>{{ item.quantite }} × {{ item.product.nom }}</span><strong>{{ (item.quantite * item.product.prix)|number_format(2, ',', ' ') }} €</strong></li>
             {% endfor %}
         </ul>
+        {% if family_plan %}<section><h3>Programme familial</h3><ul>{% for step in family_plan %}<li>{{ step.world }} · {{ step.title }}{% if step.check %} (conditions à vérifier){% endif %}</li>{% endfor %}</ul><a href="{{ path('app_family') }}">Modifier le programme</a></section>{% endif %}
         <p class="checkout-total">Total <strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
         <a class="checkout-button checkout-secondary" href="{{ path('app_cart') }}">Modifier ma sélection</a>
     </aside>

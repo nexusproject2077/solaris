@@ -17,6 +17,9 @@ class Attraction
     #[ORM\Column(length: 150)]
     private ?string $nom = null;
 
+    #[ORM\Column(length: 60, nullable: true, unique: true)]
+    private ?string $publicSlug = null;
+
     #[ORM\Column(type: Types::TEXT)]
     private ?string $descriptionEnfant = null;
 
@@ -42,6 +45,17 @@ class Attraction
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getPublicSlug(): ?string
+    {
+        return $this->publicSlug;
+    }
+
+    public function setPublicSlug(?string $publicSlug): static
+    {
+        $this->publicSlug = $publicSlug;
+        return $this;
     }
 
     public function getNom(): ?string

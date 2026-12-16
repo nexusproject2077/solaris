@@ -56,7 +56,7 @@ final class CartController extends AbstractController
 
     #[Route('/paiement', name: 'app_cart_payment', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
-    public function payment(Request $request, ProductRepository $products): Response
+    public function payment(Request $request, ProductRepository $products, \App\Service\FamilyNotebook $notebook, \App\Service\ParkCatalog $catalog): Response
     {
         if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
             return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
@@ -68,6 +68,7 @@ final class CartController extends AbstractController
         }
 
         return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif de votre réservation') + $data + [
+            'family_plan' => $notebook->snapshot($request->getSession(), $catalog->items()),
             'source' => 'cart',
             'visit' => [],
             'completed' => false,
@@ -80,7 +81,7 @@ final class CartController extends AbstractController
         return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/ajouter/{id}', name: 'app_cart_add')]
+    #[Route('/ajouter/{id}', name: 'app_cart_add', methods: ['POST'])]
     public function add(Product $product, Request $request): Response
     {
         if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
@@ -91,7 +92,19 @@ final class CartController extends AbstractController
         $panier = $session->get('panier', []);
         $id = $product->getId();
 
-        $panier[$id] = ($panier[$id] ?? 0) + 1;
+        if (!$this->isCsrfTokenValid('cart_add'.$id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Jeton invalide.');
+        }
+        if (!in_array($product->getCategorie(), ['billet', 'pass'], true)) {
+            return $this->redirectToRoute('app_tickets');
+        }
+        $quantity = filter_var($request->request->getString('quantity', '1'), FILTER_VALIDATE_INT, ['options'=>['min_range'=>1,'max_range'=>20]]);
+        $newQuantity = ($panier[$id] ?? 0) + ($quantity ?: 0);
+        if (!$quantity || $newQuantity > 20 || ($product->getStock() !== null && $newQuantity > $product->getStock())) {
+            $this->addFlash('payment_error', 'Quantité indisponible. Vérifiez le stock ou choisissez moins de billets.');
+            return $this->redirectToRoute('app_cart');
+        }
+        $panier[$id] = $newQuantity;
         $session->set('panier', $panier);
 
         $this->addFlash('success', $product->getNom() . ' a été ajouté à votre panier !');
@@ -99,7 +112,7 @@ final class CartController extends AbstractController
         return $this->redirectToRoute('app_cart');
     }
 
-    #[Route('/supprimer/{id}', name: 'app_cart_remove')]
+    #[Route('/supprimer/{id}', name: 'app_cart_remove', methods: ['POST'])]
     public function remove(Product $product, Request $request): Response
     {
         if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
@@ -110,6 +123,9 @@ final class CartController extends AbstractController
         $panier = $session->get('panier', []);
         $id = $product->getId();
 
+        if (!$this->isCsrfTokenValid('cart_remove'.$id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Jeton invalide.');
+        }
         if (!empty($panier[$id])) {
             unset($panier[$id]);
         }
@@ -124,7 +140,9 @@ final class CartController extends AbstractController
     public function checkout(
         Request $request,
         ProductRepository $productRepository,
-        EntityManagerInterface $em
+        EntityManagerInterface $em,
+        \App\Service\FamilyNotebook $notebook,
+        \App\Service\ParkCatalog $catalog
     ): Response {
         if ($request->getSession()->get('parcours_mode', 'monument') === 'explorateur') {
             return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
@@ -156,10 +174,18 @@ final class CartController extends AbstractController
         $order->setUser($this->getUser());
         $order->setReference('SOL-' . strtoupper(bin2hex(random_bytes(8))));
         $order->setCreatedAt(new \DateTimeImmutable());
-        $order->setStatut('Payée (Simulée)');
+        $order->setStatut('Enregistrée');
+        $order->setFamilyPlan($notebook->snapshot($session, $catalog->items()));
         $order->setDateVisite($date);
 
         $total = $data['total'];
+        foreach ($data['items'] as $entry) {
+            $product = $entry['product'];
+            if (!in_array($product->getCategorie(), ['billet', 'pass'], true) || $entry['quantite'] > 20 || ($product->getStock() !== null && $entry['quantite'] > $product->getStock())) {
+                $this->addFlash('payment_error', 'Un billet n’est plus disponible dans cette quantité. Modifiez votre panier.');
+                return $this->redirectToRoute('app_cart');
+            }
+        }
         foreach ($data['items'] as $entry) {
             $item = new OrderItem();
             $item->setCommande($order);

@@ -10,12 +10,25 @@ final class FamilyNotebook
 
     public function get(SessionInterface $session): array
     {
-        return $session->get(self::KEY, ['active' => null, 'profiles' => [], 'plan' => []]);
+        return $session->get(self::KEY, ['active' => null, 'profiles' => [], 'plan' => [], 'planSaved' => false]);
     }
 
     public function save(SessionInterface $session, array $state): void
     {
         $session->set(self::KEY, $state);
+    }
+
+    public function snapshot(SessionInterface $session, array $items): array
+    {
+        $state = $this->get($session);
+        $summary = self::summarize($state, $items);
+        $result = [];
+        foreach ($state['plan'] as $id) {
+            if (isset($summary[$id]) && $summary[$id]['status'] !== 'blocked') {
+                $result[] = ['title' => $summary[$id]['title'], 'world' => $summary[$id]['world'], 'check' => $summary[$id]['status'] === 'unknown'];
+            }
+        }
+        return $result;
     }
 
     public static function summarize(array $state, array $items): array

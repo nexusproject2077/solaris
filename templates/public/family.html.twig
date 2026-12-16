@@ -57,7 +57,7 @@
             <section class="family-card"><h2>Construire votre visite commune</h2><p>Les envies partagées sont prioritaires. Les seuils de taille sont indicatifs et ne garantissent pas l’accès.</p>
                 <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('plan') }}
                     {% for id, item in summary %}<div class="family-plan-row">
-                        <input type="checkbox" id="plan-{{ id }}" name="choices[]" value="{{ id }}" {% if item.status == 'blocked' %}disabled{% elseif id in family.plan or (not family.plan and item.common and item.status == 'ok') %}checked{% endif %}>
+                        <input type="checkbox" id="plan-{{ id }}" name="choices[]" value="{{ id }}" {% if item.status == 'blocked' %}disabled{% elseif id in family.plan or (not family.planSaved|default(false) and item.common and item.status == 'ok') %}checked{% endif %}>
                         <div><label for="plan-{{ id }}"><strong>{{ item.title }}</strong></label><p>{{ item.world }} · {{ item.common ? 'Envie partagée par tous' : 'Envie de ' ~ item.wanted|join(', ') }}</p>
                         {% if item.status == 'blocked' %}<p class="family-warning">Seuil non atteint : {{ item.blocked|join(', ') }}. Prévoir une autre activité commune ou des groupes accompagnés.</p>{% elseif item.status == 'unknown' %}<p class="family-warning">Conditions à vérifier pour {{ item.unknown|join(', ') }}.</p>{% else %}<p class="family-ok">Seuil indicatif atteint par tous.</p>{% endif %}</div>
                     </div>{% else %}<p>Les envies des enfants apparaîtront ici.</p>{% endfor %}

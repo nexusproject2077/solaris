@@ -13,28 +13,55 @@ final class ParkCatalog
     ];
     public const TYPES = ['fort' => 'Sensations fortes', 'famille' => 'Familial', 'eau' => 'Aquatique', 'spectacle' => 'Spectacle'];
 
-    public function __construct(private AttractionRepository $attractions) {}
+    public function __construct(private AttractionRepository $attractions, private \App\Repository\ZoneRepository $zones) {}
+
+    public static function defaults(): array
+    {
+        return self::WORLDS;
+    }
 
     public function worlds(): array
     {
         $worlds = self::WORLDS;
-        $records = [];
-        foreach ($this->attractions->findAll() as $record) {
-            $records[$this->normalize($record->getNom() ?? '')] = $record;
+        $indices = [];
+        $defaults = [];
+        $zoneIds = [];
+        foreach ($worlds as $i => $world) {
+            $indices[$this->normalize($world['title'])] = $i;
+            foreach ($world['items'] as $item) $defaults[$item['id']] = $item;
         }
+        foreach ($this->zones->findAll() as $zone) {
+            $name = $this->normalize($zone->getNom() ?? '');
+            if (isset($indices[$name])) $zoneIds[$zone->getId()] = $indices[$name];
+        }
+        if (count(array_unique($zoneIds)) !== count($worlds)) return $worlds;
+        foreach ($worlds as &$world) $world['items'] = [];
+        unset($world);
+
+        foreach ($this->attractions->findBy([], ['id' => 'ASC']) as $record) {
+            $zoneId = $record->getZone()?->getId();
+            if (!isset($zoneIds[$zoneId])) continue;
+            $slug = $record->getPublicSlug() ?: 'db-'.$record->getId();
+            $default = $defaults[$slug] ?? [];
+            $level = $this->normalize($record->getNiveauSensations() ?? '');
+            $type = match ($level) {
+                'sensations fortes', 'fort' => 'fort',
+                'aquatique', 'eau' => 'eau',
+                'spectacle' => 'spectacle',
+                default => 'famille',
+            };
+            $item = [
+                'id' => $slug, 'title' => $record->getNom(),
+                'type' => $type, 'icon' => $default['icon'] ?? 'star',
+                'text' => $record->getDescriptionEnfant(), 'adultText' => $record->getDescriptionAdulte(),
+                'wait' => $record->getTempsAttente(), 'photo' => $record->getImage(),
+            ];
+            if ($record->getTailleMin() > 0) $item['height'] = $record->getTailleMin();
+            $worlds[$zoneIds[$zoneId]]['items'][] = $item;
+        }
+        $order = array_flip(array_keys($defaults));
         foreach ($worlds as &$world) {
-            foreach ($world['items'] as &$item) {
-                $record = $records[$this->normalize($item['title'])] ?? null;
-                if ($record && $this->normalize($record->getZone()?->getNom() ?? '') === $this->normalize($world['title'])) {
-                    $item['text'] = $record->getDescriptionEnfant() ?: $item['text'];
-                    $item['adultText'] = $record->getDescriptionAdulte() ?: $item['text'];
-                    if ($record->getTailleMin() > 0) $item['height'] = $record->getTailleMin();
-                    else unset($item['height']);
-                    $item['wait'] = $record->getTempsAttente();
-                    $item['photo'] = $record->getImage();
-                }
-            }
-            unset($item);
+            usort($world['items'], static fn($a,$b) => ($order[$a['id']] ?? PHP_INT_MAX) <=> ($order[$b['id']] ?? PHP_INT_MAX));
         }
         unset($world);
         return $worlds;

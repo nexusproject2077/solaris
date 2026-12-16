@@ -10,7 +10,7 @@
         <section class="checkout-card"><h2>Vos articles</h2>
             <ul class="checkout-cart-items">
                 {% for item in items %}
-                    <li><div><strong>{{ item.product.nom }}</strong><p>{{ item.quantite }} × {{ item.product.prix|number_format(2, ',', ' ') }} €</p><a class="checkout-remove" href="{{ path('app_cart_remove', {id:item.product.id}) }}">Retirer</a></div><strong>{{ (item.product.prix * item.quantite)|number_format(2, ',', ' ') }} €</strong></li>
+                    <li><div><strong>{{ item.product.nom }}</strong><p>{{ item.quantite }} × {{ item.product.prix|number_format(2, ',', ' ') }} €</p><form method="post" action="{{ path('app_cart_remove', {id:item.product.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('cart_remove' ~ item.product.id) }}"><button type="submit" class="checkout-remove" style="border:0;background:transparent;cursor:pointer;padding:0">Retirer</button></form></div><strong>{{ (item.product.prix * item.quantite)|number_format(2, ',', ' ') }} €</strong></li>
                 {% endfor %}
             </ul>
         </section>

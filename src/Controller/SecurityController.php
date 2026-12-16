@@ -56,7 +56,7 @@ class SecurityController extends AbstractController
         $points = 0;
         $history = [];
         foreach ($orders as $order) {
-            $earned = $order->getStatut() === 'Payée (Simulée)' ? max(0, (int) floor($order->getTotal())) : 0;
+            $earned = in_array($order->getStatut(), ['Payée (Simulée)', 'Enregistrée'], true) ? max(0, (int) floor($order->getTotal())) : 0;
             $points += $earned;
             $history[] = ['order' => $order, 'points' => $earned];
         }

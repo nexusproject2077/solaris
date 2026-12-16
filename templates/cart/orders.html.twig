@@ -11,6 +11,7 @@
                     <h2>Commande {{ order.reference }}</h2>
                     <p>{{ order.statut == 'Payée (Simulée)' ? 'Enregistrée — sans débit' : order.statut }} · {{ order.createdAt|date('d/m/Y à H:i') }}{% if order.dateVisite %} · Visite le {{ order.dateVisite|date('d/m/Y') }}{% endif %}</p>
                     <ul class="checkout-lines">{% for item in order.orderItems %}<li><span>{{ item.quantite }} × {{ item.product.nom }}</span><strong>{{ (item.quantite * item.prixUnitaire)|number_format(2, ',', ' ') }} €</strong></li>{% endfor %}</ul>
+                    {% if order.familyPlan %}<h3>Programme de visite</h3><ul>{% for step in order.familyPlan %}<li>{{ step.world }} · {{ step.title }}{% if step.check %} (conditions à vérifier){% endif %}</li>{% endfor %}</ul>{% endif %}
                     <p class="checkout-total">Total <strong>{{ order.total|number_format(2, ',', ' ') }} €</strong></p>
                 </article>
             {% endfor %}

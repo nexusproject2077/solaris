@@ -60,6 +60,7 @@ final class FamilyController extends AbstractController
                 $state['profiles'][$key]['height'] = $height;
                 $state['active'] = $key;
                 $state['plan'] = [];
+                $state['planSaved'] = false;
             }
         } elseif ($action === 'select' && isset($state['profiles'][$request->request->getString('profile')])) {
             $state['active'] = $request->request->getString('profile');
@@ -68,15 +69,18 @@ final class FamilyController extends AbstractController
             $state['profiles'][$active]['favorites'] = in_array($item, $favorites, true)
                 ? array_values(array_diff($favorites, [$item])) : [...$favorites, $item];
             $state['plan'] = [];
+                $state['planSaved'] = false;
         } elseif ($action === 'badge' && $child && isset($state['profiles'][$active], FamilyNotebook::BADGES[$item])) {
             $state['profiles'][$active]['badges'] = array_values(array_unique([...$state['profiles'][$active]['badges'], $item]));
         } elseif ($action === 'plan' && !$child) {
             $summary = FamilyNotebook::summarize($state, $items);
             $state['plan'] = array_values(array_unique(array_filter($request->request->all('choices'), static fn($id) => is_string($id) && isset($summary[$id]) && $summary[$id]['status'] !== 'blocked')));
+            $state['planSaved'] = true;
         } elseif ($action === 'delete' && !$child && isset($state['profiles'][$request->request->getString('profile')])) {
             unset($state['profiles'][$request->request->getString('profile')]);
             if (!isset($state['profiles'][$state['active']])) $state['active'] = array_key_first($state['profiles']);
             $state['plan'] = [];
+                $state['planSaved'] = false;
         } elseif ($action === 'clear' && !$child) {
             $session->remove(FamilyNotebook::KEY);
             $state = $notebook->get($session);
