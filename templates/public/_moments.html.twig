@@ -9,7 +9,7 @@
                     <article class="moment-card moment-card--{{ moment.theme }}">
                         <div class="moment-visual" aria-hidden="true"{% if moment.theme in ['nil', 'neptune'] and moment.image %} style="--moment-photo: url('{{ asset(moment.image) }}')"{% endif %}>
                             {% if moment.image and moment.theme not in ['nil', 'neptune'] %}
-                                <img src="{{ asset(moment.image) }}" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset(moment.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: moment.image} only %} alt="" loading="lazy" decoding="async">
                             {% endif %}
                         </div>
                         <div class="moment-content">

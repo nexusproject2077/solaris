@@ -2,14 +2,15 @@
 {% import '_icons.html.twig' as icons %}
 {% set types = {'fort':'Sensations fortes','famille':'Familial','eau':'Aquatique','spectacle':'Spectacle'} %}
 {% set descriptions = {olympe:'Des temples monumentaux, des statues et des attractions qui défient le ciel.',poseidon:'Cascades, bassins et temples engloutis composent ce royaume aquatique.',hades:'Franchissez les grottes et les roches d’un royaume mystérieux.',apollon:'Jardins, statues et colonnades : une promenade dédiée au dieu des arts et de la lumière.'} %}
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/adulte-parc.css') }}?v=1">{% endblock %}
+{% set experience_routes = { 'vol-pegase': 'pegase', 'odyssee-nil': 'nil', 'bouees-neptune': 'neptune' } %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/adulte-parc.css') }}?v=2">{% endblock %}
 {% block public_hero %}
 <section class="ap-hero" aria-labelledby="ap-title">
-    <img class="ap-hero-image" src="{{ asset(park_hero) }}" alt="" fetchpriority="high">
+    <img class="ap-hero-image" src="{{ asset(park_hero) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: park_hero} only %} alt="{{ park_hero == 'images/hero-solaris.webp' ? 'Train du Vol de Pégase devant des temples et des statues antiques' : 'Vue panoramique du parc Solaris et de ses décors mythologiques' }}" fetchpriority="high">
     <div class="ap-wrap ap-hero-copy">
         <p class="ap-kicker">Solaris / Le parc</p>
         <h1 id="ap-title">Là où les mythes<br>prennent vie</h1>
-        <p>Au cœur de quatre royaumes inspirés des légendes grecques, vivez une aventure entre temples antiques, attractions, spectacles et expériences aquatiques.</p>
+        <p>Au cœur de quatre royaumes grecs, partez sur les traces des mythes de la Méditerranée antique, de l’Olympe aux temples du Nil.</p>
         <a class="ap-button" href="#mondes">Découvrir le parc →</a>
         <a class="ap-button ap-button-outline" href="{{ path('app_tickets') }}">Préparer votre visite</a>
     </div>
@@ -25,19 +26,19 @@
         <section id="mondes" class="ap-worlds">
             <p class="ap-kicker">Explorez Solaris</p>
             <h2>Quatre mondes et leurs attractions</h2>
-            <p>De la foudre de Zeus aux jardins d’Apollon, quatre façons de vivre les légendes grecques.</p>
+            <p>De la foudre de Zeus aux jardins d’Apollon, quatre royaumes grecs. Les eaux de Poséidon ouvrent aussi le passage vers les légendes de Rome et d’Égypte.</p>
             <div id="attractions">
                 {% for world in worlds %}
                     <section class="ap-world ap-world-{{ world.id }}" id="monde-{{ world.id }}">
                         <div class="ap-world-heading" id="attractions-{{ world.id }}" data-ap-reveal>
-                            {% if world.artwork %}<div class="ap-world-art"><img src="{{ asset(world.artwork) }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
+                            {% if world.artwork %}<div class="ap-world-art"><img src="{{ asset(world.artwork) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: world.artwork} only %} alt="" loading="lazy" decoding="async"></div>{% endif %}
                             <div class="ap-world-copy"><h3>{{ world.title }}</h3><p>{{ descriptions[world.id]|default(world.text) }}</p><span>{{ world.items|length }} attractions et expériences</span><i aria-hidden="true"></i></div>
                         </div>
                         <div class="ap-banners">
                         {% for item in world.items %}
                             <article id="attraction-{{ item.id }}" class="ap-ride {{ loop.index is odd ? 'ap-ride-right' : 'ap-ride-left' }}" data-ap-reveal>
                                 <div class="ap-ride-visual">
-                                    {% if item.parkPhoto %}<img src="{{ asset(item.parkPhoto) }}" alt="" loading="lazy" decoding="async">{% elseif world.artwork %}<img class="ap-ambient" src="{{ asset(world.artwork) }}" alt="" loading="lazy" decoding="async">{% endif %}
+                                    {% if item.parkPhoto %}<img src="{{ asset(item.parkPhoto) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: item.parkPhoto} only %} alt="" loading="lazy" decoding="async">{% elseif world.artwork %}<img class="ap-ambient" src="{{ asset(world.artwork) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: world.artwork} only %} alt="" loading="lazy" decoding="async">{% endif %}
                                 </div>
                                 <div class="ap-ride-copy">
                                     <h3>{{ item.title }}</h3><p>{{ item.adultText|default(item.text) }}</p>
@@ -45,6 +46,7 @@
                                     <p class="ap-meta">{{ icons.taille() }} {% if item.height is defined %}À partir de {{ item.height }} cm{% else %}Conditions d’accès à confirmer{% endif %}</p>
                                     {% if item.wait|default(null) is not null %}<p class="ap-meta">Attente indicative : {{ item.wait }} min</p>{% endif %}
                                     {% if not item.parkPhoto and world.artwork %}<small class="ap-illustration">Illustration du royaume</small>{% endif %}
+                                    {% if experience_routes[item.id] is defined %}<a class="ap-button" href="{{ path('app_park_experience', {slug: experience_routes[item.id]}) }}" aria-label="Voir la fiche : {{ item.title }}">Voir la fiche →</a>{% endif %}
                                 </div>
                             </article>
                         {% endfor %}
@@ -58,7 +60,7 @@
             {% for world in worlds %}{% for item in world.items %}{% if item.id == 'legendes' %}{% set show = item %}{% endif %}{% endfor %}{% endfor %}
             {% if show %}
                 <div class="ap-show-art" data-ap-reveal>
-                    {% if show.parkPhoto %}<img src="{{ asset(show.parkPhoto) }}" alt="Illustration du spectacle Les Légendes de l’Olympe" loading="lazy">{% else %}<div class="ap-show-placeholder">{{ icons.soleil(64) }}<span>Les Légendes de l’Olympe</span></div>{% endif %}
+                    {% if show.parkPhoto %}<img src="{{ asset(show.parkPhoto) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: show.parkPhoto} only %} alt="Illustration du spectacle Les Légendes de l’Olympe" loading="lazy">{% else %}<div class="ap-show-placeholder">{{ icons.soleil(64) }}<span>Les Légendes de l’Olympe</span></div>{% endif %}
                 </div>
                 <div><p class="ap-kicker">Le spectacle</p><h2>{{ show.title }}</h2><p>{{ show.adultText|default(show.text) }}</p><a class="ap-button" href="{{ path('app_creneaux_list') }}">Voir les spectacles →</a></div>
             {% endif %}

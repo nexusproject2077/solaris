@@ -4,6 +4,9 @@
 {% set intros = child ? {maze:'Aide Thésée à sortir ! Avance de case en case et garde un œil sur le fil doré.',gods:'Retrouve l’objet de chaque dieu. À toi de jouer !',animals:'Lis la devinette et retrouve la créature qui se cache derrière.'} : {maze:'Suivez le fil d’Ariane pour traverser les couloirs de Cnossos et atteindre la sortie.',gods:'Reliez chaque dieu grec à l’objet qui le représente.',animals:'Identifiez les créatures grecques à partir de leurs légendes.'} %}
 {% set back = path('app_park') ~ (child ? '#jeux-enfant' : '#jeux-adulte') %}
 {% block title %}{{ titles[game] }} | Solaris{% endblock %}
+{% block seo %}
+    {% include 'public/_seo.html.twig' with {seo_title: block('title')|striptags|trim} %}
+{% endblock %}
 {% block fonts %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

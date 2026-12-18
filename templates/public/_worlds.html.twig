@@ -1,6 +1,6 @@
         <section class="section-mondes" id="mondes">
             <h2>Quatre mondes, un seul Soleil</h2>
-            <p class="intro">De la foudre de Zeus aux jardins d’Apollon, quatre façons de vivre les légendes grecques.</p>
+            <p class="intro">De la foudre de Zeus aux jardins d’Apollon, quatre royaumes grecs reliés par les mythes de la Méditerranée antique.</p>
             {% set mondes = [
                 {
                     nom: 'L’Olympe',
@@ -10,7 +10,7 @@
                 },
                 {
                     nom: 'Le Royaume de Poséidon',
-                    description: 'Cascades, bassins et temples engloutis composent ce royaume aquatique.',
+                    description: 'Cascades, bassins et temples engloutis composent ce royaume aquatique, porte ouverte sur les légendes de Rome et d’Égypte.',
                     artwork: 'poseidon-adulte.webp',
                     slug: 'poseidon'
                 },
@@ -40,9 +40,9 @@
                     <article class="arche-card" id="monde-{{ monde.slug }}">
                         <div class="arche-frame{{ hasExport ? ' arche-frame-export' : '' }}">
                             {% if hasExport %}
-                                <img src="{{ asset('images/' ~ monde.artwork) }}" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/' ~ monde.artwork) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/' ~ monde.artwork} only %} alt="" loading="lazy" decoding="async">
                             {% elseif imageMonde %}
-                                <img src="{{ asset(imageMonde) }}" alt="" loading="lazy">
+                                <img src="{{ asset(imageMonde) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: imageMonde} only %} alt="" loading="lazy">
                             {% endif %}
                         </div>
                         <h3>{{ monde.nom }}</h3>

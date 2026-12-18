@@ -1,21 +1,40 @@
 {% extends 'public/layout.html.twig' %}
-
+{% set child = mode == 'explorateur' %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/solaris-experience.css') }}?v=2">{% endblock %}
 {% block page_content %}
-    <section class="public-page-heading">
-        <p class="eyebrow">{{ experience.zone }}</p>
-        <h1>{{ experience.titre }}</h1>
-        <p>{{ experience.type }}</p>
-    </section>
-    <div class="container public-content">
-        <img class="experience-photo" src="{{ asset(experience.image) }}" alt="{{ experience.titre }}">
-        <section class="interactive-box">
-            <h2>Vivez l’aventure</h2>
-            <p>{{ experience.description }}</p>
-            <p>{{ experience.presentation }}</p>
-            <div class="experience-links">
-                <a class="btn-cart" href="{{ path('app_tickets') }}">{{ mode == 'explorateur' ? 'Préparer ma visite' : 'Découvrir les billets' }}</a>
-                <a class="btn-cart" href="{{ path('app_park') }}">Toutes les attractions</a>
+<article class="sx-experience sx-{{ experience.theme }} {{ child ? 'sx-child' : 'sx-adult' }}" aria-labelledby="sx-title">
+    <div class="sx-inner">
+        <a class="sx-back" href="{{ path('app_park') }}{{ experience.listed ? '#attraction-' ~ experience.ride_id : '' }}">← {{ child ? 'Retour aux aventures' : 'Retour aux attractions' }}</a>
+        <div class="sx-hero">
+            <div class="sx-copy">
+                <p class="sx-world">{{ experience.zone }}</p>
+                <h1 id="sx-title">{{ experience.titre }}</h1>
+                <p class="sx-type">{{ experience.category }}</p>
+                <p class="sx-intro">{{ child ? experience.kid_presentation : experience.presentation }}</p>
+                <a class="sx-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} <span aria-hidden="true">→</span></a>
             </div>
+            <figure class="sx-art">
+                <img src="{{ asset(experience.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: experience.image} only %} alt="{{ experience.image_alt }}" fetchpriority="high">
+            </figure>
+        </div>
+        <section class="sx-visit" aria-labelledby="sx-visit-title">
+            <h2 id="sx-visit-title">{{ child ? 'Avant ton aventure' : 'Préparer votre expérience' }}</h2>
+            <dl class="sx-facts">
+                <div><dt>Univers</dt><dd>{{ experience.zone }}</dd></div>
+                <div><dt>Type d’attraction</dt><dd>{{ experience.category }}</dd></div>
+                <div><dt>Taille minimale</dt><dd>{{ experience.height is not null ? experience.height ~ ' cm (indicatif)' : 'À confirmer' }}</dd></div>
+                <div><dt>{{ child ? 'Temps d’attente' : 'Attente indicative' }}</dt><dd>{{ experience.wait is not null ? experience.wait ~ ' min' : 'À confirmer' }}</dd></div>
+                <div><dt>Durée de l’expérience</dt><dd>À confirmer</dd></div>
+            </dl>
+            {% if not experience.listed %}<p class="sx-note" role="status">Cette expérience n’est pas actuellement renseignée dans le catalogue. Ses conditions restent à confirmer.</p>{% endif %}
+            <p class="sx-note">{{ child ? 'Les tailles et conditions sont indicatives. Vérifie avec un adulte avant de monter.' : 'Les tailles, durées et temps d’attente restent indicatifs dans ce projet. Les conditions d’accès définitives doivent être vérifiées.' }}</p>
+            <a class="sx-link" href="{{ path('app_park') }}#{{ child ? 'taille-enfant' : 'taille-adulte' }}">{{ child ? 'Vérifier ma taille' : 'Comparer les conditions d’accès' }} <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="sx-story" aria-labelledby="sx-story-title">
+            <h2 id="sx-story-title">{{ child ? 'Découvre la légende' : 'Au cœur de la légende' }}</h2>
+            <p>{{ child ? experience.kid_lore : experience.lore }}</p>
+            <a class="sx-link" href="{{ path('app_park') }}#{{ child ? 'mondes-enfant' : 'mondes' }}">{{ child ? 'Explorer les quatre mondes' : 'Découvrir les quatre royaumes' }} <span aria-hidden="true">→</span></a>
         </section>
     </div>
+</article>
 {% endblock %}

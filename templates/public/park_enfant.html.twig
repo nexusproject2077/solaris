@@ -2,6 +2,7 @@
 {% import _self as art %}
 {% set types = {'fort': 'Sensations fortes', 'famille': 'Familial', 'eau': 'Aquatique', 'spectacle': 'Spectacle'} %}
 
+{% set experience_routes = { 'vol-pegase': 'pegase', 'odyssee-nil': 'nil', 'bouees-neptune': 'neptune' } %}
 {% block title %}Le parc | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
@@ -36,14 +37,14 @@
             <div class="kp-hero-copy">
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Le carnet des petits héros</p>
                 <h1>Bienvenue, jeune héros !</h1>
-                <p>Enfile tes sandales ! Quatre mondes, des créatures mythologiques et des aventures t’attendent.</p>
+                <p>Enfile tes sandales ! Quatre royaumes grecs t’attendent. Avec Poséidon, voyage aussi vers les légendes de Rome et d’Égypte.</p>
                 <div class="kid-actions">
                     <a class="kid-button kp-hero-primary" href="#attractions-enfant">C’est parti ! <span aria-hidden="true">→</span></a>
                     <a class="kid-button kid-button-white" href="{{ path('app_family') }}">{{ art.symbol('book') }} Mon carnet</a>
                 </div>
                 <p class="kp-hero-challenge">4 mondes à explorer · 3 mini-jeux à réussir</p>
             </div>
-            <div class="kid-picture kp-world-picture kp-hero-illustration"><img src="{{ asset('images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')) }}?v=2" alt="{{ park_panorama ? 'Panorama illustré des quatre mondes de Solaris' : 'Un jeune héros sur Pégase' }}" fetchpriority="high"></div>
+            <div class="kid-picture kp-world-picture kp-hero-illustration"><img src="{{ asset('images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')) }}?v=2" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')} only %} alt="{{ park_panorama ? 'Panorama illustré des quatre mondes de Solaris' : 'Un jeune héros sur Pégase' }}" fetchpriority="high"></div>
         </div>
     </section>
     <nav class="kp-quick-nav" aria-label="Explorer le parc">
@@ -80,14 +81,14 @@
                         <h2>{{ world.title }}</h2>
                         <p>{{ world.text }}</p>
                     </div>
-                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}?v=2" alt="" loading="lazy" decoding="async"></div>
+                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}?v=2" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)} only %} alt="" loading="lazy" decoding="async"></div>
                 </div>
                 <div class="kp-attraction-grid">
                     {% for item in world.items %}
                     <article class="kid-card kp-attraction" id="attraction-{{ item.id }}">
                         {% if item.id in attraction_artworks %}
                             <div class="kp-attraction-export">
-                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}?v=3" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}?v=3" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/attractions/' ~ item.id ~ '.webp'} only %} alt="" loading="lazy" decoding="async">
                             </div>
                         {% else %}
                         <div class="kp-attraction-art" aria-hidden="true">
@@ -109,6 +110,7 @@
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>
                             <p class="kp-restriction">{{ art.symbol('ruler') }} <span>{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}À vérifier avec un adulte{% endif %}</span></p>
+                            {% if experience_routes[item.id] is defined %}<a class="kid-go" href="{{ path('app_park_experience', {slug: experience_routes[item.id]}) }}" aria-label="Découvrir {{ item.title }}">Découvrir l’aventure →</a>{% endif %}
                         </div>
                         {% if family.active and family.profiles[family.active] is defined %}
                             {% set saved = item.id in family.profiles[family.active].favorites %}
@@ -128,7 +130,7 @@
 
     <section class="kid-band kp-show" id="spectacle-enfant">
         <div class="kid-wrap kp-intro-grid">
-            <div class="kid-picture kp-world-picture"><img src="{{ 'legendes' in attraction_artworks ? asset('images/enfant/attractions/legendes.webp') : asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=3" alt="Illustration du spectacle des Légendes de l’Olympe" loading="lazy"></div>
+            <div class="kid-picture kp-world-picture"><img src="{{ 'legendes' in attraction_artworks ? asset('images/enfant/attractions/legendes.webp') : asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=3" {% include 'public/_image_dimensions.html.twig' with {image_path: 'legendes' in attraction_artworks ? 'images/enfant/attractions/legendes.webp' : 'images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')} only %} alt="Illustration du spectacle des Légendes de l’Olympe" loading="lazy"></div>
             <div>
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Place au spectacle !</p>
                 <h2>Les Légendes de l’Olympe</h2>

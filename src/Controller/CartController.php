@@ -27,6 +27,7 @@ final class CartController extends AbstractController
 
         return $this->render('cart/index.html.twig', $this->page($request, 'Mon panier') + $data + [
             'visit' => [],
+            'visit_date' => \App\Service\VisitDate::parse((string) $request->getSession()->get('solaris_visit_wish', '')),
         ]);
     }
 
@@ -67,11 +68,18 @@ final class CartController extends AbstractController
             return $this->redirectToRoute('app_cart');
         }
 
+        $visitDate = (string) $request->getSession()->get('solaris_visit_wish', '');
+        if (!\App\Service\VisitDate::parse($visitDate)) {
+            $this->addFlash('ticket_selection_error', 'Choisissez la date et les billets avant de continuer.');
+            return $this->redirectToRoute('app_tickets');
+        }
+
         return $this->render('cart/payment.html.twig', $this->page($request, 'Récapitulatif de votre réservation') + $data + [
             'family_plan' => $notebook->snapshot($request->getSession(), $catalog->items()),
             'source' => 'cart',
             'visit' => [],
             'completed' => false,
+            'visit_date' => $visitDate,
         ]);
     }
 
@@ -89,6 +97,10 @@ final class CartController extends AbstractController
         }
 
         $session = $request->getSession();
+        if (!\App\Service\VisitDate::parse((string) $session->get('solaris_visit_wish', ''))) {
+            $this->addFlash('ticket_selection_error', 'Choisissez la date et les billets ensemble.');
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+        }
         $panier = $session->get('panier', []);
         $id = $product->getId();
 
@@ -160,11 +172,10 @@ final class CartController extends AbstractController
         }
 
         $dateVisite = $request->request->getString('date_visite');
-        $timezone = new \DateTimeZone('Europe/Paris');
-        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $dateVisite, $timezone);
-        if (!$date || $date->format('Y-m-d') !== $dateVisite || $date < new \DateTimeImmutable('today', $timezone)) {
-            $this->addFlash('payment_error', 'Choisissez une date de visite valide et non passée.');
-            return $this->redirectToRoute('app_cart_payment', [], Response::HTTP_SEE_OTHER);
+        $date = \App\Service\VisitDate::parse($dateVisite);
+        if (!$date || $dateVisite !== $session->get('solaris_visit_wish', '')) {
+            $this->addFlash('ticket_selection_error', 'Vérifiez votre date et vos billets avant de finaliser.');
+            return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
         }
 
         $plan = $notebook->snapshot($session, $catalog->items());

@@ -13,22 +13,21 @@ final class VisitWishController extends AbstractController
     public function save(Request $request): Response
     {
         $session = $request->getSession();
-        $child = $session->get('parcours_mode', 'monument') === 'explorateur';
+        if ($session->get('parcours_mode', 'monument') !== 'explorateur') {
+            return $this->redirect($this->generateUrl('app_tickets').'#calendrier-visite', 303);
+        }
         if (!$this->isCsrfTokenValid('solaris_visit_wish', $request->request->getString('_token'))) {
             $this->addFlash('visit_date_error', 'Session expirée. Actualisez la page et réessayez.');
         } elseif ($request->request->getString('clear') === '1') {
-            $session->remove('solaris_visit_wish');
+            $session->remove('solaris_child_visit_wish');
             $this->addFlash('visit_date_success', 'Date souhaitée effacée.');
         } else {
             $value = $request->request->getString('visit_date');
-            $zone = new \DateTimeZone('Europe/Paris');
-            $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value, $zone);
-            $today = new \DateTimeImmutable('today', $zone);
-            if (!$date || $date->format('Y-m-d') !== $value || $date < $today || $date > $today->modify('+2 years')) {
+            if (!\App\Service\VisitDate::parse($value)) {
                 $this->addFlash('visit_date_error', 'Choisissez une date valide entre aujourd’hui et les deux prochaines années.');
             } else {
-                $session->set('solaris_visit_wish', $value);
-                $this->addFlash('visit_date_success', $child ? 'Bravo ! Ta date est gardée pour ta famille.' : 'Votre date souhaitée a été enregistrée.');
+                $session->set('solaris_child_visit_wish', $value);
+                $this->addFlash('visit_date_success', 'Bravo ! Ta date souhaitée est gardée pour ta famille. Aucun billet n’est réservé.');
             }
         }
         return $this->redirect($this->generateUrl('app_tickets').'#calendrier-visite', 303);

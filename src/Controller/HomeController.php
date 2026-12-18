@@ -23,8 +23,13 @@ final class HomeController extends AbstractController
             'zone' => 'L’Olympe',
             'type' => 'Attraction à sensations',
             'theme' => 'pegase',
-            'image' => 'images/hero-solaris.webp',
-            'presentation' => 'Traversez un décor de temples antiques et laissez-vous emporter par la légende de Pégase.',
+            'image' => 'images/vol-pegase-experience.webp',
+            'presentation' => 'Au-dessus des colonnes de l’Olympe, embarquez à bord d’un char ailé. Le ciel et les temples dessinent le parcours de cette aventure à sensations.',
+            'lore' => 'Dans les récits grecs, Pégase est le cheval ailé de la mythologie. À Solaris, son vol devient la porte d’entrée vers le domaine de Zeus.',
+            'kid_presentation' => 'Prends ton envol sur un char ailé au-dessus des temples de Zeus !',
+            'kid_lore' => 'Pégase est un cheval ailé des légendes grecques. Suis-le dans le ciel de l’Olympe !',
+            'image_alt' => 'Un train de montagnes russes orné de chevaux ailés franchit une courbe entre les colonnes de l’Olympe',
+            'ride_id' => 'vol-pegase',
         ],
         'nil' => [
             'titre' => 'L’Odyssée du Nil',
@@ -33,7 +38,12 @@ final class HomeController extends AbstractController
             'type' => 'Attraction familiale',
             'theme' => 'nil',
             'image' => 'images/odyssee-nil.webp',
-            'presentation' => 'Un voyage au fil de l’eau, entre palmiers, statues monumentales et architecture égyptienne.',
+            'presentation' => 'Embarquez sur le fleuve sacré : au fil de l’eau, les palmiers laissent place aux statues monumentales et aux portes des temples. Une aventure à partager en famille.',
+            'lore' => 'Dans le royaume de Poséidon, les eaux de la Méditerranée relient les mythes entre eux. Ce passage vers le Nil rend hommage à Râ et aux récits de l’Égypte antique.',
+            'kid_presentation' => 'Embarque avec ta famille et découvre les temples et statues du Nil !',
+            'kid_lore' => 'Poséidon t’ouvre un chemin vers l’Égypte et le dieu du soleil Râ.',
+            'image_alt' => 'Une famille traverse le Nil à bord d’une embarcation dorée devant les temples égyptiens',
+            'ride_id' => 'odyssee-nil',
         ],
         'neptune' => [
             'titre' => 'Les Bouées de Neptune',
@@ -42,9 +52,20 @@ final class HomeController extends AbstractController
             'type' => 'Attraction aquatique',
             'theme' => 'neptune',
             'image' => 'images/bouees-neptune.webp',
-            'presentation' => 'Partagez une aventure aquatique au milieu des rapides et des cascades dans un décor antique.',
+            'presentation' => 'Laissez-vous porter par le courant en bouée, entre rapides, cascades et vestiges antiques. Une parenthèse aquatique au cœur du royaume marin.',
+            'lore' => 'Neptune, figure romaine des eaux, répond au Poséidon grec. Dans Solaris, leurs légendes se rencontrent au fil du même royaume marin.',
+            'kid_presentation' => 'Monte dans une bouée et suis le courant entre les cascades et les ruines !',
+            'kid_lore' => 'Neptune est le dieu des eaux dans les légendes romaines. Découvre son univers dans le royaume de Poséidon !',
+            'image_alt' => 'Des visiteurs sur une grande bouée descendent les rapides au milieu des vestiges et cascades',
+            'ride_id' => 'bouees-neptune',
         ],
     ];
+
+    #[Route('/images/hero-solaris.png', name: 'app_legacy_hero', methods: ['GET', 'HEAD'])]
+    public function legacyHero(): Response
+    {
+        return $this->redirect('/images/hero-solaris.webp', 301);
+    }
 
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(Request $request, ZoneRepository $zoneRepository, \App\Service\ParkCatalog $catalog): Response
@@ -116,7 +137,7 @@ final class HomeController extends AbstractController
             return is_file($publicDirectory.$image) ? $image : null;
         };
         $existing = [
-            'vol-pegase' => 'images/hero-solaris.webp',
+            'vol-pegase' => 'images/vol-pegase-experience.webp',
             'odyssee-nil' => 'images/odyssee-nil.webp',
             'bouees-neptune' => 'images/bouees-neptune.webp',
         ];
@@ -167,27 +188,104 @@ final class HomeController extends AbstractController
     }
 
     #[Route('/le-parc/experience/{slug}', name: 'app_park_experience', requirements: ['slug' => 'pegase|nil|neptune'], methods: ['GET'])]
-    public function experience(string $slug, Request $request): Response
+    public function experience(string $slug, Request $request, \App\Service\ParkCatalog $catalog): Response
     {
         $experience = self::MOMENTS[$slug];
+        $item = $catalog->items()[$experience['ride_id']] ?? null;
+        $experience['height'] = $item['height'] ?? null;
+        $experience['wait'] = $item['wait'] ?? null;
+        $experience['listed'] = $item !== null;
+        $experience['zone'] = $item['world'] ?? $experience['zone'];
+        $experience['category'] = $item !== null ? (\App\Service\ParkCatalog::TYPES[$item['type']] ?? $experience['type']) : $experience['type'];
 
         return $this->render('public/experience.html.twig', $this->page($request, 'park', $experience['titre']) + [
             'experience' => $experience,
         ]);
     }
 
-    #[Route('/billets', name: 'app_tickets', methods: ['GET'])]
+    #[Route('/billets', name: 'app_tickets', methods: ['GET', 'POST'])]
     public function tickets(Request $request, ProductRepository $productRepository, \App\Service\FamilyNotebook $notebook): Response
     {
         $page = $this->page($request, 'tickets', 'Billets');
+        $session = $request->getSession();
 
         if ($page['mode'] === 'explorateur') {
-            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite', 'family' => $notebook->get($request->getSession())]));
+            if ($request->isMethod('POST')) {
+                return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+            }
+            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite', 'family' => $notebook->get($session)]));
+        }
+
+        $billets = $productRepository->findBy(['categorie' => ['billet', 'pass']]);
+        $date = (string) $session->get('solaris_visit_wish', '');
+        if (!\App\Service\VisitDate::parse($date)) {
+            $wish = (string) $session->get('solaris_child_visit_wish', '');
+            $date = \App\Service\VisitDate::parse($wish) ? $wish : '';
+        }
+        $quantities = $session->get('panier', []);
+        $error = null;
+
+        if ($request->isMethod('POST')) {
+            $submitted = $request->request->all();
+            $rawDate = $submitted['visit_date'] ?? '';
+            $date = is_string($rawDate) && \App\Service\VisitDate::parse($rawDate) ? $rawDate : '';
+            $rawQuantities = $submitted['quantities'] ?? [];
+            $quantities = [];
+            $selection = [];
+            $available = [];
+            foreach ($billets as $billet) {
+                $available[$billet->getId()] = $billet;
+            }
+
+            if (!$this->isCsrfTokenValid('solaris_ticket_selection', $request->request->getString('_token'))) {
+                $error = 'Votre session a expiré. Réessayez avec le formulaire actualisé.';
+            } elseif ($date === '') {
+                $error = 'Choisissez une date de visite valide entre aujourd’hui et les deux prochaines années.';
+            }
+
+            if (!is_array($rawQuantities)) {
+                $error ??= 'Vérifiez les quantités de billets.';
+            } else {
+                foreach ($rawQuantities as $id => $value) {
+                    if (!isset($available[$id]) || (!is_string($value) && !is_int($value))) {
+                        $error ??= 'Un billet sélectionné n’est pas valide.';
+                        continue;
+                    }
+                    $quantity = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 20]]);
+                    if ($quantity === false) {
+                        $error ??= 'La quantité doit être comprise entre 0 et 20 pour chaque billet.';
+                        continue;
+                    }
+                    $quantities[$id] = $quantity;
+                    $product = $available[$id];
+                    if ($quantity > 0) {
+                        if ($product->getStock() !== null && $quantity > $product->getStock()) {
+                            $error ??= 'Le stock d’un billet a changé. Vérifiez votre sélection.';
+                            continue;
+                        }
+                        $selection[$id] = $quantity;
+                    }
+                }
+            }
+
+            if (!$selection) {
+                $error ??= 'Sélectionnez au moins un billet ou un pass.';
+            }
+
+            if ($error === null) {
+                $session->set('panier', $selection);
+                $session->set('solaris_visit_wish', $date);
+                $this->addFlash('success', 'Votre date et vos billets ont été enregistrés dans le panier.');
+                return $this->redirectToRoute('app_cart', [], Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->render('public/tickets.html.twig', $page + [
-            'billets' => $productRepository->findBy(['categorie' => ['billet', 'pass']]),
-        ]);
+            'billets' => $billets,
+            'selection_date' => $date,
+            'selection_quantities' => $quantities,
+            'selection_error' => $error,
+        ], new Response('', $error === null ? Response::HTTP_OK : Response::HTTP_UNPROCESSABLE_ENTITY));
     }
 
     #[Route('/billets/simulation', name: 'app_child_ticket_simulation', methods: ['POST'])]
