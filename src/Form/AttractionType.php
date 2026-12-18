@@ -32,7 +32,7 @@ class AttractionType extends AbstractType
             // MoneyType affiche les euros, le modèle conserve les centimes entiers.
             ->add('supplementCents', MoneyType::class, [
                 'label' => 'Supplément indicatif par personne', 'currency' => 'EUR', 'divisor' => 100,
-                'scale' => 2, 'help' => '0 € = inclus dans le billet. Information simulée, aucune facturation dans le panier.',
+                'scale' => 2, 'help' => '0 € = inclus dans le billet. Tarif indicatif, non facturé dans le panier.',
                 'constraints' => [new Assert\NotNull(), new Assert\Range(min: 0, max: 99900)],
             ])
             ->add('image', null, ['required' => false, 'label' => 'Chemin de l’image existante'])
