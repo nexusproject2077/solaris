@@ -1,6 +1,6 @@
 <div class="grid">
     {% for item in products %}
-        <article class="card">
+        <article class="card solaris-ticket-card" data-ticket-card>
             {% if item.image %}
                 <div class="card-media"><img class="card-img" src="{{ asset(item.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: item.image} only %} alt="" loading="lazy" decoding="async"></div>
             {% endif %}
@@ -12,12 +12,14 @@
                 <span>Indisponible</span>
             {% else %}
                 {% set limit = item.stock is null ? 20 : min(item.stock, 20) %}
-                <form method="post" action="{{ path('app_cart_add', {id: item.id}) }}" class="ticket-quantity-form">
-                    <input type="hidden" name="_token" value="{{ csrf_token('cart_add' ~ item.id) }}">
-                    <label for="quantity-{{ item.id }}">Quantité (1 à {{ limit }})</label>
-                    <input id="quantity-{{ item.id }}" name="quantity" type="number" min="1" max="{{ limit }}" value="1" inputmode="numeric" required>
-                    <button class="btn-cart" type="submit" aria-label="Ajouter au panier : {{ item.nom }}">Ajouter au panier</button>
-                </form>
+                <div class="solaris-ticket-quantity">
+                    <label for="quantity-{{ item.id }}">Quantité (0 à {{ limit }})</label>
+                    <div class="solaris-ticket-stepper">
+                        <button type="button" class="solaris-ticket-step" data-ticket-step="-1" aria-label="Retirer un billet : {{ item.nom }}">−</button>
+                        <input id="quantity-{{ item.id }}" name="quantities[{{ item.id }}]" type="number" min="0" max="{{ limit }}" step="1" value="{{ quantities[item.id]|default(0) }}" inputmode="numeric" data-ticket-quantity data-price-cents="{{ (item.prix * 100)|round(0) }}" required>
+                        <button type="button" class="solaris-ticket-step" data-ticket-step="1" aria-label="Ajouter un billet : {{ item.nom }}">+</button>
+                    </div>
+                </div>
             {% endif %}
         </article>
     {% else %}

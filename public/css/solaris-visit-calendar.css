@@ -51,3 +51,29 @@
 .solaris-ticket-change:hover{text-decoration:underline}
 .solaris-ticket-change:focus-visible{outline:3px solid #76503a;outline-offset:3px}
 @media(max-width:600px){.solaris-ticket-heading{align-items:flex-start}}
+
+@media (scripting: enabled){.solaris-ticket-selection[data-awaiting-date]{display:none}}
+.solaris-ticket-selection[hidden],.solaris-ticket-selection [hidden]{display:none!important}
+.svc-ticket-link{font:700 15px/1.3 Poppins,sans-serif;color:var(--svc-ink);text-decoration:none}
+.svc-ticket-link:hover{text-decoration:underline}
+.solaris-ticket-card{transition:border-color .2s,box-shadow .2s}
+.solaris-ticket-card.is-selected{border-color:#a64c30;box-shadow:0 0 0 2px #a64c30}
+.solaris-ticket-quantity{display:grid;gap:8px;margin-top:auto;padding-top:12px}
+.solaris-ticket-quantity label{font-size:.87rem;font-weight:600}
+.solaris-ticket-stepper{display:flex;align-items:center;gap:8px}
+.solaris-ticket-stepper .solaris-ticket-step{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #a68d72;border-radius:9px;background:#ffb511;color:#542b20;font:700 22px/1 Poppins,sans-serif;cursor:pointer}
+.solaris-ticket-stepper .solaris-ticket-step:disabled{background:#f1e5ce;opacity:.65;cursor:not-allowed}
+.solaris-ticket-stepper input{width:72px;min-height:44px;border-radius:9px;text-align:center;padding:6px;appearance:textfield;-moz-appearance:textfield}
+.solaris-ticket-stepper input::-webkit-outer-spin-button,.solaris-ticket-stepper input::-webkit-inner-spin-button{appearance:none;margin:0}
+.solaris-ticket-review{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:26px 0;padding:clamp(18px,2.4vw,32px);border:1px solid #cdb997;border-radius:16px;background:#fffaf0;color:#542b20}
+.solaris-ticket-review p{margin:0;color:#542b20}
+.solaris-ticket-count{font-size:.88rem;font-weight:600}
+.solaris-ticket-total{font-size:clamp(15px,1.3vw,20px)}
+.solaris-ticket-total strong{display:block;font:400 clamp(30px,3vw,42px)/1.2 'Lilita One',sans-serif}
+.solaris-ticket-disclaimer{font-size:.82rem;margin-top:.7rem!important}
+.solaris-ticket-review .solaris-ticket-confirm{min-height:48px;cursor:pointer;border:none;font-weight:700}
+.solaris-ticket-review .solaris-ticket-confirm:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:600px){.solaris-ticket-review .solaris-ticket-confirm{width:100%}}
+@media(prefers-reduced-motion:reduce){.solaris-ticket-card{transition:none}}
+
+.svc-ticket-link[hidden],.solaris-ticket-selection[hidden],.solaris-ticket-selection [hidden]{display:none!important}

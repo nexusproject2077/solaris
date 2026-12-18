@@ -2,13 +2,10 @@
 {% import '_icons.html.twig' as icons %}
 
 {% block page_content %}
-    {% set today = 'now'|date('Y-m-d', 'Europe/Paris') %}
-    {% set visit_date = app.session.get('solaris_visit_wish', '') %}
-    {% if visit_date < today %}{% set visit_date = '' %}{% endif %}
     <section class="public-page-heading">
         <p class="eyebrow">Préparez votre visite</p>
         <h1>Billets et pass</h1>
-        <p>Choisissez d’abord votre date de visite, puis sélectionnez vos billets.</p>
+        <p>Choisissez votre date et les billets de votre famille avant d’enregistrer votre sélection.</p>
         <div class="experience-links">
             <a class="btn-cart" href="{{ path('app_family') }}">Préparer la visite familiale</a>
             <a class="btn-cart" href="{{ path('app_cart') }}">{{ icons.panier(18) }} Mon panier</a>
@@ -16,19 +13,30 @@
         </div>
     </section>
     <div class="container public-content">
-        {% include 'public/_visit_calendar.html.twig' with {calendar_child: false} %}
-        {% if visit_date %}
-            <section id="billetterie" class="solaris-ticket-selection" tabindex="-1" aria-labelledby="solaris-ticket-title">
+        {% if selection_error %}<p class="svc-feedback svc-error" role="alert">{{ selection_error }}</p>{% endif %}
+        {% for message in app.flashes('ticket_selection_error') %}<p class="svc-feedback svc-error" role="alert">{{ message }}</p>{% endfor %}
+        <form method="post" action="{{ path('app_tickets') }}" data-ticket-form>
+            <input type="hidden" name="_token" value="{{ csrf_token('solaris_ticket_selection') }}">
+            {% include 'public/_visit_calendar.html.twig' with {calendar_child: false} %}
+            <section id="billetterie" class="solaris-ticket-selection" tabindex="-1" aria-labelledby="solaris-ticket-title" data-ticket-section{% if not selection_date %} data-awaiting-date{% endif %}>
                 <div class="solaris-ticket-heading">
                     <div>
-                        <p class="solaris-ticket-date">Date de visite : <strong>{{ visit_date|date('d/m/Y', 'Europe/Paris') }}</strong></p>
+                        <p class="solaris-ticket-date">Date de visite : <strong data-ticket-date>{{ selection_date ? selection_date|date('d/m/Y', 'Europe/Paris') : 'À choisir' }}</strong></p>
                         <h2 id="solaris-ticket-title">{{ icons.billet(22) }} Choisissez vos billets</h2>
                     </div>
                     <a class="solaris-ticket-change" href="#calendrier-visite">Modifier la date</a>
                 </div>
-                {% include 'public/_products.html.twig' with {products: billets} %}
-                <p>Les sélections peuvent être enregistrées dans votre espace Solaris. Aucun montant ne sera débité et aucun billet réel ne sera émis.</p>
+                {% include 'public/_products.html.twig' with {products: billets, quantities: selection_quantities} %}
+                <div class="solaris-ticket-review">
+                    <div class="solaris-ticket-review-copy">
+                        <p class="solaris-ticket-count" data-ticket-count aria-live="polite">Sélectionnez vos quantités</p>
+                        <p class="solaris-ticket-total">Total indicatif <strong data-ticket-total>0,00 €</strong></p>
+                        <p class="solaris-ticket-disclaimer">Aucun montant ne sera débité et aucun billet réel ne sera émis.</p>
+                    </div>
+                    <button class="btn-cart solaris-ticket-confirm" type="submit" data-ticket-submit>Enregistrer ma sélection →</button>
+                </div>
+                <p class="svc-feedback svc-error" data-ticket-error role="alert" hidden></p>
             </section>
-        {% endif %}
+        </form>
     </div>
 {% endblock %}

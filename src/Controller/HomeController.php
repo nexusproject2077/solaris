@@ -203,18 +203,89 @@ final class HomeController extends AbstractController
         ]);
     }
 
-    #[Route('/billets', name: 'app_tickets', methods: ['GET'])]
+    #[Route('/billets', name: 'app_tickets', methods: ['GET', 'POST'])]
     public function tickets(Request $request, ProductRepository $productRepository, \App\Service\FamilyNotebook $notebook): Response
     {
         $page = $this->page($request, 'tickets', 'Billets');
+        $session = $request->getSession();
 
         if ($page['mode'] === 'explorateur') {
-            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite', 'family' => $notebook->get($request->getSession())]));
+            if ($request->isMethod('POST')) {
+                return $this->redirectToRoute('app_tickets', [], Response::HTTP_SEE_OTHER);
+            }
+            return $this->render('public/tickets_enfant.html.twig', array_replace($page, ['page_title' => 'Ma visite', 'family' => $notebook->get($session)]));
+        }
+
+        $billets = $productRepository->findBy(['categorie' => ['billet', 'pass']]);
+        $date = (string) $session->get('solaris_visit_wish', '');
+        if (!\App\Service\VisitDate::parse($date)) {
+            $wish = (string) $session->get('solaris_child_visit_wish', '');
+            $date = \App\Service\VisitDate::parse($wish) ? $wish : '';
+        }
+        $quantities = $session->get('panier', []);
+        $error = null;
+
+        if ($request->isMethod('POST')) {
+            $submitted = $request->request->all();
+            $rawDate = $submitted['visit_date'] ?? '';
+            $date = is_string($rawDate) && \App\Service\VisitDate::parse($rawDate) ? $rawDate : '';
+            $rawQuantities = $submitted['quantities'] ?? [];
+            $quantities = [];
+            $selection = [];
+            $available = [];
+            foreach ($billets as $billet) {
+                $available[$billet->getId()] = $billet;
+            }
+
+            if (!$this->isCsrfTokenValid('solaris_ticket_selection', $request->request->getString('_token'))) {
+                $error = 'Votre session a expiré. Réessayez avec le formulaire actualisé.';
+            } elseif ($date === '') {
+                $error = 'Choisissez une date de visite valide entre aujourd’hui et les deux prochaines années.';
+            }
+
+            if (!is_array($rawQuantities)) {
+                $error ??= 'Vérifiez les quantités de billets.';
+            } else {
+                foreach ($rawQuantities as $id => $value) {
+                    if (!isset($available[$id]) || (!is_string($value) && !is_int($value))) {
+                        $error ??= 'Un billet sélectionné n’est pas valide.';
+                        continue;
+                    }
+                    $quantity = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 20]]);
+                    if ($quantity === false) {
+                        $error ??= 'La quantité doit être comprise entre 0 et 20 pour chaque billet.';
+                        continue;
+                    }
+                    $quantities[$id] = $quantity;
+                    $product = $available[$id];
+                    if ($quantity > 0) {
+                        if ($product->getStock() !== null && $quantity > $product->getStock()) {
+                            $error ??= 'Le stock d’un billet a changé. Vérifiez votre sélection.';
+                            continue;
+                        }
+                        $selection[$id] = $quantity;
+                    }
+                }
+            }
+
+            if (!$selection) {
+                $error ??= 'Sélectionnez au moins un billet ou un pass.';
+            }
+
+            if ($error === null) {
+                $session->set('panier', $selection);
+                $session->set('solaris_visit_wish', $date);
+                $this->addFlash('success', 'Votre date et vos billets ont été enregistrés dans le panier.');
+                return $this->redirectToRoute('app_cart', [], Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->render('public/tickets.html.twig', $page + [
-            'billets' => $productRepository->findBy(['categorie' => ['billet', 'pass']]),
-        ]);
+            'billets' => $billets,
+            'selection_date' => $date,
+            'selection_quantities' => $quantities,
+            'selection_error' => $error,
+        ], new Response('', $error === null ? Response::HTTP_OK : Response::HTTP_UNPROCESSABLE_ENTITY));
     }
 
     #[Route('/billets/simulation', name: 'app_child_ticket_simulation', methods: ['POST'])]

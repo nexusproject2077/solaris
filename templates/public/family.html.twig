@@ -64,8 +64,8 @@
                     {% if summary %}<button class="family-button">Enregistrer notre programme →</button>{% endif %}
                 </form>
                 {% if family.plan %}<h3>Programme retenu par zone</h3>{% for world in ['olympe','poseidon','hades','apollon'] %}{% for id in family.plan %}{% if items[id] is defined and items[id].worldId == world %}<p>{{ items[id].world }} · {{ items[id].title }}</p>{% endif %}{% endfor %}{% endfor %}<p>Ordre conseillé par zone, sans horaires ni garantie d’accès.</p>{% endif %}
-                {% set wished_date = app.session.get('solaris_visit_wish', '') %}
-                {% if wished_date >= 'now'|date('Y-m-d', 'Europe/Paris') %}<p><strong>Date souhaitée :</strong> {{ wished_date|date('d/m/Y', 'Europe/Paris') }} <a href="{{ path('app_tickets') }}#calendrier-visite">Modifier</a></p>{% endif %}
+                {% set wished_date = app.session.get('solaris_child_visit_wish', '') %}
+                {% if wished_date >= 'now'|date('Y-m-d', 'Europe/Paris') %}<p><strong>Date souhaitée par les enfants :</strong> {{ wished_date|date('d/m/Y', 'Europe/Paris') }} <a href="{{ path('app_tickets') }}#calendrier-visite">Modifier</a></p>{% endif %}
                 <a class="family-button" href="{{ path('app_tickets') }}">Réserver mes billets →</a> <a class="family-button family-secondary" href="{{ path('app_creneaux_list') }}">Voir les spectacles</a>
             </section>
             <form method="post" action="{{ path('app_family_action') }}">{{ form.hidden('clear') }}<button class="family-text-button">Effacer le carnet de cet appareil</button></form>

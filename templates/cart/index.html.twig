@@ -14,9 +14,9 @@
                 {% endfor %}
             </ul>
         </section>
-        <aside class="checkout-card checkout-summary"><h2>Récapitulatif</h2><p class="checkout-total">Total <strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
+        <aside class="checkout-card checkout-summary"><h2>Récapitulatif</h2>{% if visit_date %}<p>Date de visite : <strong>{{ visit_date|date('d/m/Y', 'Europe/Paris') }}</strong></p>{% else %}<p class="checkout-note">Votre date de visite reste à choisir.</p>{% endif %}<p class="checkout-total">Total <strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
             <a class="checkout-button" href="{{ path('app_cart_payment') }}">{{ app.user ? 'Continuer vers le récapitulatif' : 'Se connecter et continuer' }} →</a>
-            <a class="checkout-button checkout-secondary" href="{{ path('app_tickets') }}">Continuer mes achats</a>
+            <a class="checkout-button checkout-secondary" href="{{ path('app_tickets') }}">Modifier mes billets et la date</a>
         </aside>
     </div>
 {% endif %}
