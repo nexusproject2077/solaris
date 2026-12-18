@@ -4,7 +4,7 @@ framework:
 
     # Incrémenter cette version à chaque livraison modifiant les images, CSS ou JS.
     assets:
-        version: '20261218-6'
+        version: '20261218-7'
         version_format: '%%s?v=%%s'
 
     # Note that the session will be started ONLY if you read or write from it.

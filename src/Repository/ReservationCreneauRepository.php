@@ -2,13 +2,12 @@
 
 namespace App\Repository;
 
+use App\Entity\Creneau;
 use App\Entity\ReservationCreneau;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<ReservationCreneau>
- */
+/** @extends ServiceEntityRepository<ReservationCreneau> */
 class ReservationCreneauRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +15,15 @@ class ReservationCreneauRepository extends ServiceEntityRepository
         parent::__construct($registry, ReservationCreneau::class);
     }
 
-//    /**
-//     * @return ReservationCreneau[] Returns an array of ReservationCreneau objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('r.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    // Compter les personnes, pas seulement les dossiers de réservation.
+    public function countParticipants(Creneau $creneau): int
+    {
+        $totals = $this->createQueryBuilder('r')
+            ->select('SUM(r.nbAdultes) AS adults', 'SUM(r.nbEnfants) AS children')
+            ->where('r.creneau = :creneau')
+            ->setParameter('creneau', $creneau)
+            ->getQuery()->getSingleResult();
 
-//    public function findOneBySomeField($value): ?ReservationCreneau
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        return (int) $totals['adults'] + (int) $totals['children'];
+    }
 }

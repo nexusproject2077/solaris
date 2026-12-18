@@ -1,4 +1,12 @@
-<form method="post" action="{{ path('app_creneau_delete', {'id': creneau.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ creneau.id) }}">
-    <button class="btn">Delete</button>
-</form>
+{% if booked|default(0) > 0 %}
+    <p class="facility-admin__help">Ce créneau comporte des réservations : sa suppression est bloquée.</p>
+{% else %}
+    <details class="facility-admin__danger">
+        <summary>Supprimer ce créneau</summary>
+        <p>Cette action retire définitivement le créneau du programme.</p>
+        <form method="post" action="{{ path('app_creneau_delete', {id: creneau.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ creneau.id) }}">
+            <button type="submit" class="facility-admin__button facility-admin__button--danger">Confirmer la suppression</button>
+        </form>
+    </details>
+{% endif %}

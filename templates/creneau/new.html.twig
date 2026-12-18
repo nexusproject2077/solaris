@@ -1,11 +1,6 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}New Creneau{% endblock %}
-
-{% block body %}
-    <h1>Create new Creneau</h1>
-
-    {{ include('creneau/_form.html.twig') }}
-
-    <a href="{{ path('app_creneau_index') }}">back to list</a>
+{% extends 'creneau/layout.html.twig' %}
+{% block title %}Nouveau créneau | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header"><div><p class="facility-admin__eyebrow">Programme</p><h1 id="facility-title">Nouveau créneau</h1><p>Le créneau sera visible dans le parcours adulte dès son enregistrement.</p></div></header>
+{{ include('creneau/_form.html.twig') }}
 {% endblock %}
