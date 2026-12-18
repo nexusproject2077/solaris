@@ -4,10 +4,12 @@
 {% set intros = child ? {maze:'Aide Thésée à sortir ! Avance de case en case et garde un œil sur le fil doré.',gods:'Retrouve l’objet de chaque dieu. À toi de jouer !',animals:'Lis la devinette et retrouve la créature qui se cache derrière.'} : {maze:'Suivez le fil d’Ariane pour traverser les couloirs de Cnossos et atteindre la sortie.',gods:'Reliez chaque dieu grec à l’objet qui le représente.',animals:'Identifiez les créatures grecques à partir de leurs légendes.'} %}
 {% set back = path('app_park') ~ (child ? '#jeux-enfant' : '#jeux-adulte') %}
 {% block title %}{{ titles[game] }} | Solaris{% endblock %}
-{% block stylesheets %}
+{% block fonts %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+{% endblock %}
+{% block stylesheets %}
 <link rel="stylesheet" href="{{ asset('css/solaris-games.css') }}?v=2">
 {% endblock %}
 {% block body %}

@@ -2,6 +2,16 @@
 
 {% block title %}{{ page_title|default('Les Légendes au Soleil') }} | Solaris{% endblock %}
 
+{% block seo %}
+    {% include 'public/_seo.html.twig' with {seo_title: block('title')|striptags|trim} %}
+{% endblock %}
+
+{% block fonts %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+{% endblock %}
+
 {% block body %}
     {% include 'public/_styles.html.twig' %}
     {% if mode == 'explorateur' %}<link rel="stylesheet" href="{{ asset('css/enfant-boutons.css') }}?v=1">{% endif %}
@@ -10,6 +20,7 @@
     {% if mode == 'explorateur' %}
         <style>:root{--sc-ink:#25183F;--sc-border:#25183F;--sc-bg:#FFF3DC;--sc-action:#FFDA50;--sc-soft:#EEE7FB;--sc-success:#A7E5DF;--sc-focus:#6341B0;--sc-radius:12px;--sc-width:2px;--sc-shadow:0 3px 0 #25183F;--sc-error:#922F35;--sc-error-bg:#FFE4DC}</style>
     {% endif %}
+    <a class="solaris-skip-link" href="#contenu">Aller au contenu principal</a>
     <header class="hero-wrapper" id="solaris-top">
         {% include 'public/_nav.html.twig' %}
         {% block public_hero %}{% endblock %}
@@ -20,7 +31,7 @@
         {% include 'public/_tools.html.twig' %}
     {% endif %}
 
-    <main id="contenu">
+    <main id="contenu" tabindex="-1">
         {% block page_content %}{% endblock %}
     </main>
 

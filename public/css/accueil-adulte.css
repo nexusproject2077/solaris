@@ -1,7 +1,7 @@
 
 .adult-home-hero.hero-banner {
     min-height: clamp(490px,50vw,960px);
-    background-image: linear-gradient(90deg,rgba(65,32,20,.84) 0%,rgba(73,35,22,.58) 39%,rgba(93,49,26,.24) 77%,rgba(90,47,24,.12) 100%),url('../images/hero-solaris.png');
+    background-image: linear-gradient(90deg,rgba(65,32,20,.84) 0%,rgba(73,35,22,.58) 39%,rgba(93,49,26,.24) 77%,rgba(90,47,24,.12) 100%),url('../images/hero-solaris.webp');
     background-position: center;
     align-items: center;
 }
@@ -101,7 +101,7 @@
     .adult-home .adult-experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 768px) {
-    .adult-home-hero.hero-banner { min-height: 510px; align-items: flex-end; background-position: 58% center; background-image: linear-gradient(0deg,#4A2511EB 0%,#4A2511AD 45%,#4A251126 100%),url('../images/hero-solaris.png'); }
+    .adult-home-hero.hero-banner { min-height: 510px; align-items: flex-end; background-position: 58% center; background-image: linear-gradient(0deg,#4A2511EB 0%,#4A2511AD 45%,#4A251126 100%),url('../images/hero-solaris.webp'); }
     .adult-home-hero .hero-content { padding: 46px var(--marge); }
     .adult-home-hero .hero-title .solaris-logo { width: min(350px,100%); }
     .adult-home-hero .adult-hero-description { width: 100%; }

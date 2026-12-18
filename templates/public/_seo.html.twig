@@ -1,0 +1,52 @@
+{% set route = app.request.attributes.get('_route') %}
+{% set origin = 'https://sae301.mmi25b11.mmi-troyes.fr' %}
+{% set descriptions = {
+    'app_home': 'Découvrez Solaris, un projet de parc mythologique : quatre royaumes, attractions familiales, spectacles et aventures aquatiques.',
+    'app_park': 'Explorez les quatre royaumes de Solaris, leurs attractions, leurs spectacles et leurs espaces aquatiques.',
+    'app_park_experience': experience is defined ? experience.description : 'Découvrez une attraction inspirée des mythologies antiques dans le parc Solaris.',
+    'app_tickets': 'Découvrez les offres de billets du projet Solaris et préparez votre visite en famille.',
+    'app_contact': 'Contactez l’équipe du projet Solaris pour toute question sur le parc, les attractions et la préparation de votre visite.'
+} %}
+
+{% if route in (descriptions|keys) %}
+    {% set params = route == 'app_park_experience' ? {'slug': app.request.attributes.get('slug')} : {} %}
+    {% set canonical = origin ~ path(route, params) %}
+    {% set description = descriptions[route] %}
+    {% set social_image = origin ~ asset('images/hero-solaris.webp') %}
+    <meta name="description" content="{{ description }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Solaris">
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ social_image }}">
+    <meta property="og:image:alt" content="Illustration de l’univers mythologique de Solaris">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1074">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo_title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ social_image }}">
+    <meta name="twitter:image:alt" content="Illustration de l’univers mythologique de Solaris">
+
+    {% if route == 'app_home' %}
+        {% if mode|default('monument') == 'monument' %}
+            <link rel="preload" as="image" href="{{ asset('images/hero-solaris.webp') }}" fetchpriority="high">
+        {% endif %}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Solaris — Les Légendes au Soleil",
+            "url": "https://sae301.mmi25b11.mmi-troyes.fr/",
+            "inLanguage": "fr",
+            "description": "Projet étudiant de parc à thème inspiré des mythologies antiques."
+        }
+        </script>
+    {% endif %}
+{% else %}
+    <meta name="robots" content="noindex, follow">
+{% endif %}
