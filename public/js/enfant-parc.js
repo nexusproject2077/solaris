@@ -22,7 +22,7 @@
             row.hidden = !(filter === 'all' || filter === 'ok' && state === 'ok' || filter === 'check' && state !== 'ok');
             if (!row.hidden) visible++;
         });
-        result.textContent = !valid ? 'Indique ta taille entre 50 et 220 cm pour découvrir les résultats.' : reached + ' attraction(s) à ta taille · ' + pending + ' à vérifier avec un adulte' + (visible ? '' : ' · Aucun résultat pour ce filtre.');
+        result.textContent = !valid ? 'La taille doit être comprise entre 50 et 220 cm.' : reached + ' attraction(s) à ma taille · ' + pending + ' à vérifier avec un adulte' + (visible ? '' : ' · Aucun résultat pour ce filtre.');
     }
     height.addEventListener('input', refresh);
     document.querySelectorAll('[data-kp-step]').forEach(button => button.addEventListener('click', () => {

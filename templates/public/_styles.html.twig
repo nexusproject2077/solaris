@@ -2,8 +2,8 @@
         :root {
             --or: #D49C3A;
             --or-vif: #FFB511;
-            --terre: #BB5A39;
-            --terre-fonce: #A64C30;
+            --terre: #913F28; /* Terre cuite foncée : texte et actions conformes AA. */
+            --terre-fonce: #843721;
             --egee: #165E9E;
             --sable: #F7E9C9;
             --nuit: #1E1D3A;
@@ -1023,21 +1023,15 @@
         .moment-card--nil { --moment-fallback: #A66A35; }
         .moment-card--neptune { --moment-fallback: #397A86; }
 
-        .moment-card--nil .moment-visual::before,
-        .moment-card--neptune .moment-visual::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--moment-photo, none) center / auto 210% no-repeat;
-            transition: background-size 650ms cubic-bezier(.16, 1, .3, 1);
-        }
+        .moment-card--nil .moment-visual img { object-position:30% center; }
+        .moment-card--neptune .moment-visual img { object-position:67% center; }
 
         .moment-visual::after {
             content: '';
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(90deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .76) 55%, rgba(20, 12, 8, .04) 90%, transparent);
+            background: linear-gradient(90deg, rgba(20,12,8,.90), rgba(20,12,8,.78) 55%, rgba(20,12,8,.08) 100%);
         }
 
         .moment-content {
@@ -1120,16 +1114,7 @@
             }
 
             .moment-card--nil .moment-visual,
-            .moment-card--neptune .moment-visual {
-                clip-path: none;
-                background: var(--moment-photo, none) center / 100% 100% no-repeat;
-            }
-
-            .moment-card--nil .moment-visual::before,
-            .moment-card--neptune .moment-visual::before {
-                background-size: 100% 100%;
-                clip-path: var(--moment-inner-shape);
-            }
+            .moment-card--neptune .moment-visual { clip-path:var(--moment-inner-shape); }
 
             .moment-card--nil .moment-visual::after,
             .moment-card--neptune .moment-visual::after {
@@ -1137,7 +1122,7 @@
             }
 
             .moment-card--nil .moment-visual::after {
-                background: linear-gradient(270deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .76) 48%, rgba(20, 12, 8, .04) 90%, transparent);
+                background: linear-gradient(270deg, rgba(20,12,8,.90), rgba(20,12,8,.78) 55%, rgba(20,12,8,.08) 100%);
             }
 
             .moment-content { width: 34%; max-width: none; }
@@ -1161,24 +1146,17 @@
         @media (max-width: 768px) {
             .moments-list { margin-inline: 0; }
             .moment-card { min-height: 310px; padding: 22px; }
-            .moment-card--nil .moment-visual::before { background-position: 30% center; }
-            .moment-card--neptune .moment-visual::before { background-position: 67% center; }
             .moment-visual::after {
-                background: linear-gradient(0deg, rgba(20, 12, 8, .90), rgba(20, 12, 8, .74) 75%, rgba(20, 12, 8, .36) 100%);
+                background: linear-gradient(0deg, rgba(20,12,8,.90), rgba(20,12,8,.78));
             }
         }
 
         @media (hover: hover) and (pointer: fine) {
             .moment-card--pegase:hover .moment-visual img { transform: scale(1.035); }
-            .moment-card--nil:hover .moment-visual::before,
-            .moment-card--neptune:hover .moment-visual::before { background-size: auto 217.35%; }
+            .moment-card--nil:hover .moment-visual img,.moment-card--neptune:hover .moment-visual img { transform:scale(1.035); }
             .moment-link:hover { background: var(--terre-fonce); transform: translateX(3px); }
         }
 
-        @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-            .moment-card--nil:hover .moment-visual::before,
-            .moment-card--neptune:hover .moment-visual::before { background-size: 103.5% 103.5%; }
-        }
 
         {% if mode != 'monument' %}
         .section-moments { --moment-border: var(--or); color: var(--text-muted); }
@@ -1464,7 +1442,7 @@
         .solaris-checkout {
             --pay-bg: #F7E9C9;
             --pay-ink: #4A2511;
-            --pay-heading: #BB5A39;
+            --pay-heading: #913F28;
             --pay-border: #D7C6A7;
             --pay-summary: #FFF4DC;
             --pay-button: #FFB511;
@@ -1512,7 +1490,7 @@
         .checkout-lines li, .checkout-cart-items li { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--pay-border); }
         .checkout-lines li > strong, .checkout-cart-items li > strong { white-space: nowrap; }
         .checkout-cart-items p { margin: .25rem 0; font-size: .85rem; }
-        .checkout-remove { color: var(--pay-ink); text-decoration: underline; font-size: .85rem; }
+        .checkout-remove { color: var(--pay-ink); text-decoration: underline; font-size: .85rem; min-height:44px; border:0; background:transparent; cursor:pointer; padding:0; }
         .checkout-total { display: flex; align-items: baseline; gap: .6rem; font-weight: 600; margin: 1rem 0; }
         .checkout-total strong { font: 400 clamp(30px, 3vw, 48px)/1.1 var(--titre); color: var(--pay-heading); }
         .checkout-visit-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
@@ -1681,9 +1659,10 @@
         .nav-links a:not(.active-pill):not(.nav-reserve) { color:#FFFFFF; }
         .nav-links a:not(.active-pill):not(.nav-reserve):hover { color:#FFFFFF; text-decoration:underline; }
         main .section-mondes h2, main .section-mondes .intro, main .section-mondes .arche-card h3, main .section-mondes .arche-card p,
-        main .section-moments h2, main .section-moments .intro, main .public-content h2, main .public-content .card .price, main .public-page-heading h1 { color:#A64C30; }
+        main .section-moments h2, main .section-moments .intro, main .public-content h2, main .public-content .card .price, main .public-page-heading h1 { color:#913F28; }
         .public-footer { color:#FFFFFF; }
-        .moment-link { background:#A64C30; color:#FFFFFF; }
+        .moment-link { background:#913F28; color:#FFFFFF; }
         .moment-content h3, .moment-content p { text-shadow:0 1px 5px #000; }
         {% endif %}
     </style>
+

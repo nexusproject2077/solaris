@@ -12,10 +12,10 @@
 <section class="solaris-confirmation {{ child ? 'is-child' : 'is-adult' }}{{ kind == 'contact' ? ' contact-confirmation-motion' : '' }}">
     <div class="solaris-confirmation-inner">
         {% if kind == 'contact' %}<div class="contact-confirmation-copy">{% endif %}
-        <p class="confirmation-kicker">✦ {{ child ? 'Page de ton carnet' : 'Espace Solaris' }}</p>
+        <p class="confirmation-kicker">✦ {{ child ? 'Page de mon carnet' : 'Espace Solaris' }}</p>
         <svg class="confirmation-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1Q29 19 47 24Q29 29 24 47Q19 29 1 24Q19 19 24 1Z" fill="currentColor"/></svg>
         <p class="confirmation-label">{{ kind == 'reservation' ? 'Dossier ' ~ reference : {'contact':'Contact','login':'Espace Solaris','register':'Bienvenue chez Solaris','payment':'Récapitulatif'}[kind]|default('Solaris') }}</p>
-        <h1>{{ kind == 'contact' and simulated|default(false) ? (child ? 'Ton message est prêt !' : 'Message préparé') : titles[kind] }}</h1>
+        <h1>{{ kind == 'contact' and simulated|default(false) ? (child ? 'Message prêt !' : 'Message préparé') : titles[kind] }}</h1>
         {% if kind == 'contact' %}
             <p>{{ simulated ? 'Le formulaire a été validé. Le service de messagerie n’est pas connecté : aucun message n’a été transmis.' : 'Votre message a été transmis à Solaris.' }}</p>
             <a class="solaris-auth-button" href="{{ path('app_home') }}">Revenir à l’accueil →</a>

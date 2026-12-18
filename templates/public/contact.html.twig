@@ -5,7 +5,7 @@
 {% block auth_intro %}Une question sur le parc, votre visite ou votre réservation ?{% endblock %}
 {% block auth_form %}
     {% if not contact_enabled %}<p class="solaris-info">Le service de messagerie n’est pas connecté. Aucun message ne sera transmis. N’indiquez pas de données personnelles réelles.</p>{% endif %}
-    {% if mode == 'explorateur' %}<p class="solaris-info">Si tu es mineur, demande l’aide d’un adulte.</p>{% endif %}
+    {% if mode == 'explorateur' %}<p class="solaris-info">Pour les mineurs, ce formulaire se remplit avec un adulte.</p>{% endif %}
     {% if error %}<p class="solaris-auth-error contact-error-motion" role="alert">{{ error }}</p>{% endif %}
     <form method="post" action="{{ path('app_contact') }}" id="solaris-contact-form" class="contact-motion-form {{ mode == 'explorateur' ? 'is-child' : 'is-adult' }}" data-simulated="{{ contact_enabled ? 'false' : 'true' }}">
         <input type="hidden" name="_token" value="{{ csrf_token('solaris_contact') }}">
@@ -36,7 +36,7 @@
 {% block auth_after %}
     <div class="solaris-auth-card solaris-contact-faq" id="faq">
         <h2>Questions fréquentes</h2>
-        <details><summary>Comment préparer une visite ?</summary><p>{% if mode == 'explorateur' %}Prépare ton aventure avec un adulte sur la page <a href="{{ path('app_tickets') }}">Ma visite</a>.{% else %}Consultez les billets et pass dans la <a href="{{ path('app_tickets') }}">billetterie</a>.{% endif %}</p></details>
+        <details><summary>Comment préparer une visite ?</summary><p>{% if mode == 'explorateur' %}La visite se prépare avec un adulte sur la page <a href="{{ path('app_tickets') }}">Ma visite</a>.{% else %}Consultez les billets et pass dans la <a href="{{ path('app_tickets') }}">billetterie</a>.{% endif %}</p></details>
         <details><summary>Les attractions sont-elles adaptées aux enfants ?</summary><p>Consultez les tailles et conditions sur la page <a href="{{ path('app_park') }}">Le parc</a>.</p></details>
         <details><summary>Comment réserver un spectacle ?</summary><p><a href="{{ mode == 'explorateur' ? path('app_park') ~ '#spectacle-enfant' : path('app_creneaux_list') }}">Voir les spectacles et créneaux.</a></p></details>
         {% if mode != 'explorateur' %}<details><summary>Un montant sera-t-il débité ?</summary><p>Non, aucune coordonnée bancaire n’est demandée et aucun montant n’est débité.</p></details>{% endif %}

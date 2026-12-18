@@ -1,50 +1,9 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Attraction{% endblock %}
-
-{% block body %}
-    <h1>Attraction</h1>
-
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ attraction.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
-                <td>{{ attraction.nom }}</td>
-            </tr>
-            <tr>
-                <th>DescriptionEnfant</th>
-                <td>{{ attraction.descriptionEnfant }}</td>
-            </tr>
-            <tr>
-                <th>DescriptionAdulte</th>
-                <td>{{ attraction.descriptionAdulte }}</td>
-            </tr>
-            <tr>
-                <th>TailleMin</th>
-                <td>{{ attraction.tailleMin }}</td>
-            </tr>
-            <tr>
-                <th>NiveauSensations</th>
-                <td>{{ attraction.niveauSensations }}</td>
-            </tr>
-            <tr>
-                <th>TempsAttente</th>
-                <td>{{ attraction.tempsAttente }}</td>
-            </tr>
-            <tr>
-                <th>Image</th>
-                <td>{{ attraction.image }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_attraction_index') }}">back to list</a>
-
-    <a href="{{ path('app_attraction_edit', {'id': attraction.id}) }}">edit</a>
-
-    {{ include('attraction/_delete_form.html.twig') }}
+{% extends 'attraction/layout.html.twig' %}
+{% set routes = {'vol-pegase':'pegase','odyssee-nil':'nil','bouees-neptune':'neptune'} %}
+{% block title %}{{ attraction.nom }} | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header"><div><p class="facility-admin__eyebrow">{{ attraction.zone.nom }}</p><h1 id="facility-title">{{ attraction.nom }}</h1></div><a class="facility-admin__button" href="{{ path('app_attraction_edit', {id: attraction.id}) }}">Modifier l’attraction</a></header>
+<dl class="facility-admin__details"><div><dt>Présentation adulte</dt><dd>{{ attraction.descriptionAdulte }}</dd></div><div><dt>Présentation enfant</dt><dd>{{ attraction.descriptionEnfant }}</dd></div><div><dt>Taille minimale</dt><dd>{{ attraction.tailleMin }} cm</dd></div><div><dt>Type</dt><dd>{{ attraction.niveauSensations }}</dd></div><div><dt>Attente indicative</dt><dd>{{ attraction.tempsAttente is not null ? attraction.tempsAttente ~ ' min' : 'Non renseignée' }}</dd></div><div><dt>Supplément indicatif</dt><dd>{{ (attraction.supplementCents / 100)|number_format(2, ',', ' ') }}&nbsp;€</dd></div></dl>
+<div class="facility-admin__actions"><a href="{{ path('app_attraction_index') }}">Retour au catalogue</a>{% if routes[attraction.publicSlug]|default(null) %}<a href="{{ path('app_park_experience', {slug: routes[attraction.publicSlug]}) }}">Fiche publique</a>{% endif %}</div>
+{{ include('attraction/_delete_form.html.twig') }}
 {% endblock %}

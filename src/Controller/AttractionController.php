@@ -21,7 +21,7 @@ final class AttractionController extends AbstractController
     public function index(AttractionRepository $attractionRepository): Response
     {
         return $this->render('attraction/index.html.twig', [
-            'attractions' => $attractionRepository->findAll(),
+            'attractions' => $attractionRepository->findBy([], ['nom' => 'ASC']),
         ]);
     }
 
@@ -44,6 +44,7 @@ final class AttractionController extends AbstractController
             $entityManager->persist($attraction);
             $entityManager->flush();
 
+            $this->addFlash('admin_attraction_success', 'Attraction enregistrée. Les données publiques sont actualisées.');
             return $this->redirectToRoute('app_attraction_index', [], Response::HTTP_SEE_OTHER);
         }
 
@@ -78,6 +79,7 @@ final class AttractionController extends AbstractController
 
             $entityManager->flush();
 
+            $this->addFlash('admin_attraction_success', 'Attraction enregistrée. Les données publiques sont actualisées.');
             return $this->redirectToRoute('app_attraction_index', [], Response::HTTP_SEE_OTHER);
         }
 

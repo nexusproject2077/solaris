@@ -4,39 +4,39 @@
 {% block title %}Réserver : {{ creneau.titre }} | Solaris{% endblock %}
 
 {% block page_content %}
-<div style="max-width: 650px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;">
-    <a href="{{ path('app_creneaux_list') }}" style="text-decoration: none; font-weight: bold; color: #1E1D3A;">← Retour aux créneaux</a>
+<div class="reservation-book__wrapper">
+    <a href="{{ path('app_creneaux_list') }}" class="reservation-book__back">← Retour aux créneaux</a>
     <h1>{{ icons.billet(24) }} Réserver un créneau</h1>
 
-    <div style="background: #F4EBD1; padding: 1.2rem; border-radius: 10px; margin-bottom: 1.5rem;">
-        <h2 style="margin-top: 0;">{{ creneau.titre }}</h2>
-        <p style="margin-bottom: 0.5rem;"><strong>Date :</strong> {{ creneau.dateHeure|date('d/m/Y à H:i') }} | <strong>Places restantes :</strong> {{ creneau.placesRestantes }}</p>
-        <p style="margin: 0; font-size: 0.9rem;">
+    <div class="reservation-book__summary">
+        <h2 class="reservation-book__title">{{ creneau.titre }}</h2>
+        <p class="reservation-book__meta"><strong>Date :</strong> {{ creneau.dateHeure|date('d/m/Y à H:i') }} | <strong>Places restantes :</strong> {{ creneau.placesRestantes }}</p>
+        <p class="reservation-book__pricing">
             Adulte : <strong>{{ creneau.prixAdulte|number_format(2, ',', ' ') }} €</strong> | Enfant : <strong>{{ creneau.prixEnfant|number_format(2, ',', ' ') }} €</strong><br>
             Règles : Max {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte | <strong>-15 % dès 4 participants</strong>
         </p>
     </div>
 
     {% if erreur %}
-        <div style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: bold;">
+        <div class="reservation-book__error" role="alert">
             {{ erreur }}
         </div>
     {% endif %}
 
-    <form method="post" style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #ddd;">
+    <form method="post" class="reservation-book__form">
         <input type="hidden" name="_token" value="{{ csrf_token('reserve_show' ~ creneau.id) }}">
         <p>Aucun montant ne sera débité.</p>
-        <div style="margin-bottom: 1rem;">
+        <div class="reservation-book__field">
             <label for="nb_adultes"><strong>Nombre d'adultes ({{ creneau.prixAdulte }} €) :</strong></label><br>
-            <input type="number" id="nb_adultes" name="nb_adultes" value="1" min="1" max="{{ creneau.placesRestantes }}" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;">
+            <input type="number" id="nb_adultes" name="nb_adultes" value="1" min="1" max="{{ creneau.placesRestantes }}" required class="reservation-book__input">
         </div>
 
-        <div style="margin-bottom: 1.5rem;">
+        <div class="reservation-book__field--last">
             <label for="nb_enfants"><strong>Nombre d'enfants ({{ creneau.prixEnfant }} €) :</strong></label><br>
-            <input type="number" id="nb_enfants" name="nb_enfants" value="0" min="0" max="{{ creneau.placesRestantes }}" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;">
+            <input type="number" id="nb_enfants" name="nb_enfants" value="0" min="0" max="{{ creneau.placesRestantes }}" required class="reservation-book__input">
         </div>
 
-        <button type="submit" style="width: 100%; background: #BE5A38; color: white; border: none; padding: 0.9rem; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer;">
+        <button type="submit" class="reservation-book__submit">
             {{ icons.carte(18) }} Confirmer la réservation du créneau
         </button>
     </form>

@@ -14,7 +14,8 @@
     'app_creneaux_list': 'Découvrez les spectacles et ateliers du projet Solaris et leurs créneaux de réservation simulée.',
     'app_game': game is defined ? game_descriptions[game]|default('Découvrez les mini-jeux mythologiques de Solaris.') : 'Découvrez les mini-jeux mythologiques de Solaris.',
     'app_legal': 'Mentions légales, conditions de réservation simulée et confidentialité du projet universitaire Solaris.',
-    'app_about': 'Mentions légales, conditions de réservation simulée et confidentialité du projet universitaire Solaris.'
+    'app_about': 'Découvrez le projet universitaire Solaris, son parc mythologique près de Narbonne et ses deux parcours de visite.',
+    'app_family': 'Préparez une visite familiale de Solaris : découvrez le carnet qui aide à réunir les envies de chaque enfant.'
 } %}
 
 {% if route in (descriptions|keys) %}
@@ -24,7 +25,7 @@
     {% elseif route == 'app_game' %}
         {% set params = {'game': app.request.attributes.get('game')} %}
     {% endif %}
-    {% set canonical_route = route == 'app_about' ? 'app_legal' : route %}
+    {% set canonical_route = route %}
     {% set canonical = origin ~ path(canonical_route, params) %}
     {% set description = descriptions[route] %}
     {% set social_path = route == 'app_park_experience' and experience is defined ? experience.image : 'images/hero-solaris.webp' %}
@@ -32,7 +33,7 @@
     {% set social_dimensions = solaris_image_dimensions(social_path) %}
     {% set social_image = origin ~ asset(social_path) %}
     <meta name="description" content="{{ description }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{{ route == 'app_family' and family.profiles|default([]) is not empty ? 'noindex, nofollow' : 'index, follow' }}">
     <link rel="canonical" href="{{ canonical }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
@@ -54,7 +55,11 @@
 
     {% if route == 'app_home' %}
         {% if mode|default('monument') == 'monument' %}
-            <link rel="preload" as="image" href="{{ asset('images/hero-solaris.webp') }}" fetchpriority="high">
+            {% if solaris_image_dimensions('images/hero-solaris.avif') %}
+                <link rel="preload" as="image" href="{{ asset('images/hero-solaris.avif') }}" type="image/avif" fetchpriority="high">
+            {% else %}
+                <link rel="preload" as="image" href="{{ asset('images/hero-solaris.webp') }}" fetchpriority="high">
+            {% endif %}
         {% endif %}
         <script type="application/ld+json">
         {

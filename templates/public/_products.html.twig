@@ -2,7 +2,7 @@
     {% for item in products %}
         <article class="card solaris-ticket-card" data-ticket-card>
             {% if item.image %}
-                <div class="card-media"><img class="card-img" src="{{ asset(item.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: item.image} only %} alt="" loading="lazy" decoding="async"></div>
+                <div class="card-media">{% include 'public/_responsive_image.html.twig' with {image_path: item.image, image_alt: '', image_class: 'card-img'} only %}</div>
             {% endif %}
             <span class="badge">{{ item.categorie|upper }}</span>
             <h3>{{ item.nom }}</h3>
@@ -16,9 +16,10 @@
                     <label for="quantity-{{ item.id }}">Quantité (0 à {{ limit }})</label>
                     <div class="solaris-ticket-stepper">
                         <button type="button" class="solaris-ticket-step" data-ticket-step="-1" aria-label="Retirer un billet : {{ item.nom }}">−</button>
-                        <input id="quantity-{{ item.id }}" name="quantities[{{ item.id }}]" type="number" min="0" max="{{ limit }}" step="1" value="{{ quantities[item.id]|default(0) }}" inputmode="numeric" data-ticket-quantity data-price-cents="{{ (item.prix * 100)|round(0) }}" required>
+                        <input id="quantity-{{ item.id }}" aria-describedby="quantity-help-{{ item.id }}" name="quantities[{{ item.id }}]" type="number" min="0" max="{{ limit }}" step="1" value="{{ quantities[item.id]|default(0) }}" inputmode="numeric" data-ticket-quantity data-price-cents="{{ (item.prix * 100)|round(0) }}" required>
                         <button type="button" class="solaris-ticket-step" data-ticket-step="1" aria-label="Ajouter un billet : {{ item.nom }}">+</button>
                     </div>
+                    <p class="solaris-ticket-quantity__help" id="quantity-help-{{ item.id }}">Choisissez un nombre entier de 0 à {{ limit }}.</p>
                 </div>
             {% endif %}
         </article>

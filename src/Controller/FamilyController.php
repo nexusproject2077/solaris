@@ -22,6 +22,10 @@ final class FamilyController extends AbstractController
             'summary' => FamilyNotebook::summarize($state, $items),
         ]);
         $response->headers->set('Cache-Control', 'private, no-store');
+        // Le carnet vierge est découvrable ; les profils et envies d’une session ne doivent pas être indexés.
+        if ($state['profiles'] !== []) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
         return $response;
     }
 

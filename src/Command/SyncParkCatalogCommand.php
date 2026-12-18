@@ -48,7 +48,7 @@ final class SyncParkCatalogCommand extends Command
                 if ($apply) {
                     $record = (new Attraction())->setNom($item['title'])->setPublicSlug($item['id'])->setZone($zone)
                         ->setDescriptionEnfant($item['text'])->setDescriptionAdulte($item['adultText'])
-                        ->setTailleMin($item['height'] ?? 0)->setNiveauSensations(ParkCatalog::TYPES[$item['type']]);
+                        ->setTailleMin($item['height'] ?? 0)->setTempsAttente($item['wait'] ?? null)->setNiveauSensations(ParkCatalog::TYPES[$item['type']]);
                     $this->em->persist($record);
                 }
             }

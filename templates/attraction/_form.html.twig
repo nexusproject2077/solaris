@@ -1,4 +1,19 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_start(form, {attr: {class: 'facility-admin__form'}}) }}
+    {{ form_errors(form) }}
+    <fieldset class="facility-admin__panel">
+        <legend>Identité et parcours</legend>
+        <div class="facility-admin__fields">{{ form_row(form.nom) }}{{ form_row(form.zone) }}{{ form_row(form.niveauSensations) }}</div>
+        {{ form_row(form.descriptionAdulte) }}
+        {{ form_row(form.descriptionEnfant) }}
+    </fieldset>
+    <fieldset class="facility-admin__panel">
+        <legend>Préparation de la visite</legend>
+        <div class="facility-admin__fields">{{ form_row(form.tailleMin) }}{{ form_row(form.tempsAttente) }}{{ form_row(form.supplementCents) }}</div>
+        <p class="facility-admin__help">Les valeurs de ce projet universitaire sont indicatives. Les conditions d’accès définitives restent à vérifier.</p>
+    </fieldset>
+    <fieldset class="facility-admin__panel">
+        <legend>Illustration du catalogue</legend>
+        {{ form_row(form.image) }}{{ form_row(form.imageFile) }}
+    </fieldset>
+    <div class="facility-admin__actions"><button type="submit" class="facility-admin__button">{{ button_label|default('Enregistrer l’attraction') }}</button><a href="{{ path('app_attraction_index') }}">Annuler</a></div>
 {{ form_end(form) }}

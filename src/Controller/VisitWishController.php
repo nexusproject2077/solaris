@@ -27,7 +27,7 @@ final class VisitWishController extends AbstractController
                 $this->addFlash('visit_date_error', 'Choisissez une date valide entre aujourd’hui et les deux prochaines années.');
             } else {
                 $session->set('solaris_child_visit_wish', $value);
-                $this->addFlash('visit_date_success', 'Bravo ! Ta date souhaitée est gardée pour ta famille. Aucun billet n’est réservé.');
+                $this->addFlash('visit_date_success', 'Date souhaitée enregistrée pour la famille. Aucun billet n’est réservé.');
             }
         }
         return $this->redirect($this->generateUrl('app_tickets').'#calendrier-visite', 303);

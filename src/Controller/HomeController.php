@@ -27,7 +27,7 @@ final class HomeController extends AbstractController
             'presentation' => 'Au-dessus des colonnes de l’Olympe, embarquez à bord d’un char ailé. Le ciel et les temples dessinent le parcours de cette aventure à sensations.',
             'lore' => 'Dans les récits grecs, Pégase est le cheval ailé de la mythologie. À Solaris, son vol devient la porte d’entrée vers le domaine de Zeus.',
             'kid_presentation' => 'Prends ton envol sur un char ailé au-dessus des temples de Zeus !',
-            'kid_lore' => 'Pégase est un cheval ailé des légendes grecques. Suis-le dans le ciel de l’Olympe !',
+            'kid_lore' => 'Pégase, cheval ailé des légendes grecques, guide les jeunes héros dans le ciel de l’Olympe.',
             'image_alt' => 'Un train de montagnes russes orné de chevaux ailés franchit une courbe entre les colonnes de l’Olympe',
             'ride_id' => 'vol-pegase',
         ],
@@ -41,7 +41,7 @@ final class HomeController extends AbstractController
             'presentation' => 'Embarquez sur le fleuve sacré : au fil de l’eau, les palmiers laissent place aux statues monumentales et aux portes des temples. Une aventure à partager en famille.',
             'lore' => 'Dans le royaume de Poséidon, les eaux de la Méditerranée relient les mythes entre eux. Ce passage vers le Nil rend hommage à Râ et aux récits de l’Égypte antique.',
             'kid_presentation' => 'Embarque avec ta famille et découvre les temples et statues du Nil !',
-            'kid_lore' => 'Poséidon t’ouvre un chemin vers l’Égypte et le dieu du soleil Râ.',
+            'kid_lore' => 'Les eaux de Poséidon ouvrent le passage vers l’Égypte et Râ, dieu du soleil.',
             'image_alt' => 'Une famille traverse le Nil à bord d’une embarcation dorée devant les temples égyptiens',
             'ride_id' => 'odyssee-nil',
         ],
@@ -55,7 +55,7 @@ final class HomeController extends AbstractController
             'presentation' => 'Laissez-vous porter par le courant en bouée, entre rapides, cascades et vestiges antiques. Une parenthèse aquatique au cœur du royaume marin.',
             'lore' => 'Neptune, figure romaine des eaux, répond au Poséidon grec. Dans Solaris, leurs légendes se rencontrent au fil du même royaume marin.',
             'kid_presentation' => 'Monte dans une bouée et suis le courant entre les cascades et les ruines !',
-            'kid_lore' => 'Neptune est le dieu des eaux dans les légendes romaines. Découvre son univers dans le royaume de Poséidon !',
+            'kid_lore' => 'Neptune, figure romaine des eaux, rejoint les légendes de Poséidon dans le même royaume marin.',
             'image_alt' => 'Des visiteurs sur une grande bouée descendent les rapides au milieu des vestiges et cascades',
             'ride_id' => 'bouees-neptune',
         ],
@@ -101,7 +101,7 @@ final class HomeController extends AbstractController
         return $this->render('home/index.html.twig', $page + [
             'zones' => $zoneRepository->findAll(),
             'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
-            'moments' => self::MOMENTS,
+            'moments' => $this->publicMoments($catalog->items()),
         ]);
     }
 
@@ -187,19 +187,49 @@ final class HomeController extends AbstractController
         ]);
     }
 
+    // Les cartes d'accueil et les fiches détaillées utilisent les mêmes descriptions administrées.
+    private function publicMoments(array $items): array
+    {
+        $moments = self::MOMENTS;
+        foreach ($moments as &$moment) {
+            $item = $items[$moment['ride_id']] ?? null;
+            if ($item) {
+                $moment['titre'] = $item['title'];
+                $moment['description'] = mb_strimwidth((string) $item['adultText'], 0, 120, '…');
+                $moment['zone'] = $item['world'];
+            }
+        }
+        unset($moment);
+        return $moments;
+    }
+
     #[Route('/le-parc/experience/{slug}', name: 'app_park_experience', requirements: ['slug' => 'pegase|nil|neptune'], methods: ['GET'])]
     public function experience(string $slug, Request $request, \App\Service\ParkCatalog $catalog): Response
     {
         $experience = self::MOMENTS[$slug];
-        $item = $catalog->items()[$experience['ride_id']] ?? null;
-        $experience['height'] = $item['height'] ?? null;
-        $experience['wait'] = $item['wait'] ?? null;
+        $items = $catalog->items();
+        $item = $items[$experience['ride_id']] ?? null;
+        // Les données gérées par le gestionnaire sont prioritaires.
+        // Les hypothèses de la maquette ne complètent que les informations non renseignées.
+        $facts = \App\Service\ExperienceFacts::forRide($experience['ride_id']);
+        $experience['height'] = $item['height'] ?? $facts['height'];
+        $experience['wait'] = $item['wait'] ?? $facts['wait'];
+        $experience['duration'] = $facts['duration'];
+        $experience['intensity'] = $facts['intensity'];
+        $experience['accessibility'] = $facts['accessibility'];
+        $experience['conditions'] = $facts['conditions'];
+        $experience['supplementCents'] = $item['supplementCents'] ?? 0;
+        $experience['titre'] = $item['title'] ?? $experience['titre'];
+        $experience['presentation'] = $item['adultText'] ?? $facts['adult'];
+        $experience['description'] = $experience['presentation'];
+        $experience['kid_presentation'] = $item['text'] ?? $facts['child'];
         $experience['listed'] = $item !== null;
         $experience['zone'] = $item['world'] ?? $experience['zone'];
         $experience['category'] = $item !== null ? (\App\Service\ParkCatalog::TYPES[$item['type']] ?? $experience['type']) : $experience['type'];
 
         return $this->render('public/experience.html.twig', $this->page($request, 'park', $experience['titre']) + [
             'experience' => $experience,
+            'related_experiences' => array_filter($this->publicMoments($items), static fn(array $other): bool => $other['theme'] !== $slug),
         ]);
     }
 
@@ -371,6 +401,10 @@ final class HomeController extends AbstractController
 
     public function about(Request $request): Response
     {
+        if ($request->attributes->get('_route') === 'app_about') {
+            return $this->render('public/project.html.twig', $this->page($request, 'about', 'À propos de Solaris'));
+        }
+
         return $this->render('public/about.html.twig', $this->page($request, 'about', 'Mentions légales'));
     }
 

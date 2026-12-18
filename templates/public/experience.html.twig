@@ -1,39 +1,54 @@
 {% extends 'public/layout.html.twig' %}
 {% set child = mode == 'explorateur' %}
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/solaris-experience.css') }}?v=2">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/solaris-experience.css') }}">{% endblock %}
 {% block page_content %}
-<article class="sx-experience sx-{{ experience.theme }} {{ child ? 'sx-child' : 'sx-adult' }}" aria-labelledby="sx-title">
-    <div class="sx-inner">
-        <a class="sx-back" href="{{ path('app_park') }}{{ experience.listed ? '#attraction-' ~ experience.ride_id : '' }}">← {{ child ? 'Retour aux aventures' : 'Retour aux attractions' }}</a>
-        <div class="sx-hero">
-            <div class="sx-copy">
-                <p class="sx-world">{{ experience.zone }}</p>
-                <h1 id="sx-title">{{ experience.titre }}</h1>
-                <p class="sx-type">{{ experience.category }}</p>
-                <p class="sx-intro">{{ child ? experience.kid_presentation : experience.presentation }}</p>
-                <a class="sx-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} <span aria-hidden="true">→</span></a>
+<article class="experience experience--{{ experience.theme }} {{ child ? 'experience--child' : 'experience--adult' }}" aria-labelledby="experience-title">
+    <div class="experience__inner">
+        <a class="experience__link experience__back" href="{{ path('app_park') }}{{ experience.listed ? '#attraction-' ~ experience.ride_id : '' }}">← {{ child ? 'Retour aux aventures' : 'Retour aux attractions' }}</a>
+        <div class="experience__hero">
+            <div class="experience__copy">
+                <p class="experience__world">{{ experience.zone }}</p>
+                <h1 id="experience-title">{{ experience.titre }}</h1>
+                <p class="experience__type">{{ experience.category }}</p>
+                <p class="experience__intro">{{ child ? experience.kid_presentation : experience.presentation }}</p>
+                <a class="experience__button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} <span aria-hidden="true">→</span></a>
             </div>
-            <figure class="sx-art">
-                <img src="{{ asset(experience.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: experience.image} only %} alt="{{ experience.image_alt }}" fetchpriority="high">
+            <figure class="experience__art">
+                {% include 'public/_responsive_image.html.twig' with {image_path: experience.image, image_alt: experience.image_alt, priority: true} only %}
             </figure>
         </div>
-        <section class="sx-visit" aria-labelledby="sx-visit-title">
-            <h2 id="sx-visit-title">{{ child ? 'Avant ton aventure' : 'Préparer votre expérience' }}</h2>
-            <dl class="sx-facts">
-                <div><dt>Univers</dt><dd>{{ experience.zone }}</dd></div>
-                <div><dt>Type d’attraction</dt><dd>{{ experience.category }}</dd></div>
-                <div><dt>Taille minimale</dt><dd>{{ experience.height is not null ? experience.height ~ ' cm (indicatif)' : 'À confirmer' }}</dd></div>
-                <div><dt>{{ child ? 'Temps d’attente' : 'Attente indicative' }}</dt><dd>{{ experience.wait is not null ? experience.wait ~ ' min' : 'À confirmer' }}</dd></div>
-                <div><dt>Durée de l’expérience</dt><dd>À confirmer</dd></div>
+        <section class="experience__section" aria-labelledby="experience-visit-title">
+            <h2 id="experience-visit-title">{{ child ? 'Avant l’aventure' : 'Préparer votre expérience' }}</h2>
+            <dl class="experience__facts">
+                <div><dt>Taille minimale</dt><dd>{{ (experience.height / 100)|number_format(2, ',', ' ') }}&nbsp;m</dd></div>
+                <div><dt>Attente indicative</dt><dd>{{ experience.wait }}&nbsp;min</dd></div>
+                <div><dt>Durée du parcours</dt><dd>{{ experience.duration }}&nbsp;min</dd></div>
+                <div><dt>Niveau de sensations</dt><dd><span class="experience__meter" aria-hidden="true">{% for level in 1..5 %}<span class="experience__meter-segment{{ level <= experience.intensity ? ' experience__meter-segment--filled' : '' }}"></span>{% endfor %}</span>{{ experience.intensity }}/5</dd></div>
+                {% if not child %}<div><dt>Tarif indicatif</dt><dd>{% if experience.supplementCents == 0 %}Inclus dans le billet{% else %}+ {{ (experience.supplementCents / 100)|number_format(2, ',', ' ') }}&nbsp;€ / personne{% endif %}</dd></div>{% endif %}
             </dl>
-            {% if not experience.listed %}<p class="sx-note" role="status">Cette expérience n’est pas actuellement renseignée dans le catalogue. Ses conditions restent à confirmer.</p>{% endif %}
-            <p class="sx-note">{{ child ? 'Les tailles et conditions sont indicatives. Vérifie avec un adulte avant de monter.' : 'Les tailles, durées et temps d’attente restent indicatifs dans ce projet. Les conditions d’accès définitives doivent être vérifiées.' }}</p>
-            <a class="sx-link" href="{{ path('app_park') }}#{{ child ? 'taille-enfant' : 'taille-adulte' }}">{{ child ? 'Vérifier ma taille' : 'Comparer les conditions d’accès' }} <span aria-hidden="true">→</span></a>
+            {% if not experience.listed %}<p class="experience__note" role="status">Cette expérience n’est pas actuellement renseignée dans le catalogue actif. Les informations ci-dessous présentent le scénario de la maquette.</p>{% endif %}
+            <div class="experience__access">
+                <section><h3>Accessibilité PMR</h3><p>{{ experience.accessibility }}</p></section>
+                <section><h3>Conditions du parcours</h3><p>{{ experience.conditions }}</p></section>
+            </div>
+            <p class="experience__note">Valeurs indicatives du projet universitaire : les tailles, durées et attentes ne constituent pas des conditions d’accès certifiées. {% if not child %}Le supplément affiché est simulé et n’est pas ajouté au panier de billets. {% endif %}Vérification auprès de l’équipe du parc nécessaire avant toute visite réelle.</p>
+            <a class="experience__link" href="{{ path('app_park') }}#{{ child ? 'taille-enfant' : 'taille-adulte' }}">Comparer les conditions d’accès par taille <span aria-hidden="true">→</span></a>
         </section>
-        <section class="sx-story" aria-labelledby="sx-story-title">
-            <h2 id="sx-story-title">{{ child ? 'Découvre la légende' : 'Au cœur de la légende' }}</h2>
+        <section class="experience__section experience__story" aria-labelledby="experience-story-title">
+            <h2 id="experience-story-title">Au cœur de la légende</h2>
             <p>{{ child ? experience.kid_lore : experience.lore }}</p>
-            <a class="sx-link" href="{{ path('app_park') }}#{{ child ? 'mondes-enfant' : 'mondes' }}">{{ child ? 'Explorer les quatre mondes' : 'Découvrir les quatre royaumes' }} <span aria-hidden="true">→</span></a>
+            <a class="experience__link" href="{{ path('app_park') }}#{{ child ? 'mondes-enfant' : 'mondes' }}">Découvrir les quatre royaumes <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="experience__section" aria-labelledby="experience-related-title">
+            <h2 id="experience-related-title">Poursuivre l’aventure</h2>
+            <div class="experience__related">
+                {% for slug, other in related_experiences %}
+                    <a class="experience__related-card" href="{{ path('app_park_experience', {slug: slug}) }}">
+                        {% include 'public/_responsive_image.html.twig' with {image_path: other.image, image_alt: other.image_alt} only %}
+                        <span class="experience__related-copy"><span>{{ other.zone }}</span><strong>{{ other.titre }}</strong><span>Voir l’expérience →</span></span>
+                    </a>
+                {% endfor %}
+            </div>
         </section>
     </div>
 </article>

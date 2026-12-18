@@ -1,7 +1,7 @@
 {% extends 'security/layout.html.twig' %}
 
 {% block auth_heading %}{{ mode == 'explorateur' ? 'Rejoins l’équipe !' : 'Créez votre compte Solaris' }}{% endblock %}
-{% block auth_intro %}{{ mode == 'explorateur' ? 'Demande à un adulte de créer ton espace Solaris pour préparer tes aventures.' : 'Créez votre espace personnel pour préparer votre visite et retrouver vos commandes.' }}{% endblock %}
+{% block auth_intro %}{{ mode == 'explorateur' ? 'La création d’un espace Solaris se prépare avec un adulte.' : 'Créez votre espace personnel pour préparer votre visite et retrouver vos commandes.' }}{% endblock %}
 
 {% block auth_form %}
     {{ form_start(registrationForm, {attr: {class: 'solaris-auth-form'}}) }}
@@ -21,7 +21,7 @@
             <small id="auth-password-help">Au moins 8 caractères. Choisissez un mot de passe unique.</small>
             {{ form_errors(registrationForm.plainPassword) }}
         </div>
-        {% if mode == 'explorateur' %}<p class="solaris-info">Si tu es mineur, demande l’aide d’un adulte.</p>{% endif %}
+        {% if mode == 'explorateur' %}<p class="solaris-info">Pour les mineurs, une aide adulte est nécessaire.</p>{% endif %}
         <div class="solaris-auth-consent">
             <div>
                 {{ form_widget(registrationForm.agreeTerms) }}

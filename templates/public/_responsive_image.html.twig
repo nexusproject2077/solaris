@@ -1,0 +1,7 @@
+{# Source AVIF optionnelle ; WebP (ou l'image d'origine) reste le repli universel. #}
+{% set candidate = image_path ends with '.webp' ? image_path|replace({'.webp': '.avif'}) : null %}
+{% set avif = candidate ? solaris_image_dimensions(candidate) : null %}
+<picture class="solaris-picture{{ picture_class|default('') ? ' ' ~ picture_class : '' }}">
+    {% if avif %}<source srcset="{{ asset(candidate) }}" type="image/avif">{% endif %}
+    <img{% if image_class|default('') %} class="{{ image_class }}"{% endif %} src="{{ asset(image_path) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: image_path} only %} alt="{{ image_alt|default('') }}"{% if priority|default(false) %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+</picture>

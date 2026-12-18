@@ -6,7 +6,7 @@
 {% block title %}Le parc | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/enfant-parc.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/enfant-parc.css') }}">
     <link rel="stylesheet" href="{{ asset('css/famille.css') }}">
 {% endblock %}
 {% macro symbol(icon) %}
@@ -37,19 +37,19 @@
             <div class="kp-hero-copy">
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Le carnet des petits héros</p>
                 <h1>Bienvenue, jeune héros !</h1>
-                <p>Enfile tes sandales ! Quatre royaumes grecs t’attendent. Avec Poséidon, voyage aussi vers les légendes de Rome et d’Égypte.</p>
+                <p>En route vers les quatre royaumes grecs ! Les eaux de Poséidon ouvrent aussi le passage vers les légendes de Rome et d’Égypte.</p>
                 <div class="kid-actions">
                     <a class="kid-button kp-hero-primary" href="#attractions-enfant">C’est parti ! <span aria-hidden="true">→</span></a>
                     <a class="kid-button kid-button-white" href="{{ path('app_family') }}">{{ art.symbol('book') }} Mon carnet</a>
                 </div>
                 <p class="kp-hero-challenge">4 mondes à explorer · 3 mini-jeux à réussir</p>
             </div>
-            <div class="kid-picture kp-world-picture kp-hero-illustration"><img src="{{ asset('images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')) }}?v=2" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp')} only %} alt="{{ park_panorama ? 'Panorama illustré des quatre mondes de Solaris' : 'Un jeune héros sur Pégase' }}" fetchpriority="high"></div>
+            <div class="kid-picture kp-world-picture kp-hero-illustration">{% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/' ~ (park_panorama ? 'panorama-parc.webp' : 'pegase.webp'), image_alt: park_panorama ? 'Panorama illustré des quatre mondes de Solaris' : 'Un jeune héros sur Pégase', priority: true} only %}</div>
         </div>
     </section>
     <nav class="kp-quick-nav" aria-label="Explorer le parc">
         <div class="kid-wrap">
-            <p class="kp-nav-label">Choisis ta prochaine aventure !</p>
+            <p class="kp-nav-label">Quelle sera la prochaine aventure ?</p>
             <div class="kp-nav-grid">
                 {% for world in worlds %}<a class="kp-chip kp-world-link" href="#{{ world.id }}">{{ art.symbol({'olympe':'bolt','poseidon':'trident','hades':'maze','apollon':'sun'}[world.id]) }}<span>{{ {'olympe':'Olympe','poseidon':'Poséidon','hades':'Hadès','apollon':'Apollon'}[world.id] }}</span></a>{% endfor %}
                 <a class="kp-chip" href="#jeux-enfant">{{ art.symbol('game') }}<span>Jeux</span></a>
@@ -64,7 +64,7 @@
         <div class="kid-wrap">
             <div class="family-park-strip kp-notebook-card" data-family-active="{{ family.active|default('') }}" data-badge-url="{{ path('app_family_action') }}" data-badge-token="{{ csrf_token('family_notebook') }}">
                 <span class="kp-notebook-icon" aria-hidden="true">{{ art.symbol('book') }}</span>
-                <div class="kp-notebook-copy"><p class="kid-eyebrow">Tes envies, ton aventure</p><h2>Mon carnet de héros</h2>{% if family.active and family.profiles[family.active] is defined %}<p>Salut {{ family.profiles[family.active].name }} ! <strong><span data-family-count>{{ family.profiles[family.active].favorites|length }}</span> envie(s)</strong> dans ton carnet.</p>{% else %}<p>Crée ton profil, ajoute tes attractions préférées et montre tes envies à un adulte !</p>{% endif %}</div>
+                <div class="kp-notebook-copy"><p class="kid-eyebrow">Mes envies, mon aventure</p><h2>Mon carnet de héros</h2>{% if family.active and family.profiles[family.active] is defined %}<p>Salut {{ family.profiles[family.active].name }} ! <strong><span data-family-count>{{ family.profiles[family.active].favorites|length }}</span> envie(s)</strong> dans le carnet.</p>{% else %}<p>Le carnet permet de réunir les attractions préférées et de les partager avec un adulte.</p>{% endif %}</div>
                 <a class="kid-button" href="{{ path('app_family') }}">{{ family.active ? 'Ouvrir mon carnet' : 'Créer mon carnet' }} →</a>
                 <p data-family-status role="status" aria-live="polite"></p>
             </div>
@@ -81,14 +81,14 @@
                         <h2>{{ world.title }}</h2>
                         <p>{{ world.text }}</p>
                     </div>
-                    <div class="kid-picture kp-world-picture"><img src="{{ asset('images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)) }}?v=2" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image)} only %} alt="" loading="lazy" decoding="async"></div>
+                    <div class="kid-picture kp-world-picture">{% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/' ~ (world.id in world_artworks ? world.id ~ '-parc.webp' : world.image), image_alt: world.image_alt} only %}</div>
                 </div>
                 <div class="kp-attraction-grid">
                     {% for item in world.items %}
                     <article class="kid-card kp-attraction" id="attraction-{{ item.id }}">
                         {% if item.id in attraction_artworks %}
                             <div class="kp-attraction-export">
-                                <img src="{{ asset('images/enfant/attractions/' ~ item.id ~ '.webp') }}?v=3" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/attractions/' ~ item.id ~ '.webp'} only %} alt="" loading="lazy" decoding="async">
+                                {% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/attractions/' ~ item.id ~ '.webp', image_alt: ''} only %}
                             </div>
                         {% else %}
                         <div class="kp-attraction-art" aria-hidden="true">
@@ -116,9 +116,9 @@
                             {% set saved = item.id in family.profiles[family.active].favorites %}
                             <form method="post" action="{{ path('app_family_action') }}" data-family-favorite>
                                 <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="item" value="{{ item.id }}"><input type="hidden" name="profile" value="{{ family.active }}"><input type="hidden" name="back" value="park">
-                                <button class="family-favorite" aria-pressed="{{ saved ? 'true' : 'false' }}" type="submit"><span aria-hidden="true">{{ saved ? '♥' : '♡' }}</span> <span data-favorite-label>{{ saved ? 'Dans mon carnet' : 'Ajouter à mon carnet' }}</span></button>
+                                <button class="family-favorite" aria-pressed="{{ saved ? 'true' : 'false' }}" type="submit"><svg class="family-favorite__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20 3.8 12a5.2 5.2 0 0 1 7.4-7.3l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.3Z"/></svg> <span data-favorite-label>{{ saved ? 'Dans mon carnet' : 'Ajouter à mon carnet' }}</span></button>
                             </form>
-                        {% else %}<a class="family-favorite" href="{{ path('app_family') }}"><span aria-hidden="true">♡</span> Ajouter à mon carnet</a>{% endif %}
+                        {% else %}<a class="family-favorite" href="{{ path('app_family') }}"><svg class="family-favorite__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20 3.8 12a5.2 5.2 0 0 1 7.4-7.3l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.3Z"/></svg> Ajouter à mon carnet</a>{% endif %}
                     </article>
                     {% else %}<p class="kp-empty">Les aventures de ce monde seront bientôt disponibles.</p>{% endfor %}
                 </div>
@@ -130,12 +130,12 @@
 
     <section class="kid-band kp-show" id="spectacle-enfant">
         <div class="kid-wrap kp-intro-grid">
-            <div class="kid-picture kp-world-picture"><img src="{{ 'legendes' in attraction_artworks ? asset('images/enfant/attractions/legendes.webp') : asset('images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')) }}?v=3" {% include 'public/_image_dimensions.html.twig' with {image_path: 'legendes' in attraction_artworks ? 'images/enfant/attractions/legendes.webp' : 'images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp')} only %} alt="Illustration du spectacle des Légendes de l’Olympe" loading="lazy"></div>
+            <div class="kid-picture kp-world-picture">{% include 'public/_responsive_image.html.twig' with {image_path: 'legendes' in attraction_artworks ? 'images/enfant/attractions/legendes.webp' : 'images/enfant/' ~ ('olympe' in world_artworks ? 'olympe-parc.webp' : 'olympe.webp'), image_alt: 'Illustration du spectacle des Légendes de l’Olympe'} only %}</div>
             <div>
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Place au spectacle !</p>
                 <h2>Les Légendes de l’Olympe</h2>
-                <p>Les dieux grecs prennent vie ! Découvre leurs pouvoirs et leurs aventures dans un spectacle de costumes et de lumières.</p>
-                <p>Retrouve les créneaux proposés avec un adulte.</p>
+                <p>Les dieux grecs prennent vie ! Leurs pouvoirs et leurs aventures prennent forme dans un spectacle de costumes et de lumières.</p>
+                <p>Les créneaux sont à consulter avec un adulte.</p>
                 <a class="kid-button" href="{{ path('app_tickets') }}">Préparer ma visite avec un adulte →</a>
             </div>
         </div>
@@ -144,20 +144,20 @@
     <section class="kid-band kid-categories" id="jeux-enfant">
         <div class="kid-wrap">
             <p class="kid-kicker">✦ Mini-jeux</p>
-            <p class="kid-eyebrow">À toi de jouer</p>
-            <h2>À toi de jouer !</h2>
-            <p>Teste tes connaissances, relève des défis et collectionne les badges de héros dans ton carnet.</p>
+            <p class="kid-eyebrow">Place au jeu</p>
+            <h2>Place au jeu !</h2>
+            <p>Teste tes connaissances, relève des défis et collectionne les badges de héros dans le carnet.</p>
             <div class="kp-games-grid">
                 {% for game in [
                     {id:'maze', label:'Défi', title:'Le Labyrinthe du Minotaure', text:'Trouve la sortie du labyrinthe.'},
-                    {id:'gods', label:'Quiz', title:'Les Dieux de l’Olympe', text:'Retrouve les pouvoirs des dieux.'},
+                    {id:'gods', label:'Quiz', title:'Les Dieux de l’Olympe', text:'Les pouvoirs des dieux à retrouver.'},
                     {id:'animals', label:'Quiz', title:'Les Animaux mythologiques', text:'Reconnais les créatures des légendes.'}
                 ] %}
                 <article class="kid-card kp-game-card">
                     <div class="kp-game-top"><span class="kp-game-symbol kp-game-symbol--{{ game.id }}">{{ art.symbol({'maze':'maze','gods':'bolt','animals':'pegasus'}[game.id]) }}</span><span class="kid-tag">{{ game.label }}</span></div>
                     <h3>{{ game.title }}</h3><p>{{ game.text }}</p>
                     {% set earned = family.active and family.profiles[family.active] is defined and game.id in family.profiles[family.active].badges %}
-                    <p class="kp-game-badge{{ earned ? ' is-earned' : '' }}" data-kp-earned="{{ game.id }}">{{ earned ? '★ Badge gagné !' : '☆ Badge à gagner' }}</p>
+                    <p class="kp-game-badge{{ earned ? ' is-earned' : '' }}" data-kp-earned="{{ game.id }}">{{ earned ? 'Badge gagné !' : 'Badge à gagner' }}</p>
                     <a class="kid-button" href="{{ path('app_game', {game:game.id}) }}">{{ art.symbol('game') }} Jouer ! <span aria-hidden="true">→</span></a>
                 </article>
                 {% endfor %}
@@ -169,12 +169,12 @@
 
     <section class="kid-band kid-worlds" id="taille-enfant">
         <div class="kid-wrap">
-            <p class="kid-kicker">✦ Prépare ton aventure</p>
-            <p class="kid-eyebrow">Tes attractions</p>
-            <h2>Que peux-tu faire ?</h2>
-            <p>Indique ta taille pour découvrir les aventures à préparer avec un adulte.</p>
+            <p class="kid-kicker">Préparation de l’aventure</p>
+            <p class="kid-eyebrow">Mes attractions</p>
+            <h2>Quelles aventures à ma taille ?</h2>
+            <p>Le filtre de taille aide à préparer les aventures avec un adulte.</p>
             <div class="kp-size-panel kid-card">
-            <div class="kp-size-heading"><span class="kp-size-icon">{{ art.symbol('ruler') }}</span><div><h3>Combien mesures-tu ?</h3><p>Utilise les boutons ou écris ta taille en centimètres.</p></div></div>
+            <div class="kp-size-heading"><span class="kp-size-icon">{{ art.symbol('ruler') }}</span><div><h3>Quelle est ma taille ?</h3><p>La taille se renseigne en centimètres avec les boutons ou le clavier.</p></div></div>
             <form class="kp-size-controls" method="post" action="{{ path('app_family_action') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('family_notebook') }}"><input type="hidden" name="action" value="height"><input type="hidden" name="profile" value="{{ family.active|default('') }}"><input type="hidden" name="back" value="height">
                 <button class="kp-chip" type="button" data-kp-step="-5">− 5 cm</button>
@@ -200,7 +200,7 @@
                 </a>
                 {% endfor %}{% endfor %}
             </div>
-            <p class="kid-note">* Tailles minimales indicatives. Certaines conditions d’accès restent à confirmer. Vérifie toujours les restrictions définitives avec un adulte.</p>
+            <p class="kid-note">* Tailles minimales indicatives. Certaines conditions d’accès restent à confirmer. Les restrictions définitives doivent être vérifiées avec un adulte.</p>
         </div>
     </section>
 
@@ -222,27 +222,27 @@
     <section class="kid-band kid-featured" id="faq-enfant">
         <div class="kid-wrap">
             <p class="kid-eyebrow">Les questions des petits héros</p>
-            <h2>Tu te poses une question ?</h2>
+            <h2>Des questions avant l’aventure ?</h2>
             <div class="kp-faq">
                 {% for question in [
                     {q:'Quels sont les mondes du parc ?', a:'L’Olympe, le Royaume de Poséidon, les Enfers d’Hadès et les Jardins d’Apollon.'},
-                    {q:'Qui peut faire les attractions ?', a:'Chaque attraction a ses propres conditions. Consulte le filtre de taille et vérifie avec un adulte.'},
+                    {q:'Qui peut faire les attractions ?', a:'Chaque attraction a ses propres conditions. Le filtre de taille aide à vérifier les conditions avec un adulte.'},
                     {q:'Est-ce que je peux venir avec ma famille ?', a:'Solaris imagine des attractions et des spectacles à partager en famille.'},
-                    {q:'Y a-t-il des attractions aquatiques ?', a:'Oui, découvre les expériences du Royaume de Poséidon.'},
+                    {q:'Y a-t-il des attractions aquatiques ?', a:'Oui, dans le Royaume de Poséidon.'},
                     {q:'Puis-je jouer avant de venir ?', a:'Essaie les trois mini-jeux disponibles sur cette page.'},
                     {q:'Où est le parc ?', a:'Le parc est imaginé à Armissan, près de Narbonne, en Occitanie.'},
-                    {q:'Puis-je réserver mes billets ?', a:'Demande à un adulte de consulter la billetterie. Les billets et les réservations sont gérés par les adultes.'}
+                    {q:'Puis-je réserver mes billets ?', a:'La billetterie est réservée aux adultes. Les billets et les réservations sont gérés par les adultes.'}
                 ] %}
                 <details><summary><span>{{ question.q }}</span><span class="kp-faq-icon" aria-hidden="true"></span></summary><p>{{ question.a }}</p></details>
                 {% endfor %}
             </div>
         </div>
     </section>
-    <section class="kid-band kp-last-stop"><div class="kid-wrap kp-last-card"><span class="kp-last-sun" aria-hidden="true">{{ art.symbol('sun') }}</span><div><h2>Prêt pour la suite, héros ?</h2><p>Retrouve tes envies et partage ton carnet avec ta famille.</p></div><a class="kid-button" href="{{ path('app_family') }}">Mon carnet →</a></div></section>
+    <section class="kid-band kp-last-stop"><div class="kid-wrap kp-last-card"><span class="kp-last-sun" aria-hidden="true">{{ art.symbol('sun') }}</span><div><h2>Prêt pour la suite, héros ?</h2><p>Le carnet rassemble les envies à partager en famille.</p></div><a class="kid-button" href="{{ path('app_family') }}">Mon carnet →</a></div></section>
 </div>
 
 {% endblock %}
 {% block javascripts %}
-<script src="{{ asset('js/enfant-parc.js') }}?v=3" defer></script>
-<script src="{{ asset('js/famille.js') }}?v=2" defer></script>
+<script src="{{ asset('js/enfant-parc.js') }}" defer></script>
+<script src="{{ asset('js/famille.js') }}" defer></script>
 {% endblock %}

@@ -11,6 +11,7 @@
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
         {% endblock %}
+        <link rel="stylesheet" href="{{ asset('css/solaris-static-ui.css') }}">
         {% block stylesheets %}{% endblock %}
         <style>
             :root {
@@ -50,7 +51,8 @@
                 margin-left: 1rem;
                 font-size: 0.9rem;
             }
-            .admin-bar a:hover { color: var(--or); }
+            .admin-bar a:hover, .admin-bar__return { color: var(--or); }
+            .admin-bar a:focus-visible { outline: 3px solid #FFDA50; outline-offset: 3px; }
             .crud-wrapper {
                 max-width: 1100px;
                 margin: 2rem auto;
@@ -142,7 +144,7 @@
                     <a href="{{ path('app_attraction_index') }}">Attractions</a>
                     <a href="{{ path('app_product_index') }}">Billets & Boutique</a>
                     <a href="{{ path('app_creneau_index') }}">Créneaux</a>
-                    <a href="{{ path('app_home') }}" style="color: var(--or);">Retour au site →</a>
+                    <a href="{{ path('app_home') }}" class="admin-bar__return">Retour au site →</a>
                 </div>
             </div>
             <div class="crud-wrapper">

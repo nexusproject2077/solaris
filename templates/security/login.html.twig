@@ -1,7 +1,7 @@
 {% extends 'security/layout.html.twig' %}
 
-{% block auth_heading %}{{ mode == 'explorateur' ? 'Retrouve tes soleils' : 'Connectez-vous à votre espace' }}{% endblock %}
-{% block auth_intro %}{{ mode == 'explorateur' ? 'Retrouve tes aventures et tes réservations avec un adulte.' : 'Retrouvez vos réservations et vos commandes Solaris.' }}{% endblock %}
+{% block auth_heading %}{{ mode == 'explorateur' ? 'Mon espace Solaris' : 'Connectez-vous à votre espace' }}{% endblock %}
+{% block auth_intro %}{{ mode == 'explorateur' ? 'La visite se prépare avec un adulte. Les réservations sont réservées au mode adulte.' : 'Retrouvez vos réservations et vos commandes Solaris.' }}{% endblock %}
 
 {% block auth_form %}
     {% if app.user %}

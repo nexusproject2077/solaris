@@ -27,7 +27,7 @@
     {% if child %}
         <div class="contact-celebration-confetti">
             {% for i in 0..19 %}
-                <i class="{{ i % 4 == 0 ? 'is-star' : (i % 3 == 0 ? 'is-dot' : '') }}" style="--particle-index:{{ i }};--particle-color:{{ ['#FFDA50','#78D9CB','#FFC0AE','#FFF3DC','#25183F'][i % 5] }}"></i>
+                <i class="contact-celebration__particle contact-celebration__particle--{{ i }} {{ i % 4 == 0 ? 'is-star' : (i % 3 == 0 ? 'is-dot' : '') }}"></i>
             {% endfor %}
         </div>
     {% endif %}

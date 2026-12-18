@@ -2,7 +2,7 @@
 <div class="solaris-map {{ map_child ? 'solaris-map--child' : 'solaris-map--adult' }}" data-solaris-map{% if google_maps_browser_key|default('') is not empty %} data-map-key="{{ google_maps_browser_key }}"{% endif %}>
     <div class="sm-heading">
         <span class="sm-pin" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13c0 8-11 16-11 16S5 21 5 13a11 11 0 1 1 22 0Z"/><circle cx="16" cy="13" r="4"/><path d="M16 3V1"/></svg></span>
-        <div><span class="sm-kicker">{{ map_child ? 'Ta prochaine aventure' : 'Accès au parc' }}</span><strong>{{ map_child ? 'Cap sur Solaris !' : 'Retrouvez Solaris' }}</strong></div>
+        <div><span class="sm-kicker">{{ map_child ? 'Prochaine aventure' : 'Accès au parc' }}</span><strong>{{ map_child ? 'Cap sur Solaris !' : 'Retrouvez Solaris' }}</strong></div>
         <span class="sm-region">Occitanie</span>
     </div>
     <div class="park-location-map sm-viewport">
@@ -10,7 +10,7 @@
         {% if google_maps_browser_key|default('') is not empty %}<div class="sm-custom-map" aria-label="Carte interactive de la localisation envisagée de Solaris" hidden></div>{% endif %}
     </div>
     <div class="sm-caption">
-        <div class="sm-address"><strong>Armissan (11110)</strong><span>Près de Narbonne, France</span><small>{{ map_child ? 'Prépare le trajet avec un adulte.' : 'Emplacement envisagé du parc' }}</small></div>
+        <div class="sm-address"><strong>Armissan (11110)</strong><span>Près de Narbonne, France</span><small>{{ map_child ? 'Le trajet se prépare avec un adulte.' : 'Emplacement envisagé du parc' }}</small></div>
         <div class="sm-actions">
             <a class="sm-button sm-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-3-7-7-3Z"/></svg>{{ map_child ? 'Préparer le trajet' : 'Itinéraire' }}</a>
             <a class="sm-button sm-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=43.192368%2C3.094156" target="_blank" rel="noopener noreferrer">Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
