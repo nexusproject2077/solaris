@@ -28,7 +28,7 @@
                         </div>
                     </div>
                     <div class="kid-picture kid-hero-picture">
-                        <img src="{{ asset('images/enfant/' ~ (home_artworks.pegase|default('pegase.webp'))) }}" width="420" height="231" alt="{{ home_artworks.pegase is defined ? 'Des visiteurs sur le vol de Pégase au milieu des temples de Solaris' : 'Un jeune héros chevauche Pégase devant le soleil' }}" fetchpriority="high">
+                        <img src="{{ asset('images/enfant/' ~ (home_artworks.pegase|default('pegase.webp'))) }}"  {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks.pegase|default('pegase.webp'))} only %} alt="{{ home_artworks.pegase is defined ? 'Des visiteurs sur le vol de Pégase au milieu des temples de Solaris' : 'Un jeune héros chevauche Pégase devant le soleil' }}" fetchpriority="high">
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                     {% for world in worlds %}
                         <article class="kid-card kid-world kid-world--{{ world.id }}" id="{{ world.id }}">
                             <div class="kid-picture">
-                                <img src="{{ asset('images/enfant/' ~ (home_artworks[world.id]|default(world.image))) }}" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/enfant/' ~ (home_artworks[world.id]|default(world.image))) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks[world.id]|default(world.image))} only %} alt="" loading="lazy" decoding="async">
                             </div>
                             <span class="kid-tag">{{ world.numero }} / {{ world.label }}</span>
                             <h3>{{ world.title }}</h3>
@@ -69,7 +69,7 @@
                 <div class="kid-feature-grid">
                     {% for item in featured %}
                         <a class="kid-card kid-feature" href="#{{ item.id }}" data-kid-world="{{ item.id }}">
-                            <div class="kid-picture"><img src="{{ asset('images/enfant/' ~ item.image) }}" alt="" loading="lazy" decoding="async"></div>
+                            <div class="kid-picture"><img src="{{ asset('images/enfant/' ~ item.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ item.image} only %} alt="" loading="lazy" decoding="async"></div>
                             <span class="kid-tag kid-tag--{{ item.id }}">{{ item.type }}</span>
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>

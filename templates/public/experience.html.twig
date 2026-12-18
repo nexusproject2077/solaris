@@ -1,6 +1,6 @@
 {% extends 'public/layout.html.twig' %}
 {% set child = mode == 'explorateur' %}
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/solaris-experience.css') }}?v=1">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/solaris-experience.css') }}?v=2">{% endblock %}
 {% block page_content %}
 <article class="sx-experience sx-{{ experience.theme }} {{ child ? 'sx-child' : 'sx-adult' }}" aria-labelledby="sx-title">
     <div class="sx-inner">
@@ -14,7 +14,7 @@
                 <a class="sx-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} <span aria-hidden="true">→</span></a>
             </div>
             <figure class="sx-art">
-                <img src="{{ asset(experience.image) }}" alt="{{ experience.image_alt }}" fetchpriority="high">
+                <img src="{{ asset(experience.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: experience.image} only %} alt="{{ experience.image_alt }}" fetchpriority="high">
             </figure>
         </div>
         <section class="sx-visit" aria-labelledby="sx-visit-title">

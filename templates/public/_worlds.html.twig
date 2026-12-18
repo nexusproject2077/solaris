@@ -40,9 +40,9 @@
                     <article class="arche-card" id="monde-{{ monde.slug }}">
                         <div class="arche-frame{{ hasExport ? ' arche-frame-export' : '' }}">
                             {% if hasExport %}
-                                <img src="{{ asset('images/' ~ monde.artwork) }}" alt="" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/' ~ monde.artwork) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/' ~ monde.artwork} only %} alt="" loading="lazy" decoding="async">
                             {% elseif imageMonde %}
-                                <img src="{{ asset(imageMonde) }}" alt="" loading="lazy">
+                                <img src="{{ asset(imageMonde) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: imageMonde} only %} alt="" loading="lazy">
                             {% endif %}
                         </div>
                         <h3>{{ monde.nom }}</h3>

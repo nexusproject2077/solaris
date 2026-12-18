@@ -2,7 +2,7 @@
     {% for item in products %}
         <article class="card">
             {% if item.image %}
-                <div class="card-media"><img class="card-img" src="{{ asset(item.image) }}" alt="" loading="lazy" decoding="async"></div>
+                <div class="card-media"><img class="card-img" src="{{ asset(item.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: item.image} only %} alt="" loading="lazy" decoding="async"></div>
             {% endif %}
             <span class="badge">{{ item.categorie|upper }}</span>
             <h3>{{ item.nom }}</h3>

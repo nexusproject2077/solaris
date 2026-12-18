@@ -23,12 +23,12 @@ final class HomeController extends AbstractController
             'zone' => 'L’Olympe',
             'type' => 'Attraction à sensations',
             'theme' => 'pegase',
-            'image' => 'images/hero-solaris.webp',
+            'image' => 'images/vol-pegase-experience.webp',
             'presentation' => 'Au-dessus des colonnes de l’Olympe, embarquez à bord d’un char ailé. Le ciel et les temples dessinent le parcours de cette aventure à sensations.',
             'lore' => 'Dans les récits grecs, Pégase est le cheval ailé de la mythologie. À Solaris, son vol devient la porte d’entrée vers le domaine de Zeus.',
             'kid_presentation' => 'Prends ton envol sur un char ailé au-dessus des temples de Zeus !',
             'kid_lore' => 'Pégase est un cheval ailé des légendes grecques. Suis-le dans le ciel de l’Olympe !',
-            'image_alt' => 'Char ailé au milieu des temples de l’Olympe',
+            'image_alt' => 'Un train de montagnes russes orné de chevaux ailés franchit une courbe entre les colonnes de l’Olympe',
             'ride_id' => 'vol-pegase',
         ],
         'nil' => [
@@ -42,7 +42,7 @@ final class HomeController extends AbstractController
             'lore' => 'Dans le royaume de Poséidon, les eaux de la Méditerranée relient les mythes entre eux. Ce passage vers le Nil rend hommage à Râ et aux récits de l’Égypte antique.',
             'kid_presentation' => 'Embarque avec ta famille et découvre les temples et statues du Nil !',
             'kid_lore' => 'Poséidon t’ouvre un chemin vers l’Égypte et le dieu du soleil Râ.',
-            'image_alt' => 'Paysage du Nil au milieu des temples égyptiens',
+            'image_alt' => 'Une famille traverse le Nil à bord d’une embarcation dorée devant les temples égyptiens',
             'ride_id' => 'odyssee-nil',
         ],
         'neptune' => [
@@ -56,10 +56,16 @@ final class HomeController extends AbstractController
             'lore' => 'Neptune, figure romaine des eaux, répond au Poséidon grec. Dans Solaris, leurs légendes se rencontrent au fil du même royaume marin.',
             'kid_presentation' => 'Monte dans une bouée et suis le courant entre les cascades et les ruines !',
             'kid_lore' => 'Neptune est le dieu des eaux dans les légendes romaines. Découvre son univers dans le royaume de Poséidon !',
-            'image_alt' => 'Bouées dans un paysage aquatique de vestiges antiques',
+            'image_alt' => 'Des visiteurs sur une grande bouée descendent les rapides au milieu des vestiges et cascades',
             'ride_id' => 'bouees-neptune',
         ],
     ];
+
+    #[Route('/images/hero-solaris.png', name: 'app_legacy_hero', methods: ['GET', 'HEAD'])]
+    public function legacyHero(): Response
+    {
+        return $this->redirect('/images/hero-solaris.webp', 301);
+    }
 
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(Request $request, ZoneRepository $zoneRepository, \App\Service\ParkCatalog $catalog): Response
@@ -131,7 +137,7 @@ final class HomeController extends AbstractController
             return is_file($publicDirectory.$image) ? $image : null;
         };
         $existing = [
-            'vol-pegase' => 'images/hero-solaris.webp',
+            'vol-pegase' => 'images/vol-pegase-experience.webp',
             'odyssee-nil' => 'images/odyssee-nil.webp',
             'bouees-neptune' => 'images/bouees-neptune.webp',
         ];

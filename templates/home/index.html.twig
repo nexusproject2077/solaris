@@ -2,9 +2,10 @@
 {% import 'public/_logo.html.twig' as solaris %}
 
 {% block title %}Solaris | Les Légendes au Soleil{% endblock %}
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/accueil-adulte.css') }}?v=3">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/accueil-adulte.css') }}?v=4">{% endblock %}
 {% block public_hero %}
     <section class="hero-banner adult-home-hero" aria-labelledby="adult-home-title">
+        <img class="adult-hero-image" src="{{ asset('images/hero-solaris.webp') }}" width="1920" height="1074" alt="Un train du Vol de Pégase transporte des visiteurs au milieu des temples antiques et des pins de Solaris" fetchpriority="high">
         <div class="hero-content">
             <p class="adult-hero-kicker">Armissan · Occitanie</p>
             <div class="hero-title">{{ solaris.logo() }}</div>

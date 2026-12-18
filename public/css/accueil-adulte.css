@@ -1,10 +1,14 @@
 
 .adult-home-hero.hero-banner {
     min-height: clamp(490px,50vw,960px);
-    background-image: linear-gradient(90deg,rgba(36,23,15,.90) 0%,rgba(36,23,15,.76) 58%,rgba(36,23,15,.13) 100%),url('../images/hero-solaris.webp');
-    background-position: center;
+    background: #24170f;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     align-items: center;
 }
+.adult-home-hero .adult-hero-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;z-index:-2}
+.adult-home-hero.hero-banner::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,rgba(36,23,15,.90) 0%,rgba(36,23,15,.76) 58%,rgba(36,23,15,.13) 100%)}
 .adult-home-hero .hero-content { margin: 0; padding: clamp(40px,6vw,112px) var(--marge); }
 .adult-home-hero .adult-hero-kicker {
     color: #FFE08A; font-size: clamp(11px,.85vw,16px); font-weight: 700;
@@ -97,12 +101,14 @@
 .adult-home .adult-final-sun { color: #E6A023; flex: 0 0 auto; }
 .adult-home .adult-final-sun img { display: block; width: clamp(44px,4.2vw,68px); height: auto; }
 @media (max-width: 1000px) {
-    .adult-home-hero.hero-banner { background-image: linear-gradient(90deg,rgba(36,23,15,.90),rgba(36,23,15,.75) 73%,rgba(36,23,15,.35)),url('../images/hero-solaris.webp'); }
+    .adult-home-hero.hero-banner::before { background: linear-gradient(90deg,rgba(36,23,15,.90),rgba(36,23,15,.75) 73%,rgba(36,23,15,.35)); }
     .adult-home-hero .adult-hero-description { width: min(65%,650px); }
     .adult-home .adult-experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 768px) {
-    .adult-home-hero.hero-banner { min-height: 510px; align-items: flex-end; background-position: 58% center; background-image: linear-gradient(0deg,rgba(36,23,15,.92) 0%,rgba(36,23,15,.78) 75%,rgba(36,23,15,.74) 100%),url('../images/hero-solaris.webp'); }
+    .adult-home-hero.hero-banner { min-height: 510px; align-items: flex-end; }
+    .adult-home-hero .adult-hero-image { object-position: 58% center; }
+    .adult-home-hero.hero-banner::before { background: linear-gradient(0deg,rgba(36,23,15,.92) 0%,rgba(36,23,15,.78) 75%,rgba(36,23,15,.74) 100%); }
     .adult-home-hero .hero-content { padding: 46px var(--marge); }
     .adult-home-hero .hero-title .solaris-logo { width: min(350px,100%); }
     .adult-home-hero .adult-hero-description { width: 100%; }
