@@ -2,10 +2,13 @@
 {% import '_icons.html.twig' as icons %}
 
 {% block page_content %}
+    {% set today = 'now'|date('Y-m-d', 'Europe/Paris') %}
+    {% set visit_date = app.session.get('solaris_visit_wish', '') %}
+    {% if visit_date < today %}{% set visit_date = '' %}{% endif %}
     <section class="public-page-heading">
         <p class="eyebrow">Préparez votre visite</p>
         <h1>Billets et pass</h1>
-        <p>Choisissez vos entrées, préparez votre journée et retrouvez vos sélections dans votre panier.</p>
+        <p>Choisissez d’abord votre date de visite, puis sélectionnez vos billets.</p>
         <div class="experience-links">
             <a class="btn-cart" href="{{ path('app_family') }}">Préparer la visite familiale</a>
             <a class="btn-cart" href="{{ path('app_cart') }}">{{ icons.panier(18) }} Mon panier</a>
@@ -14,10 +17,18 @@
     </section>
     <div class="container public-content">
         {% include 'public/_visit_calendar.html.twig' with {calendar_child: false} %}
-        <section id="billetterie">
-            <h2>{{ icons.billet(22) }} Billetterie</h2>
-            {% include 'public/_products.html.twig' with {products: billets} %}
-        </section>
-        <p>Les sélections peuvent être enregistrées dans votre espace Solaris. Aucun montant ne sera débité et aucun billet réel ne sera émis.</p>
+        {% if visit_date %}
+            <section id="billetterie" class="solaris-ticket-selection" tabindex="-1" aria-labelledby="solaris-ticket-title">
+                <div class="solaris-ticket-heading">
+                    <div>
+                        <p class="solaris-ticket-date">Date de visite : <strong>{{ visit_date|date('d/m/Y', 'Europe/Paris') }}</strong></p>
+                        <h2 id="solaris-ticket-title">{{ icons.billet(22) }} Choisissez vos billets</h2>
+                    </div>
+                    <a class="solaris-ticket-change" href="#calendrier-visite">Modifier la date</a>
+                </div>
+                {% include 'public/_products.html.twig' with {products: billets} %}
+                <p>Les sélections peuvent être enregistrées dans votre espace Solaris. Aucun montant ne sera débité et aucun billet réel ne sera émis.</p>
+            </section>
+        {% endif %}
     </div>
 {% endblock %}

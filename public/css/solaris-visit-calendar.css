@@ -42,3 +42,12 @@
 @media(max-width:720px){.svc-grid{grid-template-columns:1fr}}
 @media(max-width:400px){.svc-calendar{padding:8px}.svc-days{gap:3px}.svc-day{min-height:36px}.svc-icon{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.svc *{animation:none!important;transition:none!important}}
+
+.solaris-ticket-selection{scroll-margin-top:24px}
+.solaris-ticket-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;column-gap:24px;row-gap:12px;margin:0 0 24px}
+.solaris-ticket-heading h2{margin:0}
+.solaris-ticket-date{font-size:.92rem;margin:0 0 .45rem;color:#542b20}
+.solaris-ticket-change{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;border:1px solid #a68d72;border-radius:999px;color:#542b20;background:#fffaf0;text-decoration:none;font-weight:600;white-space:nowrap}
+.solaris-ticket-change:hover{text-decoration:underline}
+.solaris-ticket-change:focus-visible{outline:3px solid #76503a;outline-offset:3px}
+@media(max-width:600px){.solaris-ticket-heading{align-items:flex-start}}

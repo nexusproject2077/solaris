@@ -14,6 +14,7 @@ final class VisitWishController extends AbstractController
     {
         $session = $request->getSession();
         $child = $session->get('parcours_mode', 'monument') === 'explorateur';
+        $destination = '#calendrier-visite';
         if (!$this->isCsrfTokenValid('solaris_visit_wish', $request->request->getString('_token'))) {
             $this->addFlash('visit_date_error', 'Session expirée. Actualisez la page et réessayez.');
         } elseif ($request->request->getString('clear') === '1') {
@@ -29,8 +30,11 @@ final class VisitWishController extends AbstractController
             } else {
                 $session->set('solaris_visit_wish', $value);
                 $this->addFlash('visit_date_success', $child ? 'Bravo ! Ta date est gardée pour ta famille.' : 'Votre date souhaitée a été enregistrée.');
+                if (!$child) {
+                    $destination = '#billetterie';
+                }
             }
         }
-        return $this->redirect($this->generateUrl('app_tickets').'#calendrier-visite', 303);
+        return $this->redirect($this->generateUrl('app_tickets').$destination, 303);
     }
 }
