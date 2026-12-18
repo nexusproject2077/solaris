@@ -1,0 +1,16 @@
+/* Les variantes restent lisibles sur fond clair comme sur fond sombre. */
+.solaris-picture { display:block; max-width:100%; }
+:is(.kid-picture,.arche-frame,.card-media,.ap-world-art,.ap-ride-visual,.moment-visual)>.solaris-picture { width:100%; height:100%; }
+.solaris-picture img { max-width:100%; }
+:is(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:3px solid #25183F; outline-offset:3px; }
+:is(.hero-wrapper,.public-footer,.ap-hero,.ap-ride,.moment-card) :is(a,button):focus-visible { outline:3px solid #FFF9EF; outline-offset:3px; box-shadow:0 0 0 6px #25183F; }
+.svc-error,.checkout-error { color:#982C29; background:#FFE0D2; }
+.svc-success { color:#214C2A; }
+.svc-save,.svc-clear,.solaris-ticket-step,.solaris-ticket-quantity input { min-height:44px; }
+.svc-ticket-link:focus-visible,.solaris-ticket-step:focus-visible,.solaris-ticket-quantity input:focus-visible { outline:3px solid #25183F; outline-offset:3px; }
+.solaris-ticket-quantity input[aria-invalid="true"] { border-color:#982C29; outline-color:#982C29; }
+.solaris-ticket-review .solaris-ticket-confirm:disabled { opacity:1; background:#EFE2C7; color:#542B20; }
+.solaris-ticket-stepper .solaris-ticket-step:disabled { opacity:1; color:#542B20; }
+.solaris-ticket-review-copy { min-width:0; }
+.checkout-remove:focus-visible { outline:3px solid #25183F; outline-offset:3px; }
+@media (forced-colors:active) { :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:3px solid Highlight; box-shadow:none; } }

@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/facility-admin.css') }}">{% endblock %}
+{% block body %}
+<main class="facility-admin" aria-labelledby="facility-title">
+    {% for message in app.flashes('admin_attraction_success') %}
+        <p class="facility-admin__notice" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block facility_content %}{% endblock %}
+</main>
+{% endblock %}

@@ -35,6 +35,11 @@ class Attraction
     #[ORM\Column(nullable: true)]
     private ?int $tempsAttente = null;
 
+    // Supplément par personne, exprimé en centimes pour éviter les arrondis flottants.
+    // Dans le prototype, il n'est pas ajouté à une commande de billets.
+    #[ORM\Column(options: ['default' => 0])]
+    private int $supplementCents = 0;
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
 
@@ -126,6 +131,18 @@ class Attraction
     public function setTempsAttente(?int $tempsAttente): static
     {
         $this->tempsAttente = $tempsAttente;
+
+        return $this;
+    }
+
+    public function getSupplementCents(): int
+    {
+        return $this->supplementCents;
+    }
+
+    public function setSupplementCents(int $supplementCents): static
+    {
+        $this->supplementCents = $supplementCents;
 
         return $this;
     }

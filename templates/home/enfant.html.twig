@@ -21,14 +21,14 @@
                     <div class="kid-hero-copy">
                         <div class="kid-hero-logo" aria-hidden="true">{{ solaris.logo(true) }}</div>
                         <h1>Là où les dieux prennent vie</h1>
-                        <p>Enfile tes sandales ! Zeus, Poséidon, Hadès et Apollon t’attendent. Traverse la mer des légendes pour découvrir aussi les mythes de Rome et d’Égypte !</p>
+                        <p>En route vers Zeus, Poséidon, Hadès et Apollon ! La mer des légendes ouvre aussi le passage vers les mythes de Rome et d’Égypte.</p>
                         <div class="kid-actions">
                             <a class="kid-button" href="{{ path('app_park') }}#mondes-enfant">Explorer les mondes <span aria-hidden="true">→</span></a>
                             <a class="kid-button kid-button-white" href="{{ path('app_family') }}">Mon carnet de héros</a>
                         </div>
                     </div>
                     <div class="kid-picture kid-hero-picture">
-                        <img src="{{ asset('images/enfant/' ~ (home_artworks.pegase|default('pegase.webp'))) }}"  {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks.pegase|default('pegase.webp'))} only %} alt="{{ home_artworks.pegase is defined ? 'Des visiteurs sur le vol de Pégase au milieu des temples de Solaris' : 'Un jeune héros chevauche Pégase devant le soleil' }}" fetchpriority="high">
+                        {% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks.pegase|default('pegase.webp')), image_alt: home_artworks.pegase is defined ? 'Des visiteurs sur le vol de Pégase au milieu des temples de Solaris' : 'Un jeune héros chevauche Pégase devant le soleil', priority: true} only %}
                     </div>
                 </div>
             </div>
@@ -37,13 +37,13 @@
         <section class="kid-band kid-worlds" id="mondes-enfant">
             <div class="kid-wrap">
                 <p class="kid-kicker">✦ Carte du monde</p>
-                <p class="kid-eyebrow">Tes missions</p>
+                <p class="kid-eyebrow">Mes missions</p>
                 <h2>Quatre mondes, mille aventures !</h2>
                 <div class="kid-world-grid">
                     {% for world in worlds %}
                         <article class="kid-card kid-world kid-world--{{ world.id }}" id="{{ world.id }}">
                             <div class="kid-picture">
-                                <img src="{{ asset('images/enfant/' ~ (home_artworks[world.id]|default(world.image))) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks[world.id]|default(world.image))} only %} alt="" loading="lazy" decoding="async">
+                                {% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/' ~ (home_artworks[world.id]|default(world.image)), image_alt: world.image_alt} only %}
                             </div>
                             <span class="kid-tag">{{ world.numero }} / {{ world.label }}</span>
                             <h3>{{ world.title }}</h3>
@@ -65,11 +65,11 @@
             <div class="kid-wrap">
                 <p class="kid-kicker">✦ Les cases incontournables</p>
                 <p class="kid-eyebrow">Le top 3</p>
-                <h2>À toi les sensations !</h2>
+                <h2>Place aux sensations !</h2>
                 <div class="kid-feature-grid">
                     {% for item in featured %}
                         <a class="kid-card kid-feature" href="#{{ item.id }}" data-kid-world="{{ item.id }}">
-                            <div class="kid-picture"><img src="{{ asset('images/enfant/' ~ item.image) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/enfant/' ~ item.image} only %} alt="" loading="lazy" decoding="async"></div>
+                            <div class="kid-picture">{% include 'public/_responsive_image.html.twig' with {image_path: 'images/enfant/' ~ item.image, image_alt: ''} only %}</div>
                             <span class="kid-tag kid-tag--{{ item.id }}">{{ item.type }}</span>
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>
@@ -78,13 +78,13 @@
                         </a>
                     {% endfor %}
                 </div>
-                <p class="kid-note">* Tailles minimales indicatives. Vérifie les conditions d’accès avec un adulte.</p>
+                <p class="kid-note">* Tailles minimales indicatives. Les conditions d’accès sont à vérifier avec un adulte.</p>
             </div>
         </section>
 
         <section class="kid-band kid-categories" id="aventures-enfant">
             <div class="kid-wrap">
-                <p class="kid-kicker">✦ Choisis ton aventure</p>
+                <p class="kid-kicker">Choix de l’aventure</p>
                 <p class="kid-eyebrow">Le menu des aventures</p>
                 <h2>Qu’est-ce qu’on fait ?</h2>
                 <div class="kid-category-grid">
@@ -124,9 +124,9 @@
 
         <section class="kid-band kid-final">
             <div class="kid-wrap">
-                <p class="kid-kicker">✦ Ton prochain chapitre</p>
+                <p class="kid-kicker">Prochain chapitre</p>
                 <p class="kid-eyebrow">Dernier appel pour l’Olympe</p>
-                <h2>Ton aventure commence ici !</h2>
+                <h2>L’aventure commence ici !</h2>
                 <a class="kid-button" href="{{ tickets }}">Préparer ma visite <span aria-hidden="true">→</span></a>
             </div>
         </section>

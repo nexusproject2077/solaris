@@ -8,8 +8,8 @@
     align-items: center;
 }
 .adult-home-hero .adult-hero-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;z-index:-2}
-.adult-home-hero.hero-banner::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,rgba(36,23,15,.90) 0%,rgba(36,23,15,.76) 58%,rgba(36,23,15,.13) 100%)}
-.adult-home-hero .hero-content { margin: 0; padding: clamp(40px,6vw,112px) var(--marge); }
+.adult-home-hero.hero-banner::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,rgba(36,23,15,.90),rgba(36,23,15,.76) 72%,rgba(36,23,15,.15) 100%)}
+.adult-home-hero .hero-content { max-width:70%; margin:0; padding:clamp(40px,6vw,112px) var(--marge); }
 .adult-home-hero .adult-hero-kicker {
     color: #FFE08A; font-size: clamp(11px,.85vw,16px); font-weight: 700;
     text-transform: uppercase; letter-spacing: .12em; margin: 0 0 1.5em;
@@ -20,7 +20,7 @@
     font: 400 clamp(36px,3.55vw,66px)/1.08 var(--titre); text-shadow: 0 2px 6px #0005;
 }
 .adult-home-hero .adult-hero-description {
-    max-width: 39em; width: min(45%,650px); color: #FFF9EF;
+    max-width: 39em; width:min(100%,650px); color: #FFF9EF;
     font-size: clamp(14px,1.15vw,22px); line-height: 1.5; margin: 0 0 1.3em;
 }
 .adult-home-hero .hero-cta-group { gap: clamp(12px,1vw,20px); }
@@ -101,15 +101,15 @@
 .adult-home .adult-final-sun { color: #E6A023; flex: 0 0 auto; }
 .adult-home .adult-final-sun img { display: block; width: clamp(44px,4.2vw,68px); height: auto; }
 @media (max-width: 1000px) {
-    .adult-home-hero.hero-banner::before { background: linear-gradient(90deg,rgba(36,23,15,.90),rgba(36,23,15,.75) 73%,rgba(36,23,15,.35)); }
-    .adult-home-hero .adult-hero-description { width: min(65%,650px); }
+    .adult-home-hero.hero-banner::before { background: linear-gradient(90deg,rgba(36,23,15,.90),rgba(36,23,15,.76) 80%,rgba(36,23,15,.25)); }
+    .adult-home-hero .hero-content { max-width:78%; }
     .adult-home .adult-experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 768px) {
     .adult-home-hero.hero-banner { min-height: 510px; align-items: flex-end; }
     .adult-home-hero .adult-hero-image { object-position: 58% center; }
-    .adult-home-hero.hero-banner::before { background: linear-gradient(0deg,rgba(36,23,15,.92) 0%,rgba(36,23,15,.78) 75%,rgba(36,23,15,.74) 100%); }
-    .adult-home-hero .hero-content { padding: 46px var(--marge); }
+    .adult-home-hero.hero-banner::before { background: linear-gradient(0deg,rgba(36,23,15,.92) 0%,rgba(36,23,15,.80) 75%,rgba(36,23,15,.76) 100%); }
+    .adult-home-hero .hero-content { max-width:100%; padding:46px var(--marge); }
     .adult-home-hero .hero-title .solaris-logo { width: min(350px,100%); }
     .adult-home-hero .adult-hero-description { width: 100%; }
     .adult-home-hero .hero-cta-group { gap: 10px; }

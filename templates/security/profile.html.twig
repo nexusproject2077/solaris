@@ -1,16 +1,17 @@
 {% extends 'public/layout.html.twig' %}
 {% set child = mode == 'explorateur' %}
+{% import '_icons.html.twig' as icons %}
 {% block page_content %}
 <section class="solaris-auth solaris-profile {{ child ? 'solaris-auth--child' : 'solaris-auth--adult' }}">
     <div class="solaris-auth-inner">
         <header class="solaris-auth-heading">
             <p class="solaris-auth-eyebrow">01 / Espace Solaris</p>
-            <h1>{{ child ? 'Ton carnet de héros' : 'Votre espace Solaris' }}</h1>
-            <p>{{ child ? 'Retrouve tes soleils, tes visites et tes infos !' : 'Retrouvez votre fidélité, votre profil et vos commandes.' }}</p>
+            <h1>{{ child ? 'Mon carnet de héros' : 'Votre espace Solaris' }}</h1>
+            <p>{{ child ? 'Mes soleils, mes aventures et mes informations.' : 'Retrouvez votre fidélité, votre profil et vos commandes.' }}</p>
         </header>
         <div class="solaris-profile-grid">
             <article class="solaris-auth-card solaris-points">
-                <p class="solaris-auth-eyebrow">☀ Soleils Solaris</p>
+                <p class="solaris-auth-eyebrow">{{ icons.soleil(18) }} Soleils Solaris</p>
                 <h2>{{ points }} soleils</h2>
                 {% if points >= 300 %}<p>Badge Héros de l’Olympe débloqué !</p>{% else %}<p>Encore {{ 300 - points }} soleils pour débloquer le badge Héros de l’Olympe.</p>{% endif %}
                 <progress value="{{ min(points, 300) }}" max="300" aria-label="Progression vers le badge Héros de l’Olympe"></progress>
@@ -23,7 +24,7 @@
             </article>
         </div>
         <article class="solaris-auth-card solaris-profile-history">
-            <h2>{{ child ? 'Tes aventures passées' : 'Historique de vos commandes' }}</h2>
+            <h2>{{ child ? 'Mes aventures passées' : 'Historique de vos commandes' }}</h2>
             {% for entry in history %}
                 <div class="solaris-history-line"><div><strong>{{ entry.order.reference }}</strong> · {{ (entry.order.dateVisite ?? entry.order.createdAt)|date('d/m/Y') }}<p>{% for item in entry.order.orderItems %}{{ item.quantite }} × {{ item.product.nom }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div><strong>+{{ entry.points }} soleils</strong></div>
             {% else %}<p>Aucune commande enregistrée. Votre première aventure vous attend !</p><a class="solaris-auth-button" href="{{ path('app_tickets') }}">{{ child ? 'Préparer ma visite' : 'Découvrir les billets' }} →</a>{% endfor %}

@@ -1,13 +1,8 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Edit Attraction{% endblock %}
-
-{% block body %}
-    <h1>Edit Attraction</h1>
-
-    {{ include('attraction/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_attraction_index') }}">back to list</a>
-
-    {{ include('attraction/_delete_form.html.twig') }}
+{% extends 'attraction/layout.html.twig' %}
+{% set routes = {'vol-pegase':'pegase','odyssee-nil':'nil','bouees-neptune':'neptune'} %}
+{% block title %}Modifier {{ attraction.nom }} | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header"><div><p class="facility-admin__eyebrow">Édition du catalogue</p><h1 id="facility-title">{{ attraction.nom }}</h1><p>Les modifications enregistrées deviennent immédiatement visibles dans le catalogue public.</p></div>{% if routes[attraction.publicSlug]|default(null) %}<a href="{{ path('app_park_experience', {slug: routes[attraction.publicSlug]}) }}" target="_blank" rel="noopener">Ouvrir la fiche publique (nouvel onglet)</a>{% endif %}</header>
+{{ include('attraction/_form.html.twig', {button_label: 'Enregistrer les modifications'}) }}
+{{ include('attraction/_delete_form.html.twig') }}
 {% endblock %}

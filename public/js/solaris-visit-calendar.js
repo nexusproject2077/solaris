@@ -23,6 +23,13 @@ document.querySelectorAll('[data-svc]').forEach(root=>{
   quantities.forEach(q=>{
    q.disabled=!validDate;
    const n=Number(q.value),limit=Number(q.max),valid=q.value.trim()!==''&&Number.isInteger(n)&&n>=0&&n<=limit;
+   // Une quantité invalide n'entre jamais dans le total et reste identifiable au clavier.
+   q.setAttribute('aria-invalid', String(validDate && !valid));
+   const help=document.getElementById(q.getAttribute('aria-describedby'));
+   if(help){
+    help.textContent=validDate&&!valid?'Quantité incorrecte : choisissez un nombre entier de 0 à '+limit+'.':'Choisissez un nombre entier de 0 à '+limit+'.';
+    help.classList.toggle('solaris-ticket-quantity__help--error',validDate&&!valid);
+   }
    if(!valid)allValid=false;
    else {count+=n;total+=n*Number(q.dataset.priceCents);}
    const card=q.closest('[data-ticket-card]');

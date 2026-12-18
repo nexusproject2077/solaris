@@ -6,25 +6,29 @@
                     nom: 'L’Olympe',
                     description: 'Des temples monumentaux, des statues et des attractions qui défient le ciel.',
                     artwork: 'olympe-adulte.webp',
-                    slug: 'olympe'
+                    slug: 'olympe',
+                    alt: 'Temples antiques et colonnes monumentales du royaume de l’Olympe'
                 },
                 {
                     nom: 'Le Royaume de Poséidon',
                     description: 'Cascades, bassins et temples engloutis composent ce royaume aquatique, porte ouverte sur les légendes de Rome et d’Égypte.',
                     artwork: 'poseidon-adulte.webp',
-                    slug: 'poseidon'
+                    slug: 'poseidon',
+                    alt: 'Bassins, cascades et temples du royaume aquatique de Poséidon'
                 },
                 {
                     nom: 'Les Enfers d’Hadès',
                     description: 'Franchissez les grottes et les roches d’un royaume mystérieux, éclairé de flammes.',
                     artwork: 'hades-adulte.webp',
-                    slug: 'hades'
+                    slug: 'hades',
+                    alt: 'Roches et grottes du royaume souterrain d’Hadès, éclairées de flammes'
                 },
                 {
                     nom: 'Les Jardins d’Apollon',
                     description: 'Jardins, statues et colonnades : une promenade dédiée au dieu des arts et de la lumière.',
                     artwork: 'apollon-adulte.webp',
-                    slug: 'apollon'
+                    slug: 'apollon',
+                    alt: 'Jardins, statues et colonnades des Jardins d’Apollon'
                 }
             ] %}
 
@@ -40,9 +44,9 @@
                     <article class="arche-card" id="monde-{{ monde.slug }}">
                         <div class="arche-frame{{ hasExport ? ' arche-frame-export' : '' }}">
                             {% if hasExport %}
-                                <img src="{{ asset('images/' ~ monde.artwork) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: 'images/' ~ monde.artwork} only %} alt="" loading="lazy" decoding="async">
+                                {% include 'public/_responsive_image.html.twig' with {image_path: 'images/' ~ monde.artwork, image_alt: monde.alt} only %}
                             {% elseif imageMonde %}
-                                <img src="{{ asset(imageMonde) }}" {% include 'public/_image_dimensions.html.twig' with {image_path: imageMonde} only %} alt="" loading="lazy">
+                                {% include 'public/_responsive_image.html.twig' with {image_path: imageMonde, image_alt: monde.alt} only %}
                             {% endif %}
                         </div>
                         <h3>{{ monde.nom }}</h3>

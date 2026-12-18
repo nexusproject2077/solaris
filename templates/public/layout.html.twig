@@ -14,9 +14,10 @@
 
 {% block body %}
     {% include 'public/_styles.html.twig' %}
-    {% if mode == 'explorateur' %}<link rel="stylesheet" href="{{ asset('css/enfant-boutons.css') }}?v=1">{% endif %}
-    <link rel="stylesheet" href="{{ asset('css/solaris-controls.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/solaris-map.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/solaris-accessibility.css') }}">
+    {% if mode == 'explorateur' %}<link rel="stylesheet" href="{{ asset('css/enfant-boutons.css') }}">{% endif %}
+    <link rel="stylesheet" href="{{ asset('css/solaris-controls.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/solaris-map.css') }}">
     {% if mode == 'explorateur' %}
         <style>:root{--sc-ink:#25183F;--sc-border:#25183F;--sc-bg:#FFF3DC;--sc-action:#FFDA50;--sc-soft:#EEE7FB;--sc-success:#A7E5DF;--sc-focus:#6341B0;--sc-radius:12px;--sc-width:2px;--sc-shadow:0 3px 0 #25183F;--sc-error:#922F35;--sc-error-bg:#FFE4DC}</style>
     {% endif %}
@@ -41,7 +42,7 @@
     {% include 'public/_footer.html.twig' %}
     {% if mode != 'explorateur' %}{% include 'cart/_drawer.html.twig' %}{% endif %}
     {% include 'public/_scripts.html.twig' %}
-    <script src="{{ asset('js/panier-lateral.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/solaris-controls.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/solaris-map.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/panier-lateral.js') }}" defer></script>
+    <script src="{{ asset('js/solaris-controls.js') }}" defer></script>
+    <script src="{{ asset('js/solaris-map.js') }}" defer></script>
 {% endblock %}

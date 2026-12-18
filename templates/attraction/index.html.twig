@@ -1,47 +1,29 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Attraction index{% endblock %}
-
-{% block body %}
-    <h1>Attraction index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>DescriptionEnfant</th>
-                <th>DescriptionAdulte</th>
-                <th>TailleMin</th>
-                <th>NiveauSensations</th>
-                <th>TempsAttente</th>
-                <th>Image</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+{% extends 'attraction/layout.html.twig' %}
+{% import '_icons.html.twig' as icons %}
+{% set routes = {'vol-pegase':'pegase','odyssee-nil':'nil','bouees-neptune':'neptune'} %}
+{% block title %}Gestion des attractions | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header">
+    <div><p class="facility-admin__eyebrow">Gestion du parc</p><h1 id="facility-title">{{ icons.soleil(28) }} Attractions</h1><p>Un catalogue commun aux visiteurs adultes et enfants. Les trois fiches détaillées reprennent les données enregistrées ici.</p></div>
+    <a class="facility-admin__button" href="{{ path('app_attraction_new') }}">Ajouter une attraction</a>
+</header>
+<section aria-label="Attractions enregistrées">
+    <ul class="facility-admin__list">
         {% for attraction in attractions %}
-            <tr>
-                <td>{{ attraction.id }}</td>
-                <td>{{ attraction.nom }}</td>
-                <td>{{ attraction.descriptionEnfant }}</td>
-                <td>{{ attraction.descriptionAdulte }}</td>
-                <td>{{ attraction.tailleMin }}</td>
-                <td>{{ attraction.niveauSensations }}</td>
-                <td>{{ attraction.tempsAttente }}</td>
-                <td>{{ attraction.image }}</td>
-                <td>
-                    <a href="{{ path('app_attraction_show', {'id': attraction.id}) }}">show</a>
-                    <a href="{{ path('app_attraction_edit', {'id': attraction.id}) }}">edit</a>
-                </td>
-            </tr>
+            <li class="facility-admin__item">
+                <div><p class="facility-admin__eyebrow">{{ attraction.zone.nom }}</p><h2>{{ attraction.nom }}</h2><p>{{ attraction.niveauSensations }} · {{ attraction.tailleMin ? attraction.tailleMin ~ ' cm' : 'Taille non renseignée' }}</p></div>
+                <div class="facility-admin__item-price"><span>Supplément indicatif</span><strong>{{ (attraction.supplementCents / 100)|number_format(2, ',', ' ') }}&nbsp;€</strong></div>
+                <div class="facility-admin__actions">
+                    <a class="facility-admin__button" href="{{ path('app_attraction_edit', {id: attraction.id}) }}">Modifier <span class="facility-admin__sr-only">{{ attraction.nom }}</span></a>
+                    <a href="{{ path('app_attraction_show', {id: attraction.id}) }}">Détails <span class="facility-admin__sr-only">{{ attraction.nom }}</span></a>
+                    {% if routes[attraction.publicSlug]|default(null) %}
+                        <a href="{{ path('app_park_experience', {slug: routes[attraction.publicSlug]}) }}" target="_blank" rel="noopener">Fiche publique <span class="facility-admin__sr-only">{{ attraction.nom }} (nouvel onglet)</span></a>
+                    {% endif %}
+                </div>
+            </li>
         {% else %}
-            <tr>
-                <td colspan="9">no records found</td>
-            </tr>
+            <li class="facility-admin__notice">Aucune attraction enregistrée. Initialisez le catalogue ou ajoutez une attraction.</li>
         {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_attraction_new') }}">Create new</a>
+    </ul>
+</section>
 {% endblock %}

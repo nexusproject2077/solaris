@@ -1,0 +1,63 @@
+/* Styles des éléments statiques transférés depuis les anciens attributs HTML. */
+.reservation-book__wrapper{max-width: 650px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;}
+.reservation-book__back{text-decoration: none; font-weight: bold; color: #1E1D3A;}
+.reservation-book__summary{background: #F4EBD1; padding: 1.2rem; border-radius: 10px; margin-bottom: 1.5rem;}
+.reservation-book__title{margin-top: 0;}
+.reservation-book__meta{margin-bottom: 0.5rem;}
+.reservation-book__pricing{margin: 0; font-size: 0.9rem;}
+.reservation-book__error{background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: bold;}
+.reservation-book__form{background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #ddd;}
+.reservation-book__field{margin-bottom: 1rem;}
+.reservation-book__input{width: 100%; padding: 0.6rem; margin-top: 0.3rem;}
+ .reservation-book__field--last{margin-bottom:1.5rem;}
+.reservation-book__input{width: 100%; padding: 0.6rem; margin-top: 0.3rem;}
+.reservation-book__submit{width: 100%; background: #913F28; color: white; border: none; padding: 0.9rem; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer;}
+.reservation-list__wrapper{max-width: 1000px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif;}
+.reservation-list__back{text-decoration: none; font-weight: bold; color: #1E1D3A;}
+.reservation-list__notice{background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: bold;}
+.reservation-list__grid{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-top: 1.5rem;}
+.reservation-list__card{background: white; border-radius: 12px; padding: 1.5rem; border-top: 4px solid #D49C3A; box-shadow: 0 4px 12px rgba(0,0,0,0.08);}
+.reservation-list__date{background: #165E9E; color: white; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: bold;}
+.reservation-list__details{font-size: 0.9rem;}
+.reservation-list__available{color: #155724; font-weight: bold;}
+.reservation-list__sold-out{color: #913F28; font-weight: bold;}
+.reservation-list__button{display: inline-block; margin-top: 0.5rem; background: #D49C3A; color: #1E1D3A; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: bold;}
+.solaris-icon--baseline-3{vertical-align:-3px}
+.solaris-icon--baseline-4{vertical-align:-4px}
+.solaris-icon--baseline-2{vertical-align:-2px}
+.solaris-mode-confetti--1{--x:11%;--y:22%;--confetti-color:#FFF3DC;--spin:-35deg;--delay:0.48s}
+.solaris-mode-confetti--2{--x:28%;--y:8%;--confetti-color:#A7E5DF;--spin:80deg;--delay:0.52s}
+.solaris-mode-confetti--3{--x:70%;--y:8%;--confetti-color:#FFDA50;--spin:35deg;--delay:0.5s}
+.solaris-mode-confetti--4{--x:90%;--y:24%;--confetti-color:#FFC0AE;--spin:110deg;--delay:0.57s}
+.solaris-mode-confetti--5{--x:94%;--y:48%;--confetti-color:#FFF3DC;--spin:80deg;--delay:0.48s}
+.solaris-mode-confetti--6{--x:85%;--y:70%;--confetti-color:#C4E3A8;--spin:50deg;--delay:0.55s}
+.solaris-mode-confetti--7{--x:71%;--y:90%;--confetti-color:#FFDA50;--spin:135deg;--delay:0.52s}
+.solaris-mode-confetti--8{--x:29%;--y:93%;--confetti-color:#FFC0AE;--spin:90deg;--delay:0.56s}
+.solaris-mode-confetti--9{--x:12%;--y:72%;--confetti-color:#A7E5DF;--spin:-40deg;--delay:0.51s}
+.solaris-mode-confetti--10{--x:6%;--y:48%;--confetti-color:#FFDA50;--spin:95deg;--delay:0.58s}
+.solaris-mode-confetti--11{--x:19%;--y:37%;--confetti-color:#B6A0F4;--spin:80deg;--delay:0.6s}
+.solaris-mode-confetti--12{--x:81%;--y:37%;--confetti-color:#FFF3DC;--spin:-30deg;--delay:0.6s}
+.solaris-mode-confetti--13{--x:40%;--y:10%;--confetti-color:#FFC0AE;--spin:45deg;--delay:0.62s}
+.solaris-mode-confetti--14{--x:59%;--y:13%;--confetti-color:#C9E6FA;--spin:90deg;--delay:0.62s}
+.contact-celebration__particle--0{--particle-index:0;--particle-color:#FFDA50}
+.contact-celebration__particle--1{--particle-index:1;--particle-color:#78D9CB}
+.contact-celebration__particle--2{--particle-index:2;--particle-color:#FFC0AE}
+.contact-celebration__particle--3{--particle-index:3;--particle-color:#FFF3DC}
+.contact-celebration__particle--4{--particle-index:4;--particle-color:#25183F}
+.contact-celebration__particle--5{--particle-index:5;--particle-color:#FFDA50}
+.contact-celebration__particle--6{--particle-index:6;--particle-color:#78D9CB}
+.contact-celebration__particle--7{--particle-index:7;--particle-color:#FFC0AE}
+.contact-celebration__particle--8{--particle-index:8;--particle-color:#FFF3DC}
+.contact-celebration__particle--9{--particle-index:9;--particle-color:#25183F}
+.contact-celebration__particle--10{--particle-index:10;--particle-color:#FFDA50}
+.contact-celebration__particle--11{--particle-index:11;--particle-color:#78D9CB}
+.contact-celebration__particle--12{--particle-index:12;--particle-color:#FFC0AE}
+.contact-celebration__particle--13{--particle-index:13;--particle-color:#FFF3DC}
+.contact-celebration__particle--14{--particle-index:14;--particle-color:#25183F}
+.contact-celebration__particle--15{--particle-index:15;--particle-color:#FFDA50}
+.contact-celebration__particle--16{--particle-index:16;--particle-color:#78D9CB}
+.contact-celebration__particle--17{--particle-index:17;--particle-color:#FFC0AE}
+.contact-celebration__particle--18{--particle-index:18;--particle-color:#FFF3DC}
+.contact-celebration__particle--19{--particle-index:19;--particle-color:#25183F}
+
+.reservation-book__input,.reservation-book__submit,.reservation-list__button{min-height:44px}.reservation-book__submit:focus-visible,.reservation-list__button:focus-visible{outline:3px solid #25183F;outline-offset:3px}
