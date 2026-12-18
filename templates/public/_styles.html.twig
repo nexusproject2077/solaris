@@ -1,7 +1,3 @@
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
     <style>
         :root {
             --or: #D49C3A;
@@ -35,6 +31,25 @@
         @keyframes apparition {
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .solaris-skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10000;
+            padding: 12px 18px;
+            background: #FFF;
+            color: #25183F;
+            border: 2px solid currentColor;
+            border-radius: 8px;
+            font-weight: 600;
+            transform: translateY(calc(-100% - 24px));
+        }
+        .solaris-skip-link:focus {
+            transform: translateY(0);
+            outline: 3px solid #FFB511;
+            outline-offset: 3px;
         }
 
         .hero-wrapper { color: #FFF; }
@@ -87,7 +102,7 @@
             min-height: clamp(460px, min(51.6vw, 74vh), 950px);
             min-height: clamp(460px, min(51.6vw, 74svh), 950px);
             background: linear-gradient(90deg, rgba(20, 12, 5, .52) 0%, rgba(20, 12, 5, .20) 36%, rgba(20, 12, 5, 0) 75%),
-                        url('{{ asset('images/hero-solaris.png') }}') center center / cover no-repeat;
+                        url('{{ asset('images/hero-solaris.webp') }}') center center / cover no-repeat;
         }
         .hero-content {
             width: 100%;
@@ -358,7 +373,7 @@
                 align-items: flex-end;
                 background-position: 58% center;
                 background-image: linear-gradient(0deg, #140c05c9 0%, #140c0550 50%, #140c0500 90%),
-                                  url('{{ asset('images/hero-solaris.png') }}');
+                                  url('{{ asset('images/hero-solaris.webp') }}');
             }
             .hero-content { margin: 0; padding-bottom: 42px; }
             .hero-title .solaris-logo { width: min(330px, 100%); margin-left: -10px; }

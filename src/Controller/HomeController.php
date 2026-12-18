@@ -23,7 +23,7 @@ final class HomeController extends AbstractController
             'zone' => 'L’Olympe',
             'type' => 'Attraction à sensations',
             'theme' => 'pegase',
-            'image' => 'images/hero-solaris.png',
+            'image' => 'images/hero-solaris.webp',
             'presentation' => 'Traversez un décor de temples antiques et laissez-vous emporter par la légende de Pégase.',
         ],
         'nil' => [
@@ -116,7 +116,7 @@ final class HomeController extends AbstractController
             return is_file($publicDirectory.$image) ? $image : null;
         };
         $existing = [
-            'vol-pegase' => 'images/hero-solaris.png',
+            'vol-pegase' => 'images/hero-solaris.webp',
             'odyssee-nil' => 'images/odyssee-nil.webp',
             'bouees-neptune' => 'images/bouees-neptune.webp',
         ];
@@ -161,7 +161,7 @@ final class HomeController extends AbstractController
             'adult_world_artworks' => array_values(array_filter(['olympe-adulte.webp', 'poseidon-adulte.webp', 'hades-adulte.webp', 'apollon-adulte.webp'], fn (string $file): bool => is_file($this->getParameter('kernel.project_dir').'/public/images/'.$file))),
             'attractions' => $attractionRepository->findAll(),
             'worlds' => $parkWorlds,
-            'park_hero' => $availableImage('images/adulte/parc/panorama.webp') ?? 'images/hero-solaris.png',
+            'park_hero' => $availableImage('images/adulte/parc/panorama.webp') ?? 'images/hero-solaris.webp',
             'moments' => self::MOMENTS,
         ]);
     }

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /mode/
+Sitemap: https://sae301.mmi25b11.mmi-troyes.fr/sitemap.xml
