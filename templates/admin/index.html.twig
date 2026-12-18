@@ -9,7 +9,7 @@
         <article class="facility-admin__metric"><h2>Attractions actives</h2><strong>{{ attractionsCount }}</strong><a href="{{ path('app_attraction_index') }}">Gérer les attractions →</a></article>
         <article class="facility-admin__metric"><h2>Billets et pass</h2><strong>{{ productsCount }}</strong><a href="{{ path('app_product_index') }}">Gérer le catalogue →</a></article>
         <article class="facility-admin__metric"><h2>Spectacles et créneaux</h2><strong>{{ creneauxCount }}</strong><a href="{{ path('app_creneau_index') }}">Gérer les créneaux →</a></article>
-        <article class="facility-admin__metric facility-admin__metric--dark"><h2>Montant simulé</h2><strong>{{ chiffreAffaires|number_format(2, ',', ' ') }}&nbsp;€</strong><span>{{ orders|length }} réservation(s)</span></article>
+        <article class="facility-admin__metric facility-admin__metric--dark"><h2>Total des réservations</h2><strong>{{ chiffreAffaires|number_format(2, ',', ' ') }}&nbsp;€</strong><span>{{ orders|length }} réservation(s)</span></article>
     </section>
     <section aria-labelledby="admin-orders-title">
         <h2 id="admin-orders-title">{{ icons.billet(22) }} Dernières réservations enregistrées</h2>

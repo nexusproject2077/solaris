@@ -31,7 +31,7 @@
                 <section><h3>Accessibilité PMR</h3><p>{{ experience.accessibility }}</p></section>
                 <section><h3>Conditions du parcours</h3><p>{{ experience.conditions }}</p></section>
             </div>
-            <p class="experience__note">Valeurs indicatives du projet universitaire : les tailles, durées et attentes ne constituent pas des conditions d’accès certifiées. {% if not child %}Le supplément affiché est simulé et n’est pas ajouté au panier de billets. {% endif %}Vérification auprès de l’équipe du parc nécessaire avant toute visite réelle.</p>
+            <p class="experience__note">Valeurs indicatives du projet universitaire : les tailles, durées et attentes ne constituent pas des conditions d’accès certifiées. {% if not child %}Le supplément indiqué n’est pas ajouté au panier de billets. {% endif %}Vérification auprès de l’équipe du parc nécessaire avant toute visite réelle.</p>
             <a class="experience__link" href="{{ path('app_park') }}#{{ child ? 'taille-enfant' : 'taille-adulte' }}">Comparer les conditions d’accès par taille <span aria-hidden="true">→</span></a>
         </section>
         <section class="experience__section experience__story" aria-labelledby="experience-story-title">
