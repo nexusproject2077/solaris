@@ -2,6 +2,7 @@
 {% import _self as art %}
 {% set types = {'fort': 'Sensations fortes', 'famille': 'Familial', 'eau': 'Aquatique', 'spectacle': 'Spectacle'} %}
 
+{% set experience_routes = { 'vol-pegase': 'pegase', 'odyssee-nil': 'nil', 'bouees-neptune': 'neptune' } %}
 {% block title %}Le parc | Solaris – Petits héros{% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/enfant.css') }}">
@@ -36,7 +37,7 @@
             <div class="kp-hero-copy">
                 <p class="kp-hero-sticker">{{ art.symbol('sun') }} Le carnet des petits héros</p>
                 <h1>Bienvenue, jeune héros !</h1>
-                <p>Enfile tes sandales ! Quatre mondes, des créatures mythologiques et des aventures t’attendent.</p>
+                <p>Enfile tes sandales ! Quatre royaumes grecs t’attendent. Avec Poséidon, voyage aussi vers les légendes de Rome et d’Égypte.</p>
                 <div class="kid-actions">
                     <a class="kid-button kp-hero-primary" href="#attractions-enfant">C’est parti ! <span aria-hidden="true">→</span></a>
                     <a class="kid-button kid-button-white" href="{{ path('app_family') }}">{{ art.symbol('book') }} Mon carnet</a>
@@ -109,6 +110,7 @@
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.text }}</p>
                             <p class="kp-restriction">{{ art.symbol('ruler') }} <span>{% if item.height is defined %}À partir de {{ item.height }} cm*{% else %}À vérifier avec un adulte{% endif %}</span></p>
+                            {% if experience_routes[item.id] is defined %}<a class="kid-go" href="{{ path('app_park_experience', {slug: experience_routes[item.id]}) }}" aria-label="Découvrir {{ item.title }}">Découvrir l’aventure →</a>{% endif %}
                         </div>
                         {% if family.active and family.profiles[family.active] is defined %}
                             {% set saved = item.id in family.profiles[family.active].favorites %}

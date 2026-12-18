@@ -12,6 +12,7 @@
             if (pending) pending.abort();
             const controller = new AbortController();
             pending = controller;
+            content.setAttribute('aria-busy', 'true');
             content.textContent = 'Chargement du panier…';
             if (!drawer.open) drawer.showModal();
             try {
@@ -25,7 +26,11 @@
                 fallback.href = link.href;
                 fallback.className = 'drawer-button';
                 fallback.textContent = 'Ouvrir mon panier →';
-                content.replaceChildren(fallback);
+                const message = document.createElement('p');
+                message.textContent = 'Le panier n’a pas pu être chargé. Vous pouvez l’ouvrir directement.';
+                content.replaceChildren(message, fallback);
+            } finally {
+                if (pending === controller) content.setAttribute('aria-busy', 'false');
             }
         });
     });
@@ -38,6 +43,7 @@
     drawer.addEventListener('close', () => {
         if (pending) pending.abort();
         pending = null;
+        content.setAttribute('aria-busy', 'false');
         trigger?.focus();
     });
 })();

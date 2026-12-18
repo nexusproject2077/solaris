@@ -59,7 +59,7 @@
             gap: clamp(16px, 3.4vw, 60px);
             padding: 0 clamp(20px, 2.6vw, 50px) 0 var(--marge);
             min-height: clamp(56px, 4.75vw, 88px);
-            background: var(--terre);
+            background: var(--terre-fonce);
         }
         .brand-logo { display: flex; align-items: center; margin-right: auto; text-decoration: none; flex-shrink: 0; }
         .solaris-logo { display: block; width: 100%; height: auto; }
@@ -146,7 +146,7 @@
             transition: transform .2s ease;
         }
         .btn-jaune { background: var(--or-vif); color: var(--nuit); box-shadow: 0 4px 0 #29233B; }
-        .btn-terre { background: var(--terre); color: var(--sable); box-shadow: 0 3px 0 var(--sable); }
+        .btn-terre { background: var(--terre-fonce); color: var(--sable); box-shadow: 0 3px 0 var(--sable); }
         .btn-terre svg { width: .75em; height: 1.2em; }
         .btn-jaune:hover, .btn-terre:hover { transform: translateY(-2px); }
 
@@ -1040,7 +1040,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(90deg, rgba(20, 12, 8, .72), rgba(20, 12, 8, .40) 37%, rgba(20, 12, 8, .04) 76%, transparent);
+            background: linear-gradient(90deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .76) 55%, rgba(20, 12, 8, .04) 90%, transparent);
         }
 
         .moment-content {
@@ -1140,7 +1140,7 @@
             }
 
             .moment-card--nil .moment-visual::after {
-                background: linear-gradient(270deg, rgba(20, 12, 8, .74), rgba(20, 12, 8, .43) 31%, rgba(20, 12, 8, .04) 68%, transparent);
+                background: linear-gradient(270deg, rgba(20, 12, 8, .86), rgba(20, 12, 8, .76) 48%, rgba(20, 12, 8, .04) 90%, transparent);
             }
 
             .moment-content { width: 34%; max-width: none; }
@@ -1167,7 +1167,7 @@
             .moment-card--nil .moment-visual::before { background-position: 30% center; }
             .moment-card--neptune .moment-visual::before { background-position: 67% center; }
             .moment-visual::after {
-                background: linear-gradient(0deg, rgba(20, 12, 8, .84), rgba(20, 12, 8, .44) 46%, transparent 95%);
+                background: linear-gradient(0deg, rgba(20, 12, 8, .90), rgba(20, 12, 8, .74) 75%, rgba(20, 12, 8, .36) 100%);
             }
         }
 
@@ -1239,7 +1239,7 @@
         .experience-photo { display: block; width: 100%; max-height: 550px; object-fit: contain; margin: 0 0 1.5rem; }
         .experience-links { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
         .public-footer {
-            background: {{ mode == 'monument' ? 'var(--terre)' : '#19182E' }};
+            background: {{ mode == 'monument' ? 'var(--terre-fonce)' : '#19182E' }};
             color: #FFF9EF;
             padding: clamp(32px, 4vw, 64px) var(--marge) 0;
         }
@@ -1586,7 +1586,9 @@
         .drawer-header .drawer-button, .solaris-drawer-header .drawer-button { margin-bottom: 0; }
         .solaris-drawer.is-child .drawer-button { border: 2px solid #25183f; box-shadow: 2px 3px 0 #25183f; }
         .solaris-drawer .drawer-secondary { background: transparent; box-shadow: none !important; }
-        .drawer-note { font-size: .8rem; font-weight: 600; }
+        .drawer-note { font-size: .8rem; font-weight: 600; line-height: 1.65; }
+        .drawer-note a, .checkout-note a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+        .checkout-legal-note { margin: 1.4rem 0 0; }
         .solaris-drawer :focus-visible { outline: 2px solid var(--drawer-ink); outline-offset: 3px; }
         @keyframes drawer-arrive { from { transform: translateX(100%); } to { transform: translateX(0); } }
         @media (max-width: 700px) { .solaris-profile-grid,.solaris-auth-row { grid-template-columns: 1fr; gap: 0; } .solaris-profile-grid { gap: 1rem; } .solaris-history-line { flex-wrap: wrap; } }

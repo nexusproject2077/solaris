@@ -24,7 +24,12 @@ final class HomeController extends AbstractController
             'type' => 'Attraction à sensations',
             'theme' => 'pegase',
             'image' => 'images/hero-solaris.webp',
-            'presentation' => 'Traversez un décor de temples antiques et laissez-vous emporter par la légende de Pégase.',
+            'presentation' => 'Au-dessus des colonnes de l’Olympe, embarquez à bord d’un char ailé. Le ciel et les temples dessinent le parcours de cette aventure à sensations.',
+            'lore' => 'Dans les récits grecs, Pégase est le cheval ailé de la mythologie. À Solaris, son vol devient la porte d’entrée vers le domaine de Zeus.',
+            'kid_presentation' => 'Prends ton envol sur un char ailé au-dessus des temples de Zeus !',
+            'kid_lore' => 'Pégase est un cheval ailé des légendes grecques. Suis-le dans le ciel de l’Olympe !',
+            'image_alt' => 'Char ailé au milieu des temples de l’Olympe',
+            'ride_id' => 'vol-pegase',
         ],
         'nil' => [
             'titre' => 'L’Odyssée du Nil',
@@ -33,7 +38,12 @@ final class HomeController extends AbstractController
             'type' => 'Attraction familiale',
             'theme' => 'nil',
             'image' => 'images/odyssee-nil.webp',
-            'presentation' => 'Un voyage au fil de l’eau, entre palmiers, statues monumentales et architecture égyptienne.',
+            'presentation' => 'Embarquez sur le fleuve sacré : au fil de l’eau, les palmiers laissent place aux statues monumentales et aux portes des temples. Une aventure à partager en famille.',
+            'lore' => 'Dans le royaume de Poséidon, les eaux de la Méditerranée relient les mythes entre eux. Ce passage vers le Nil rend hommage à Râ et aux récits de l’Égypte antique.',
+            'kid_presentation' => 'Embarque avec ta famille et découvre les temples et statues du Nil !',
+            'kid_lore' => 'Poséidon t’ouvre un chemin vers l’Égypte et le dieu du soleil Râ.',
+            'image_alt' => 'Paysage du Nil au milieu des temples égyptiens',
+            'ride_id' => 'odyssee-nil',
         ],
         'neptune' => [
             'titre' => 'Les Bouées de Neptune',
@@ -42,7 +52,12 @@ final class HomeController extends AbstractController
             'type' => 'Attraction aquatique',
             'theme' => 'neptune',
             'image' => 'images/bouees-neptune.webp',
-            'presentation' => 'Partagez une aventure aquatique au milieu des rapides et des cascades dans un décor antique.',
+            'presentation' => 'Laissez-vous porter par le courant en bouée, entre rapides, cascades et vestiges antiques. Une parenthèse aquatique au cœur du royaume marin.',
+            'lore' => 'Neptune, figure romaine des eaux, répond au Poséidon grec. Dans Solaris, leurs légendes se rencontrent au fil du même royaume marin.',
+            'kid_presentation' => 'Monte dans une bouée et suis le courant entre les cascades et les ruines !',
+            'kid_lore' => 'Neptune est le dieu des eaux dans les légendes romaines. Découvre son univers dans le royaume de Poséidon !',
+            'image_alt' => 'Bouées dans un paysage aquatique de vestiges antiques',
+            'ride_id' => 'bouees-neptune',
         ],
     ];
 
@@ -167,9 +182,15 @@ final class HomeController extends AbstractController
     }
 
     #[Route('/le-parc/experience/{slug}', name: 'app_park_experience', requirements: ['slug' => 'pegase|nil|neptune'], methods: ['GET'])]
-    public function experience(string $slug, Request $request): Response
+    public function experience(string $slug, Request $request, \App\Service\ParkCatalog $catalog): Response
     {
         $experience = self::MOMENTS[$slug];
+        $item = $catalog->items()[$experience['ride_id']] ?? null;
+        $experience['height'] = $item['height'] ?? null;
+        $experience['wait'] = $item['wait'] ?? null;
+        $experience['listed'] = $item !== null;
+        $experience['zone'] = $item['world'] ?? $experience['zone'];
+        $experience['category'] = $item !== null ? (\App\Service\ParkCatalog::TYPES[$item['type']] ?? $experience['type']) : $experience['type'];
 
         return $this->render('public/experience.html.twig', $this->page($request, 'park', $experience['titre']) + [
             'experience' => $experience,

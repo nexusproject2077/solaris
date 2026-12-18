@@ -11,7 +11,13 @@
             {% if item.stock is not null and item.stock <= 0 %}
                 <span>Indisponible</span>
             {% else %}
-                <form method="post" action="{{ path('app_cart_add', {id: item.id}) }}" class="ticket-quantity-form"><input type="hidden" name="_token" value="{{ csrf_token('cart_add' ~ item.id) }}"><label for="quantity-{{ item.id }}">Quantité</label><input id="quantity-{{ item.id }}" name="quantity" type="number" min="1" max="{{ item.stock is null ? 20 : min(item.stock, 20) }}" value="1" required><button class="btn-cart" type="submit">Ajouter au panier</button></form>
+                {% set limit = item.stock is null ? 20 : min(item.stock, 20) %}
+                <form method="post" action="{{ path('app_cart_add', {id: item.id}) }}" class="ticket-quantity-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart_add' ~ item.id) }}">
+                    <label for="quantity-{{ item.id }}">Quantité (1 à {{ limit }})</label>
+                    <input id="quantity-{{ item.id }}" name="quantity" type="number" min="1" max="{{ limit }}" value="1" inputmode="numeric" required>
+                    <button class="btn-cart" type="submit" aria-label="Ajouter au panier : {{ item.nom }}">Ajouter au panier</button>
+                </form>
             {% endif %}
         </article>
     {% else %}

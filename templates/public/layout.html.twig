@@ -41,7 +41,7 @@
     {% include 'public/_footer.html.twig' %}
     {% if mode != 'explorateur' %}{% include 'cart/_drawer.html.twig' %}{% endif %}
     {% include 'public/_scripts.html.twig' %}
-    <script src="{{ asset('js/panier-lateral.js') }}" defer></script>
+    <script src="{{ asset('js/panier-lateral.js') }}?v=2" defer></script>
     <script src="{{ asset('js/solaris-controls.js') }}?v=2" defer></script>
     <script src="{{ asset('js/solaris-map.js') }}?v=1" defer></script>
 {% endblock %}

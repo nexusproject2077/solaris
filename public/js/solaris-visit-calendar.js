@@ -16,11 +16,14 @@ document.querySelectorAll('[data-svc]').forEach(root=>{
   for(const name of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']){const el=document.createElement('span');el.className='svc-weekday';el.textContent=name;days.append(el);}
   for(let i=0;i<(first.getDay()+6)%7;i++)days.append(document.createElement('span'));
   for(let d=1;d<=last.getDate();d++){
-    const date=new Date(y,m,d,12),id=key(date),b=document.createElement('button');b.type='button';b.className='svc-day';b.textContent=d;b.dataset.date=id;b.disabled=!allowed(id);b.setAttribute('aria-label',dateFormat.format(date));b.setAttribute('aria-pressed',String(input.value===id));if(id===min)b.setAttribute('aria-current','date');
+    const date=new Date(y,m,d,12),id=key(date),b=document.createElement('button');b.type='button';b.className='svc-day';b.textContent=d;b.dataset.date=id;b.disabled=!allowed(id);b.tabIndex=-1;b.setAttribute('aria-label',dateFormat.format(date));b.setAttribute('aria-pressed',String(input.value===id));if(id===min)b.setAttribute('aria-current','date');
     b.addEventListener('click',()=>{input.value=id;sync();render(id);days.querySelector('[data-date="'+id+'"]')?.classList.add('is-pop');});days.append(b);
   }
   prev.disabled=key(new Date(y,m,0,12))<min;next.disabled=key(new Date(y,m+1,1,12))>max;
-  if(focus)days.querySelector('[data-date="'+focus+'"]:not(:disabled)')?.focus({preventScroll:true});
+  const target=(focus||input.value) ? days.querySelector('[data-date="'+(focus||input.value)+'"]:not(:disabled)') : null;
+  const tabStop=target||days.querySelector('[data-date]:not(:disabled)');
+  if(tabStop)tabStop.tabIndex=0;
+  if(focus)tabStop?.focus({preventScroll:true});
  }
  function move(n){view=new Date(view.getFullYear(),view.getMonth()+n,1,12);render();}
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));

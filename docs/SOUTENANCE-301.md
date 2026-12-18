@@ -21,6 +21,13 @@ Répartir la parole selon les membres présents. Ne pas lire de notes ni utilise
 - [ ] Comparer les noms des univers et des attractions avec le flyer et la maquette finale.
 - [ ] Compléter les informations réelles de l'éditeur et de l'hébergeur dans les mentions légales, avec l'accord de l'établissement.
 
+## Preuves à préparer pour le jury
+- Cohérence narrative : les quatre royaumes restent grecs, les eaux de Poséidon relient volontairement les mythes de Grèce, Rome et Égypte. Vérifier cette phrase et les noms sur le flyer, la maquette et le site.
+- Contraste : contrôler le header, le footer, les CTAs, le texte des héros et les trois cartes d’expérience à chaque largeur ; conserver les mesures et captures réelles.
+- Enfant accompagné : explorer les quatre mondes, essayer les trois mini-jeux, créer deux envies distinctes sans donnée personnelle réelle. Noter les hésitations observées, sans les inventer.
+- Adulte : retrouver les envies, filtrer par taille, manipuler le calendrier au clavier, ouvrir le panier vide puis rempli, trouver les conditions de réservation et confirmer une simulation.
+- Pour chaque test réel, noter : date et tranche d’âge, objectif, observation, difficulté éventuelle, correction effectuée et résultat du nouveau test. Ne pas présenter de test non réalisé comme un résultat.
+
 ## Déploiement
 Après sauvegarde de la base Solaris, appliquer les migrations puis initialiser le catalogue :
 ```bash
