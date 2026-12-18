@@ -66,26 +66,20 @@ Symfony MoneyType utilise divisor 100 pour convertir euros en centimes ; Doctrin
 
 ## 5. Images et cache
 
-Les images de contenu passent par `_responsive_image.html.twig`. Le `source` AVIF n’est émis que si un fichier valide de ce format existe ; le WebP d'origine reste dans `img` avec dimensions et alt. Les héros ont fetchpriority=high, les autres illustrations sont différées. Le préchargement du hero suit le format AVIF quand il est présent. Les dix conversions ont été réalisées via FFmpeg libaom-av1, CRF 26 (image fixe) et leurs dimensions ont été vérifiées par ffprobe ; comparaison visuelle du hero WebP/AVIF à largeur 640 px.
+Les images de contenu passent par `_responsive_image.html.twig`. Le `source` AVIF n’est émis que si un fichier valide de ce format existe ; le WebP d'origine reste dans `img` avec dimensions et alt. Les héros ont fetchpriority=high, les autres illustrations sont différées. Le préchargement du hero suit le format AVIF quand il est présent.
+
+Lors de la recette visuelle, huit exports AVIF ont révélé une perte du canal alpha : les zones transparentes des arches apparaissaient en noir. Les quatre mondes, le Nil, Neptune et les deux illustrations enfant conservent donc leur WebP original. Seules les deux images opaques conservent leur variante AVIF optimisée. Le test vérifie les indicateurs alpha du WebP et interdit ces variantes tant que leur transparence n'est pas garantie.
 
 | Fichier AVIF | WebP (octets) | AVIF (octets) | Dimensions |
 |---|---:|---:|---|
 | hero-solaris.avif | 385938 | 199030 | 1920 × 1074 |
-| apollon-adulte.avif | 34866 | 27600 | 306 × 412 |
-| bouees-neptune.avif | 146104 | 94795 | 1746 × 518 |
-| enfant/panorama-parc.avif | 69834 | 57796 | 651 × 330 |
-| enfant/pegase-accueil.avif | 111336 | 89581 | 760 × 422 |
-| hades-adulte.avif | 34966 | 27850 | 306 × 412 |
-| odyssee-nil.avif | 142080 | 92463 | 1746 × 518 |
-| olympe-adulte.avif | 37142 | 29459 | 306 × 412 |
-| poseidon-adulte.avif | 37504 | 30190 | 306 × 412 |
 | vol-pegase-experience.avif | 283444 | 164649 | 1440 × 900 |
 
-Hero : 385 938 → 199 030 octets, soit –48,4 %. Total des dix images : 1 283 214 → 813 413 octets, soit –36,6 %. Le fichier PNG du favicon reste volontairement : il ne s'agit pas d'une image hero.
+Hero : 385 938 → 199 030 octets, soit –48,4 %. Les deux AVIF permettent ensemble d'économiser 305 703 octets. Le fichier PNG du favicon reste volontairement : il ne s'agit pas d'une image hero.
 
-Le cache Symfony des URLs statiques suit désormais une version commune `20261218-5` (`framework.assets.version`). Il faut l’incrémenter à chaque publication qui modifie un actif. Apache met en cache les actifs versionnés un an, immutable ; les fichiers sans version restent revalidables après 5 minutes. Les pages HTML personnalisées ne sont pas concernées. Le fichier public/.htaccess ne change pas les règles de réécriture existantes. Apache doit autoriser les directives Header dans ce répertoire et avoir mod_headers chargé.
+Le cache Symfony des URLs statiques suit désormais une version commune `20261218-6` (`framework.assets.version`). Il faut l’incrémenter à chaque publication qui modifie un actif. Apache met en cache les actifs versionnés un an, immutable ; les fichiers sans version restent revalidables après 5 minutes. Les pages HTML personnalisées ne sont pas concernées. Le fichier public/.htaccess ne change pas les règles de réécriture existantes. Apache doit autoriser les directives Header dans ce répertoire et avoir mod_headers chargé.
 
-**Argument oral :** « Le navigateur compatible télécharge l’AVIF plus léger et les autres gardent le WebP ; le cache long est sûr parce que la version des URLs change quand les actifs sont publiés. »
+**Argument oral :** « Le navigateur compatible télécharge l’AVIF plus léger pour les images opaques ; le WebP reste utilisé dès que la transparence doit être préservée ; le cache long est sûr parce que la version des URLs change quand les actifs sont publiés. »
 
 ## Avant fusion et déploiement
 
@@ -105,7 +99,7 @@ php tests/image_dimensions_check.php
 php tests/visit_date_check.php
 php tests/asset_versions_check.php
 node tests/contrast_check.cjs
-curl -I 'https://sae301.mmi25b11.mmi-troyes.fr/images/hero-solaris.avif?v=20261218-5'
+curl -I 'https://sae301.mmi25b11.mmi-troyes.fr/images/hero-solaris.avif?v=20261218-6'
 ```
 
 Si le catalogue n’est pas encore initialisé : `sudo -u www-data php bin/console solaris:catalog:sync --env=prod` (aperçu), puis `--apply` seulement après vérification des créations prévues. Aucun enregistrement existant n'est supprimé.
