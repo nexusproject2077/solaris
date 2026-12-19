@@ -1,4 +1,20 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_start(form, {attr: {class: 'facility-admin__form'}}) }}
+    {{ form_errors(form) }}
+    <fieldset class="facility-admin__panel">
+        <legend>Programme</legend>
+        {{ form_row(form.titre) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.dateHeure) }}
+    </fieldset>
+    <fieldset class="facility-admin__panel">
+        <legend>Capacité et accompagnement</legend>
+        <div class="facility-admin__fields">{{ form_row(form.capaciteMax) }}{{ form_row(form.maxEnfantsParAdulte) }}</div>
+        {% if creneau.id %}<p class="facility-admin__help">{{ booked }} participant(s) déjà inscrit(s) · {{ max(0, min(creneau.placesRestantes, creneau.capaciteMax - booked)) }} place(s) restante(s). La capacité ne peut pas être inférieure aux places occupées.</p>{% endif %}
+    </fieldset>
+    <fieldset class="facility-admin__panel">
+        <legend>Tarifs par personne</legend>
+        <div class="facility-admin__fields">{{ form_row(form.prixAdulte) }}{{ form_row(form.prixEnfant) }}</div>
+        <p class="facility-admin__help">La remise groupe de 15 % dès 4 participants s’applique automatiquement. Les modifications de tarifs et de conditions concernent les futures réservations.</p>
+    </fieldset>
+    <div class="facility-admin__actions"><button type="submit" class="facility-admin__button">{{ button_label|default('Enregistrer le créneau') }}</button><a href="{{ path('app_creneau_index') }}">Annuler</a></div>
 {{ form_end(form) }}

@@ -1,49 +1,23 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Creneau index{% endblock %}
-
-{% block body %}
-    <h1>Creneau index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titre</th>
-                <th>Description</th>
-                <th>DateHeure</th>
-                <th>CapaciteMax</th>
-                <th>PlacesRestantes</th>
-                <th>MaxEnfantsParAdulte</th>
-                <th>PrixAdulte</th>
-                <th>PrixEnfant</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+{% extends 'creneau/layout.html.twig' %}
+{% block title %}Gestion des créneaux | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header">
+    <div><p class="facility-admin__eyebrow">Gestion du parc</p><h1 id="facility-title">Spectacles et ateliers</h1><p>Planifiez les horaires, capacités, conditions d’accompagnement et tarifs.</p></div>
+    <a class="facility-admin__button" href="{{ path('app_creneau_new') }}">Créer un créneau</a>
+</header>
+<div class="facility-admin__actions"><a href="{{ path('app_admin_dashboard') }}">Tableau de bord</a><a href="{{ path('app_creneaux_list') }}" target="_blank" rel="noopener">Programme public (nouvel onglet)</a></div>
+<section class="facility-admin__schedule" aria-label="Créneaux enregistrés">
+    <ul class="facility-admin__list">
         {% for creneau in creneaus %}
-            <tr>
-                <td>{{ creneau.id }}</td>
-                <td>{{ creneau.titre }}</td>
-                <td>{{ creneau.description }}</td>
-                <td>{{ creneau.dateHeure ? creneau.dateHeure|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ creneau.capaciteMax }}</td>
-                <td>{{ creneau.placesRestantes }}</td>
-                <td>{{ creneau.maxEnfantsParAdulte }}</td>
-                <td>{{ creneau.prixAdulte }}</td>
-                <td>{{ creneau.prixEnfant }}</td>
-                <td>
-                    <a href="{{ path('app_creneau_show', {'id': creneau.id}) }}">show</a>
-                    <a href="{{ path('app_creneau_edit', {'id': creneau.id}) }}">edit</a>
-                </td>
-            </tr>
+            {% set remaining = available[creneau.id] %}
+            <li class="facility-admin__item">
+                <div><p class="facility-admin__eyebrow">{{ creneau.dateHeure|date('d/m/Y à H:i') }}</p><h2>{{ creneau.titre }}</h2><p>{{ creneau.prixAdulte|number_format(2, ',', ' ') }}&nbsp;€ / adulte · {{ creneau.prixEnfant|number_format(2, ',', ' ') }}&nbsp;€ / enfant</p><p>Max. {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte</p></div>
+                <div class="facility-admin__item-price"><span>Places restantes</span><strong>{{ remaining }} / {{ creneau.capaciteMax }}</strong><progress class="facility-admin__occupancy" value="{{ creneau.capaciteMax - remaining }}" max="{{ max(1, creneau.capaciteMax) }}" aria-label="Places occupées ou bloquées sur {{ creneau.titre }}"></progress></div>
+                <div class="facility-admin__actions"><a class="facility-admin__button" href="{{ path('app_creneau_edit', {id: creneau.id}) }}">Modifier <span class="facility-admin__sr-only">{{ creneau.titre }}</span></a><a href="{{ path('app_creneau_show', {id: creneau.id}) }}">Détails <span class="facility-admin__sr-only">{{ creneau.titre }}</span></a></div>
+            </li>
         {% else %}
-            <tr>
-                <td colspan="10">no records found</td>
-            </tr>
+            <li class="facility-admin__notice">Aucun créneau enregistré. Créez le premier spectacle ou atelier.</li>
         {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_creneau_new') }}">Create new</a>
+    </ul>
+</section>
 {% endblock %}

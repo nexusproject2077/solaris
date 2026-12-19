@@ -1,54 +1,26 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Creneau{% endblock %}
-
-{% block body %}
-    <h1>Creneau</h1>
-
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ creneau.id }}</td>
-            </tr>
-            <tr>
-                <th>Titre</th>
-                <td>{{ creneau.titre }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ creneau.description }}</td>
-            </tr>
-            <tr>
-                <th>DateHeure</th>
-                <td>{{ creneau.dateHeure ? creneau.dateHeure|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>CapaciteMax</th>
-                <td>{{ creneau.capaciteMax }}</td>
-            </tr>
-            <tr>
-                <th>PlacesRestantes</th>
-                <td>{{ creneau.placesRestantes }}</td>
-            </tr>
-            <tr>
-                <th>MaxEnfantsParAdulte</th>
-                <td>{{ creneau.maxEnfantsParAdulte }}</td>
-            </tr>
-            <tr>
-                <th>PrixAdulte</th>
-                <td>{{ creneau.prixAdulte }}</td>
-            </tr>
-            <tr>
-                <th>PrixEnfant</th>
-                <td>{{ creneau.prixEnfant }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_creneau_index') }}">back to list</a>
-
-    <a href="{{ path('app_creneau_edit', {'id': creneau.id}) }}">edit</a>
-
-    {{ include('creneau/_delete_form.html.twig') }}
+{% extends 'creneau/layout.html.twig' %}
+{% block title %}{{ creneau.titre }} | Solaris{% endblock %}
+{% block facility_content %}
+<header class="facility-admin__header"><div><p class="facility-admin__eyebrow">Détail du créneau</p><h1 id="facility-title">{{ creneau.titre }}</h1><p>{{ creneau.dateHeure|date('d/m/Y à H:i') }}</p></div><a class="facility-admin__button" href="{{ path('app_creneau_edit', {id: creneau.id}) }}">Modifier le créneau</a></header>
+<dl class="facility-admin__details">
+    <div><dt>Description publique</dt><dd>{{ creneau.description }}</dd></div>
+    <div><dt>Capacité totale</dt><dd>{{ creneau.capaciteMax }} places</dd></div>
+    <div><dt>Participants inscrits</dt><dd>{{ booked }}</dd></div>
+    <div><dt>Places restantes</dt><dd>{{ max(0, min(creneau.placesRestantes, creneau.capaciteMax - booked)) }}</dd></div>
+    <div><dt>Accompagnement</dt><dd>Max. {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte</dd></div>
+    <div><dt>Tarifs</dt><dd>Adulte : {{ creneau.prixAdulte|number_format(2, ',', ' ') }}&nbsp;€ · Enfant : {{ creneau.prixEnfant|number_format(2, ',', ' ') }}&nbsp;€</dd></div>
+</dl>
+<section aria-labelledby="slot-reservations-title">
+    <h2 id="slot-reservations-title">Réservations enregistrées</h2>
+    {% if reservations is empty %}<p>Aucune réservation sur ce créneau.</p>{% else %}
+        <div class="facility-admin__table-wrapper" tabindex="0" role="region" aria-label="Réservations du créneau ; défilement horizontal possible">
+            <table class="facility-admin__table">
+                <thead><tr><th scope="col">Date d’inscription</th><th scope="col">Adultes</th><th scope="col">Enfants</th><th scope="col">Remise</th><th scope="col">Total</th></tr></thead>
+                <tbody>{% for reservation in reservations %}<tr><td>{{ reservation.createdAt|date('d/m/Y à H:i') }}</td><td>{{ reservation.nbAdultes }}</td><td>{{ reservation.nbEnfants }}</td><td>{{ reservation.reductionAppliquee|number_format(2, ',', ' ') }}&nbsp;€</td><td>{{ reservation.prixTotal|number_format(2, ',', ' ') }}&nbsp;€</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    {% endif %}
+</section>
+<div class="facility-admin__actions"><a href="{{ path('app_creneau_index') }}">Retour au programme</a><a href="{{ path('app_creneaux_list') }}">Programme public</a></div>
+{{ include('creneau/_delete_form.html.twig') }}
 {% endblock %}

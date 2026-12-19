@@ -61,3 +61,13 @@
 .contact-celebration__particle--19{--particle-index:19;--particle-color:#25183F}
 
 .reservation-book__input,.reservation-book__submit,.reservation-list__button{min-height:44px}.reservation-book__submit:focus-visible,.reservation-list__button:focus-visible{outline:3px solid #25183F;outline-offset:3px}
+
+/* Récapitulatif du spectacle : prix avant confirmation, lisible sur mobile. */
+.reservation-book__quote{background:#F4EBD1;border:1px solid #B8A88D;border-radius:10px;padding:1rem;margin:1.2rem 0;color:#4A2511}
+.reservation-book__quote h2{font-size:1.15rem;margin:0 0 .75rem}
+.reservation-book__quote dl{margin:0}
+.reservation-book__quote dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.45rem 0}
+.reservation-book__quote dd{margin:0;font-weight:600;white-space:nowrap}
+.reservation-book__total{border-top:1px solid #B8A88D;font-weight:700;font-size:1.1rem}
+.reservation-book__quote-error{color:#982C29;font-weight:600;margin:.6rem 0 0}
+.reservation-book__submit:disabled{background:#D7CAB2;color:#4A2511;cursor:not-allowed}

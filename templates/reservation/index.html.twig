@@ -7,7 +7,7 @@
 <div class="reservation-list__wrapper">
     <a href="{{ path('app_home') }}" class="reservation-list__back">← Retour au parc</a>
     <h1>{{ icons.temple(24) }} Spectacles et Ateliers sur créneaux</h1>
-    <p>Réservez votre créneau horaire à capacité limitée. <strong>Tarif groupe/famille : -15 % automatiques dès 4 personnes !</strong></p>
+    <p>Réservez votre créneau horaire à capacité limitée. <strong>Tarif groupe et famille : −{{ group_percent }} % dès {{ group_threshold }} personnes sur les spectacles et ateliers.</strong></p>
 
     {% for message in app.flashes('success') %}
         <div class="reservation-list__notice" role="status">
@@ -27,14 +27,14 @@
                     <strong>Tarifs :</strong> {{ creneau.prixAdulte|number_format(2, ',', ' ') }} € / adulte | {{ creneau.prixEnfant|number_format(2, ',', ' ') }} € / enfant<br>
                     <strong>Contrainte :</strong> Max. {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte<br>
                     <strong>Disponibilité :</strong>
-                    {% if creneau.placesRestantes > 0 %}
-                        <span class="reservation-list__available">{{ creneau.placesRestantes }} / {{ creneau.capaciteMax }} places restantes</span>
+                    {% if available[creneau.id] > 0 %}
+                        <span class="reservation-list__available">{{ available[creneau.id] }} / {{ creneau.capaciteMax }} places restantes</span>
                     {% else %}
                         <span class="reservation-list__sold-out">Complet</span>
                     {% endif %}
                 </p>
 
-                {% if creneau.placesRestantes > 0 %}
+                {% if available[creneau.id] > 0 %}
                     <a href="{{ path('app_creneau_book', {id: creneau.id}) }}" class="reservation-list__button">
                         Réserver ce créneau
                     </a>

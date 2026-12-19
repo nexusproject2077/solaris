@@ -50,3 +50,9 @@
 .facility-admin__table :is(th,td) { padding:.85rem; border-bottom:1px solid #E5DED2; }
 @media(min-width:720px) { .facility-admin__metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(min-width:1000px) { .facility-admin__metrics { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* Disponibilités des ateliers : conserver la même identité que le catalogue. */
+.facility-admin__schedule { margin-top:1.25rem; }
+.facility-admin__occupancy { width:100%; max-width:180px; accent-color:#913F28; margin:.4rem 0 0; }
+.facility-admin__error { padding:1rem; border:1px solid #982C29; background:#FFE0D2; color:#982C29; border-radius:.5rem; }
+.facility-admin__form input[type="datetime-local"] { min-height:44px; max-width:100%; border-color:#795F40; font:inherit; }

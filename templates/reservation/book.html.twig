@@ -1,44 +1,49 @@
 {% extends 'public/layout.html.twig' %}
 {% import '_icons.html.twig' as icons %}
-
 {% block title %}Réserver : {{ creneau.titre }} | Solaris{% endblock %}
-
+{% block javascripts %}{{ parent() }}<script src="{{ asset('js/reservation-quote.js') }}" defer></script>{% endblock %}
 {% block page_content %}
 <div class="reservation-book__wrapper">
     <a href="{{ path('app_creneaux_list') }}" class="reservation-book__back">← Retour aux créneaux</a>
     <h1>{{ icons.billet(24) }} Réserver un créneau</h1>
-
-    <div class="reservation-book__summary">
+    <section class="reservation-book__summary">
         <h2 class="reservation-book__title">{{ creneau.titre }}</h2>
-        <p class="reservation-book__meta"><strong>Date :</strong> {{ creneau.dateHeure|date('d/m/Y à H:i') }} | <strong>Places restantes :</strong> {{ creneau.placesRestantes }}</p>
-        <p class="reservation-book__pricing">
-            Adulte : <strong>{{ creneau.prixAdulte|number_format(2, ',', ' ') }} €</strong> | Enfant : <strong>{{ creneau.prixEnfant|number_format(2, ',', ' ') }} €</strong><br>
-            Règles : Max {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte | <strong>-15 % dès 4 participants</strong>
+        <p class="reservation-book__meta"><strong>Date :</strong> {{ creneau.dateHeure|date('d/m/Y à H:i') }} | <strong>Places restantes :</strong> {{ available }} / {{ creneau.capaciteMax }}</p>
+        <p class="reservation-book__pricing">Adulte : <strong>{{ creneau.prixAdulte|number_format(2, ',', ' ') }}&nbsp;€</strong> | Enfant : <strong>{{ creneau.prixEnfant|number_format(2, ',', ' ') }}&nbsp;€</strong><br>
+            Max. {{ creneau.maxEnfantsParAdulte }} enfant(s) par adulte. <strong>−{{ group_percent }} % dès {{ group_threshold }} participants.</strong>
         </p>
-    </div>
-
-    {% if erreur %}
-        <div class="reservation-book__error" role="alert">
-            {{ erreur }}
-        </div>
+    </section>
+    {% if erreur %}<p class="reservation-book__error" role="alert">{{ erreur }}</p>{% endif %}
+    {% if closed %}
+        <p class="reservation-book__error">Ce créneau n’est plus disponible. Choisissez un autre horaire.</p>
+    {% else %}
+        <form method="post" class="reservation-book__form" data-reservation-quote
+              data-adult-cents="{{ adult_cents }}" data-child-cents="{{ child_cents }}"
+              data-available="{{ available }}" data-ratio="{{ creneau.maxEnfantsParAdulte }}"
+              data-group-threshold="{{ group_threshold }}" data-group-percent="{{ group_percent }}"
+              data-max-per-category="{{ max_per_category }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('reserve_show' ~ creneau.id) }}">
+            <div class="reservation-book__field">
+                <label for="nb_adultes"><strong>Nombre d’adultes</strong></label>
+                <input type="number" id="nb_adultes" name="nb_adultes" value="{{ adults }}" min="1" max="{{ min(available, max_per_category) }}" step="1" required class="reservation-book__input">
+            </div>
+            <div class="reservation-book__field--last">
+                <label for="nb_enfants"><strong>Nombre d’enfants</strong></label>
+                <input type="number" id="nb_enfants" name="nb_enfants" value="{{ children }}" min="0" max="{{ min(available, max_per_category) }}" step="1" required class="reservation-book__input">
+            </div>
+            {# Le total est recalculé par PHP lors de la confirmation ; JavaScript est un aperçu. #}
+            <div class="reservation-book__quote" aria-live="polite" aria-atomic="true">
+                <h2>Récapitulatif tarifaire</h2>
+                <dl>
+                    <div><dt>Sous-total</dt><dd data-quote-subtotal>{% if quote_valid %}{{ (quote.subtotal / 100)|number_format(2, ',', ' ') }}&nbsp;€{% else %}—{% endif %}</dd></div>
+                    <div><dt>Remise groupe ({{ group_percent }} %)</dt><dd data-quote-discount>{% if quote_valid %}−{{ (quote.discount / 100)|number_format(2, ',', ' ') }}&nbsp;€{% else %}—{% endif %}</dd></div>
+                    <div class="reservation-book__total"><dt>Total</dt><dd data-quote-total>{% if quote_valid %}{{ (quote.total / 100)|number_format(2, ',', ' ') }}&nbsp;€{% else %}—{% endif %}</dd></div>
+                </dl>
+                <p class="reservation-book__quote-error" data-quote-error hidden></p>
+            </div>
+            <p>Aucun montant ne sera débité. Le total est calculé à la confirmation à partir des tarifs en vigueur.</p>
+            <button type="submit" class="reservation-book__submit">{{ icons.carte(18) }} Confirmer la réservation du créneau</button>
+        </form>
     {% endif %}
-
-    <form method="post" class="reservation-book__form">
-        <input type="hidden" name="_token" value="{{ csrf_token('reserve_show' ~ creneau.id) }}">
-        <p>Aucun montant ne sera débité.</p>
-        <div class="reservation-book__field">
-            <label for="nb_adultes"><strong>Nombre d'adultes ({{ creneau.prixAdulte }} €) :</strong></label><br>
-            <input type="number" id="nb_adultes" name="nb_adultes" value="1" min="1" max="{{ creneau.placesRestantes }}" required class="reservation-book__input">
-        </div>
-
-        <div class="reservation-book__field--last">
-            <label for="nb_enfants"><strong>Nombre d'enfants ({{ creneau.prixEnfant }} €) :</strong></label><br>
-            <input type="number" id="nb_enfants" name="nb_enfants" value="0" min="0" max="{{ creneau.placesRestantes }}" required class="reservation-book__input">
-        </div>
-
-        <button type="submit" class="reservation-book__submit">
-            {{ icons.carte(18) }} Confirmer la réservation du créneau
-        </button>
-    </form>
 </div>
 {% endblock %}
